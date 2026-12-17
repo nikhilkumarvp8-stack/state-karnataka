@@ -18,7 +18,7 @@
 6. **Put my website online with Vercel.** Now anyone can visit it at:
    **https://state-karnataka.vercel.app**
 
-## 17 December 2026: design, map, purpose and Explore page
+## 17 December 2026: design, map, purpose, Explore and About pages
 
 1. **New design.** I gave the site its own look:
    - an off-white background, with **deep red (#C8102E)** and **golden yellow (#FFCD00)** as accents (the Kannada flag colours)
@@ -48,6 +48,15 @@
    - ⏳ Kannada and English
 
    To tick off a step later, I change `done: false` to `done: true` in `app/explore/page.tsx`.
+6. **About page.** Titled "About State Karnataka", in the same style (red and yellow, cards, faded map). It has four sections:
+   - **Why I built this:** people should know who represents them.
+   - **Our principles:** **Non-partisan** (every party treated the same), **Verified data** (official sources with dates), **Privacy first** (no tracking, no personal data collected).
+   - **Data sources:** OpenStreetMap for the map (ODbL), and the Election Commission of India for election results later.
+   - **Who built this:** me, an MSc Cyber Security student at the University of Surrey, with a link to my GitHub code.
+7. **Checked my privacy promise.** I checked what a visitor's browser does when it opens my site:
+   - It only talks to my own website, with **no cookies** and **nothing saved** in the browser.
+   - The Kannada and English fonts are **stored on my own site** (Next.js does this), so visitors' browsers don't contact Google.
+   - Note: Vercel, my host, keeps basic server logs (like any web host). My own code doesn't collect anything.
 
 ### What I learned today
 
@@ -60,6 +69,8 @@
 | **Gradient** | A colour that slowly changes into another colour, like my yellow-to-red map. |
 | **Responsive design** | Making a page change its layout to fit any screen: phone, tablet or computer. |
 | **Licence** | The rules for using someone else's work. Always check it before using data or code from the internet. |
+| **Cookie** | A small note a website saves in your browser to remember you. Trackers use them. My site sets none. |
+| **Privacy by design** | Building privacy in from the start, for example by not collecting data I don't need, instead of adding it later. |
 
 ## What each tool is for
 
@@ -99,7 +110,7 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 
 - `app/page.tsx` → **my homepage**. Edit this to change what the page shows.
 - `app/explore/page.tsx` → the **Explore page** (address `/explore`), with the progress list.
-- `app/about/page.tsx` → the **About page** (address `/about`).
+- `app/about/page.tsx` → the **About page** (address `/about`): why I built this, principles, data sources, who built it.
 - `app/layout.tsx` → **the frame around every page** (header, page, footer; also sets the browser tab title).
 - `app/globals.css` → styles for the whole site, including my **brand colours** (`brand-red`, `brand-gold`, `cream`, `ink`).
 - `components/` → my **reusable pieces**: header, links, footer, map and the "Why this exists" cards.
