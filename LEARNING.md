@@ -18,6 +18,49 @@
 6. **Put my website online with Vercel.** Now anyone can visit it at:
    **https://state-karnataka.vercel.app**
 
+## 17 December 2026: design, map, purpose and Explore page
+
+1. **New design.** I gave the site its own look:
+   - an off-white background, with **deep red (#C8102E)** and **golden yellow (#FFCD00)** as accents (the Kannada flag colours)
+   - a **header** on every page: the name on the left, links to Home, Explore and About on the right
+   - a **footer** on every page: "Built by Nikhil Kumar" and the year
+   - new **Explore** and **About** pages
+   - It works on phones too: on very small screens the links move to a second row instead of getting cut off.
+2. **Karnataka map.** The homepage now has a map of all **31 districts**:
+   - The colour flows from yellow at the top to red at the bottom, with thin white borders between districts.
+   - Each district's name is written in **Kannada** (Noto Sans Kannada font).
+   - On a computer it sits on the right. On a phone it is faded behind the text.
+3. **Where the map data came from.** I first looked at DataMeet, but its data is from the **2011 Census (only 30 districts)**. Vijayanagara was created later. So I used **OpenStreetMap**, which has all 31.
+   - Licence: **ODbL**. I must give credit ("© OpenStreetMap contributors", which is in my footer) and share my map file under the same licence.
+   - The map file is `public/data/karnataka-districts.geojson`. The README next to it explains what I changed.
+   - Names are current: **Bengaluru North** was Bengaluru Rural, and **Bengaluru South** was Ramanagara.
+4. **Purpose section.** The homepage now says why the site exists:
+   - the subheading "Democracy works better when you know who represents you."
+   - the Kannada line **ನಮ್ಮ ಕ್ಷೇತ್ರ, ನಮ್ಮ ಪ್ರತಿನಿಧಿ** ("Our constituency, our representative")
+   - three cards: **Find your area**, **Know your representatives**, **Trust the facts**
+   - The tone is kept neutral: no opinions, no party bias.
+5. **Explore page.** Instead of an empty page, it now shows a **"Coming soon"** box and a progress list:
+   - ✅ Website set up and live
+   - ✅ Karnataka district map
+   - ⏳ Constituency boundaries
+   - ⏳ MLA and MP data (Election Commission of India)
+   - ⏳ Search by PIN code
+   - ⏳ Kannada and English
+
+   To tick off a step later, I change `done: false` to `done: true` in `app/explore/page.tsx`.
+
+### What I learned today
+
+| Idea | In simple words |
+|---|---|
+| **Component** | A reusable piece of a page, like a LEGO brick. The header, footer and map are components, so I write them once and use them everywhere. |
+| **Layout** | The frame around every page. The header and footer live there, so every page gets them automatically. |
+| **SVG** | A picture made of drawing instructions ("draw a line from here to here") instead of pixels. It stays sharp at any size. My map is an SVG. |
+| **GeoJSON** | A file of map shapes written as longitude/latitude points. |
+| **Gradient** | A colour that slowly changes into another colour, like my yellow-to-red map. |
+| **Responsive design** | Making a page change its layout to fit any screen: phone, tablet or computer. |
+| **Licence** | The rules for using someone else's work. Always check it before using data or code from the internet. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -55,8 +98,14 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 ## Important files in my project
 
 - `app/page.tsx` → **my homepage**. Edit this to change what the page shows.
-- `app/layout.tsx` → **the frame around every page** (also sets the browser tab title).
-- `app/globals.css` → styles for the whole site (colours, light/dark mode).
+- `app/explore/page.tsx` → the **Explore page** (address `/explore`), with the progress list.
+- `app/about/page.tsx` → the **About page** (address `/about`).
+- `app/layout.tsx` → **the frame around every page** (header, page, footer; also sets the browser tab title).
+- `app/globals.css` → styles for the whole site, including my **brand colours** (`brand-red`, `brand-gold`, `cream`, `ink`).
+- `components/` → my **reusable pieces**: header, links, footer, map and the "Why this exists" cards.
+- `lib/fonts.ts` → the Kannada font, shared by the map and the homepage.
+- `public/data/` → the **map data** file and its licence note.
+- `scripts/build-karnataka-map.mjs` → turns the map data into the SVG drawing.
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
 
@@ -70,6 +119,7 @@ npm run dev      # start my website, then open http://localhost:3000
 git add -A                          # pick all my changes to save
 git commit -m "What I changed"      # save a snapshot
 git push                            # upload to GitHub (this also updates the live site)
+npm run map:build                   # redraw the map after changing the map data
 ```
 
 These commands only work **inside the project folder**.
