@@ -25,6 +25,22 @@ export default function SiteFooter() {
           © <CurrentYear /> State Karnataka
         </p>
       </div>
+      <p className="mx-auto max-w-6xl px-4 pb-6 text-center text-xs text-ink/50 sm:px-6 sm:text-left">
+        Map data:{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          className="underline decoration-ink/30 underline-offset-2 hover:text-ink"
+        >
+          © OpenStreetMap contributors
+        </a>
+        , licensed under the{" "}
+        <a
+          href="https://opendatacommons.org/licenses/odbl/1-0/"
+          className="underline decoration-ink/30 underline-offset-2 hover:text-ink"
+        >
+          ODbL
+        </a>
+      </p>
     </footer>
   );
 }

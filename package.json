@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "map:build": "node scripts/build-karnataka-map.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
