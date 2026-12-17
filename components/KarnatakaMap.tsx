@@ -1,11 +1,5 @@
-import { Noto_Sans_Kannada } from "next/font/google";
+import { notoKannada } from "@/lib/fonts";
 import { districts, MAP_HEIGHT, MAP_WIDTH } from "./karnataka-map-data";
-
-// Kannada font for the district names
-const notoKannada = Noto_Sans_Kannada({
-  subsets: ["kannada"],
-  weight: ["500"],
-});
 
 export default function KarnatakaMap({ className = "" }: { className?: string }) {
   return (
@@ -48,6 +42,7 @@ export default function KarnatakaMap({ className = "" }: { className?: string })
           (drawn behind the letters) keeps them readable on the yellow part. */}
       <g
         className={notoKannada.className}
+        fontWeight={500}
         fill="#ffffff"
         stroke="rgba(110, 10, 25, 0.35)"
         strokeWidth={2.5}
