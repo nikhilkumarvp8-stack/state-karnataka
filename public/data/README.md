@@ -4,6 +4,7 @@
 |---|---|---|---|
 | `karnataka-districts.geojson` | 31 district outlines | © OpenStreetMap contributors | ODbL 1.0 |
 | `karnataka-assembly.geojson` | 224 assembly constituency outlines | DataMeet India community | CC BY 2.5 India |
+| `karnataka-loksabha.geojson` | 28 Lok Sabha constituency outlines | Built from the assembly file above | CC BY 2.5 India |
 
 Boundaries in both files are simplified and for illustration only. They are not an
 authoritative or legal map.
@@ -101,3 +102,49 @@ The 224 Karnataka Legislative Assembly constituencies, based on the 2008 delimit
   but the boundaries have not been checked against official ECI maps.
 - Some names use older official spellings (e.g. *Homnabad*, *Hadagalli*, *Bijapur*),
   as in the delimitation order.
+
+---
+
+## karnataka-loksabha.geojson
+
+The 28 Lok Sabha (parliamentary) constituencies of Karnataka, 2008 delimitation.
+
+- **How it was made:** each Lok Sabha seat is made of exactly 8 assembly
+  constituencies, so the 28 seats were built by **joining up the 224 assembly
+  constituencies** from `karnataka-assembly.geojson`, using each one's `pc_no`.
+  Both files were simplified together, so **every assembly constituency fits
+  exactly inside its Lok Sabha seat** and their shared borders are identical.
+- **Source and licence:** the same as the assembly file — DataMeet India community,
+  **CC BY 2.5 India** — https://creativecommons.org/licenses/by/2.5/in/
+- **Credit line:** "Lok Sabha constituency boundaries: derived from DataMeet India
+  community assembly constituency data, CC BY 2.5 India (modified)."
+- **Made:** 17 December 2026
+
+### Fields
+
+| Field | Example | Meaning |
+|---|---|---|
+| `pc_no` | `26` | Lok Sabha constituency number, 1–28 |
+| `name` | `Bangalore South` | Name in English (ECI spelling, without "(SC)"/"(ST)") |
+| `reserved` | `"SC"`, `"ST"` or `null` | Seat reserved for Scheduled Castes or Scheduled Tribes (5 SC, 2 ST) |
+| `label_lon`, `label_lat` | | A point inside the seat, for placing its name |
+
+### The Bengaluru patch
+
+The 9.6 km² unassigned area in south-east Bengaluru (see the assembly file notes) is
+**included in 26 Bangalore South** here. Both of DataMeet's own Lok Sabha maps
+(`india_pc_2019`, CC BY-SA 2.5 India, and `india_pc_2019_simplified`, CC0) place it in
+Bangalore South. It is still left out of the assembly file, because which assembly
+constituency it belongs to is not known.
+
+### Checks done
+
+- 28 seats, numbered 1–28; 5 SC and 2 ST reserved seats
+- Every assembly constituency is 100% inside its Lok Sabha seat; no two seats overlap
+- Compared with DataMeet's separate 2019 Lok Sabha map: 97–99.5% overlap for every
+  seat (Bengaluru's city seats 96–97%, because DataMeet's assembly and Lok Sabha maps
+  were scraped from different government websites)
+- Two seats contain small **enclaves** from the source data: a 3.5 km² piece of
+  Tarikere (Udupi Chikmagalur seat) inside Hassan, and a 2.8 km² piece of
+  Chamundeshwari (Mysore seat) inside Chamarajanagar
+- All 28 shapes are valid
