@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import KarnatakaMap from "@/components/KarnatakaMap";
+import ConstituencyPreview from "@/components/ConstituencyPreview";
 
 export const metadata: Metadata = {
   title: "Explore",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 const progress = [
   { label: "Website set up and live", done: true },
   { label: "Karnataka district map", done: true },
-  { label: "Constituency boundaries", done: false },
+  { label: "Constituency boundaries", done: true },
   { label: "MLA and MP data (Election Commission of India)", done: false },
   { label: "Search by PIN code", done: false },
   { label: "Kannada and English", done: false },
@@ -35,8 +36,8 @@ export default function ExplorePage() {
   return (
     <section className="relative flex flex-1 overflow-hidden">
       {/* Faded Karnataka map in the background, like the homepage on phones */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.12] lg:justify-end lg:pr-16">
-        <KarnatakaMap className="h-[95%] w-auto max-w-full" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[900px] max-h-full justify-center pt-8 opacity-[0.12] lg:justify-end lg:pr-16">
+        <KarnatakaMap className="h-full w-auto max-w-full" />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
@@ -91,6 +92,22 @@ export default function ExplorePage() {
             ))}
           </ul>
         </div>
+
+        {/* Early preview: the 224 constituency outlines, straight from the data file */}
+        <section
+          aria-labelledby="preview-heading"
+          className="mt-10 max-w-xl rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand-red/10 px-3 py-1 text-sm font-semibold text-brand-red">
+            Preview
+          </span>
+          <h2 id="preview-heading" className="mt-4 text-xl font-semibold sm:text-2xl">
+            All 224 assembly constituencies
+          </h2>
+          <div className="mt-6">
+            <ConstituencyPreview />
+          </div>
+        </section>
       </div>
     </section>
   );

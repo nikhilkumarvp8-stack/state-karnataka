@@ -40,6 +40,21 @@ export default function SiteFooter() {
         >
           ODbL
         </a>
+        . Constituency boundaries:{" "}
+        <a
+          href="https://github.com/datameet/maps"
+          className="underline decoration-ink/30 underline-offset-2 hover:text-ink"
+        >
+          DataMeet India community
+        </a>
+        ,{" "}
+        <a
+          href="https://creativecommons.org/licenses/by/2.5/in/"
+          className="underline decoration-ink/30 underline-offset-2 hover:text-ink"
+        >
+          CC BY 2.5 India
+        </a>{" "}
+        (modified).
       </p>
     </footer>
   );
