@@ -1,0 +1,1570 @@
+[
+ {
+  "ac_no": 1,
+  "slug": "nippani",
+  "name": "Nippani",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 2,
+  "slug": "chikkodi-sadalga",
+  "name": "Chikkodi-Sadalga",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 3,
+  "slug": "athani",
+  "name": "Athani",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 4,
+  "slug": "kagwad",
+  "name": "Kagwad",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 5,
+  "slug": "kudachi",
+  "name": "Kudachi",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 6,
+  "slug": "raybag",
+  "name": "Raybag",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 7,
+  "slug": "hukkeri",
+  "name": "Hukkeri",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 8,
+  "slug": "arabhavi",
+  "name": "Arabhavi",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 9,
+  "slug": "gokak",
+  "name": "Gokak",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 10,
+  "slug": "yemkanmardi",
+  "name": "Yemkanmardi",
+  "district": "Belagavi",
+  "pc_name": "Chikkodi"
+ },
+ {
+  "ac_no": 11,
+  "slug": "belgaum-uttar",
+  "name": "Belgaum Uttar",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 12,
+  "slug": "belgaum-dakshin",
+  "name": "Belgaum Dakshin",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 13,
+  "slug": "belgaum-rural",
+  "name": "Belgaum Rural",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 14,
+  "slug": "khanapur",
+  "name": "Khanapur",
+  "district": "Belagavi",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 15,
+  "slug": "kittur",
+  "name": "Kittur",
+  "district": "Belagavi",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 16,
+  "slug": "bailhongal",
+  "name": "Bailhongal",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 17,
+  "slug": "saundatti-yellamma",
+  "name": "Saundatti Yellamma",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 18,
+  "slug": "ramdurg",
+  "name": "Ramdurg",
+  "district": "Belagavi",
+  "pc_name": "Belgaum"
+ },
+ {
+  "ac_no": 19,
+  "slug": "mudhol",
+  "name": "Mudhol",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 20,
+  "slug": "terdal",
+  "name": "Terdal",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 21,
+  "slug": "jamkhandi",
+  "name": "Jamkhandi",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 22,
+  "slug": "bilgi",
+  "name": "Bilgi",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 23,
+  "slug": "badami",
+  "name": "Badami",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 24,
+  "slug": "bagalkot",
+  "name": "Bagalkot",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 25,
+  "slug": "hungund",
+  "name": "Hungund",
+  "district": "Bagalkote",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 26,
+  "slug": "muddebihal",
+  "name": "Muddebihal",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 27,
+  "slug": "devar-hippargi",
+  "name": "Devar Hippargi",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 28,
+  "slug": "basavana-bagevadi",
+  "name": "Basavana Bagevadi",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 29,
+  "slug": "babaleshwar",
+  "name": "Babaleshwar",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 30,
+  "slug": "bijapur-city",
+  "name": "Bijapur City",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 31,
+  "slug": "nagthan",
+  "name": "Nagthan",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 32,
+  "slug": "indi",
+  "name": "Indi",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 33,
+  "slug": "sindgi",
+  "name": "Sindgi",
+  "district": "Vijayapura",
+  "pc_name": "Bijapur"
+ },
+ {
+  "ac_no": 34,
+  "slug": "afzalpur",
+  "name": "Afzalpur",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 35,
+  "slug": "jevargi",
+  "name": "Jevargi",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 36,
+  "slug": "shorapur",
+  "name": "Shorapur",
+  "district": "Yadgir",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 37,
+  "slug": "shahapur",
+  "name": "Shahapur",
+  "district": "Yadgir",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 38,
+  "slug": "yadgir",
+  "name": "Yadgir",
+  "district": "Yadgir",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 39,
+  "slug": "gurmitkal",
+  "name": "Gurmitkal",
+  "district": "Yadgir",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 40,
+  "slug": "chittapur",
+  "name": "Chittapur",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 41,
+  "slug": "sedam",
+  "name": "Sedam",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 42,
+  "slug": "chincholi",
+  "name": "Chincholi",
+  "district": "Kalaburagi",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 43,
+  "slug": "gulbarga-rural",
+  "name": "Gulbarga Rural",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 44,
+  "slug": "gulbarga-dakshin",
+  "name": "Gulbarga Dakshin",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 45,
+  "slug": "gulbarga-uttar",
+  "name": "Gulbarga Uttar",
+  "district": "Kalaburagi",
+  "pc_name": "Gulbarga"
+ },
+ {
+  "ac_no": 46,
+  "slug": "aland",
+  "name": "Aland",
+  "district": "Kalaburagi",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 47,
+  "slug": "basavakalyan",
+  "name": "Basavakalyan",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 48,
+  "slug": "homnabad",
+  "name": "Homnabad",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 49,
+  "slug": "bidar-south",
+  "name": "Bidar South",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 50,
+  "slug": "bidar",
+  "name": "Bidar",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 51,
+  "slug": "bhalki",
+  "name": "Bhalki",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 52,
+  "slug": "aurad",
+  "name": "Aurad",
+  "district": "Bidar",
+  "pc_name": "Bidar"
+ },
+ {
+  "ac_no": 53,
+  "slug": "raichur-rural",
+  "name": "Raichur Rural",
+  "district": "Raichur",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 54,
+  "slug": "raichur",
+  "name": "Raichur",
+  "district": "Raichur",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 55,
+  "slug": "manvi",
+  "name": "Manvi",
+  "district": "Raichur",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 56,
+  "slug": "devadurga",
+  "name": "Devadurga",
+  "district": "Raichur",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 57,
+  "slug": "lingsugur",
+  "name": "Lingsugur",
+  "district": "Raichur",
+  "pc_name": "Raichur"
+ },
+ {
+  "ac_no": 58,
+  "slug": "sindhanur",
+  "name": "Sindhanur",
+  "district": "Raichur",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 59,
+  "slug": "maski",
+  "name": "Maski",
+  "district": "Raichur",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 60,
+  "slug": "kushtagi",
+  "name": "Kushtagi",
+  "district": "Koppal",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 61,
+  "slug": "kanakagiri",
+  "name": "Kanakagiri",
+  "district": "Koppal",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 62,
+  "slug": "gangawati",
+  "name": "Gangawati",
+  "district": "Koppal",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 63,
+  "slug": "yelburga",
+  "name": "Yelburga",
+  "district": "Koppal",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 64,
+  "slug": "koppal",
+  "name": "Koppal",
+  "district": "Koppal",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 65,
+  "slug": "shirahatti",
+  "name": "Shirahatti",
+  "district": "Gadag",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 66,
+  "slug": "gadag",
+  "name": "Gadag",
+  "district": "Gadag",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 67,
+  "slug": "ron",
+  "name": "Ron",
+  "district": "Gadag",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 68,
+  "slug": "nargund",
+  "name": "Nargund",
+  "district": "Gadag",
+  "pc_name": "Bagalkot"
+ },
+ {
+  "ac_no": 69,
+  "slug": "navalgund",
+  "name": "Navalgund",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 70,
+  "slug": "kundgol",
+  "name": "Kundgol",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 71,
+  "slug": "dharwad",
+  "name": "Dharwad",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 72,
+  "slug": "hubli-dharwad-east",
+  "name": "Hubli-Dharwad-East",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 73,
+  "slug": "hubli-dharwad-central",
+  "name": "Hubli-Dharwad-Central",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 74,
+  "slug": "hubli-dharwad-west",
+  "name": "Hubli-Dharwad-West",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 75,
+  "slug": "kalghatgi",
+  "name": "Kalghatgi",
+  "district": "Dharwad",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 76,
+  "slug": "haliyal",
+  "name": "Haliyal",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 77,
+  "slug": "karwar",
+  "name": "Karwar",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 78,
+  "slug": "kumta",
+  "name": "Kumta",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 79,
+  "slug": "bhatkal",
+  "name": "Bhatkal",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 80,
+  "slug": "sirsi",
+  "name": "Sirsi",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 81,
+  "slug": "yellapur",
+  "name": "Yellapur",
+  "district": "Uttara Kannada",
+  "pc_name": "Uttara Kannada"
+ },
+ {
+  "ac_no": 82,
+  "slug": "hangal",
+  "name": "Hangal",
+  "district": "Haveri",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 83,
+  "slug": "shiggaon",
+  "name": "Shiggaon",
+  "district": "Haveri",
+  "pc_name": "Dharwad"
+ },
+ {
+  "ac_no": 84,
+  "slug": "haveri",
+  "name": "Haveri",
+  "district": "Haveri",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 85,
+  "slug": "byadgi",
+  "name": "Byadgi",
+  "district": "Haveri",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 86,
+  "slug": "hirekerur",
+  "name": "Hirekerur",
+  "district": "Haveri",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 87,
+  "slug": "ranibennur",
+  "name": "Ranibennur",
+  "district": "Haveri",
+  "pc_name": "Haveri"
+ },
+ {
+  "ac_no": 88,
+  "slug": "hadagalli",
+  "name": "Hadagalli",
+  "district": "Vijayanagara",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 89,
+  "slug": "hagaribommanahalli",
+  "name": "Hagaribommanahalli",
+  "district": "Vijayanagara",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 90,
+  "slug": "vijayanagara",
+  "name": "Vijayanagara",
+  "district": "Vijayanagara",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 91,
+  "slug": "kampli",
+  "name": "Kampli",
+  "district": "Ballari",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 92,
+  "slug": "siruguppa",
+  "name": "Siruguppa",
+  "district": "Ballari",
+  "pc_name": "Koppal"
+ },
+ {
+  "ac_no": 93,
+  "slug": "bellary",
+  "name": "Bellary",
+  "district": "Ballari",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 94,
+  "slug": "bellary-city",
+  "name": "Bellary City",
+  "district": "Ballari",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 95,
+  "slug": "sandur",
+  "name": "Sandur",
+  "district": "Ballari",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 96,
+  "slug": "kudligi",
+  "name": "Kudligi",
+  "district": "Vijayanagara",
+  "pc_name": "Bellary"
+ },
+ {
+  "ac_no": 97,
+  "slug": "molakalmuru",
+  "name": "Molakalmuru",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 98,
+  "slug": "challakere",
+  "name": "Challakere",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 99,
+  "slug": "chitradurga",
+  "name": "Chitradurga",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 100,
+  "slug": "hiriyur",
+  "name": "Hiriyur",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 101,
+  "slug": "hosadurga",
+  "name": "Hosadurga",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 102,
+  "slug": "holalkere",
+  "name": "Holalkere",
+  "district": "Chitradurga",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 103,
+  "slug": "jagalur",
+  "name": "Jagalur",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 104,
+  "slug": "harapanahalli",
+  "name": "Harapanahalli",
+  "district": "Vijayanagara",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 105,
+  "slug": "harihar",
+  "name": "Harihar",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 106,
+  "slug": "davanagere-north",
+  "name": "Davanagere North",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 107,
+  "slug": "davanagere-south",
+  "name": "Davanagere South",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 108,
+  "slug": "mayakonda",
+  "name": "Mayakonda",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 109,
+  "slug": "channagiri",
+  "name": "Channagiri",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 110,
+  "slug": "honnali",
+  "name": "Honnali",
+  "district": "Davanagere",
+  "pc_name": "Davanagere"
+ },
+ {
+  "ac_no": 111,
+  "slug": "shimoga-rural",
+  "name": "Shimoga Rural",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 112,
+  "slug": "bhadravati",
+  "name": "Bhadravati",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 113,
+  "slug": "shimoga",
+  "name": "Shimoga",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 114,
+  "slug": "tirthahalli",
+  "name": "Tirthahalli",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 115,
+  "slug": "shikaripura",
+  "name": "Shikaripura",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 116,
+  "slug": "sorab",
+  "name": "Sorab",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 117,
+  "slug": "sagar",
+  "name": "Sagar",
+  "district": "Shivamogga",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 118,
+  "slug": "byndoor",
+  "name": "Byndoor",
+  "district": "Udupi",
+  "pc_name": "Shimoga"
+ },
+ {
+  "ac_no": 119,
+  "slug": "kundapura",
+  "name": "Kundapura",
+  "district": "Udupi",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 120,
+  "slug": "udupi",
+  "name": "Udupi",
+  "district": "Udupi",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 121,
+  "slug": "kapu",
+  "name": "Kapu",
+  "district": "Udupi",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 122,
+  "slug": "karkal",
+  "name": "Karkal",
+  "district": "Udupi",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 123,
+  "slug": "sringeri",
+  "name": "Sringeri",
+  "district": "Chikkamagaluru",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 124,
+  "slug": "mudigere",
+  "name": "Mudigere",
+  "district": "Chikkamagaluru",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 125,
+  "slug": "chikmagalur",
+  "name": "Chikmagalur",
+  "district": "Chikkamagaluru",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 126,
+  "slug": "tarikere",
+  "name": "Tarikere",
+  "district": "Chikkamagaluru",
+  "pc_name": "Udupi Chikmagalur"
+ },
+ {
+  "ac_no": 127,
+  "slug": "kadur",
+  "name": "Kadur",
+  "district": "Chikkamagaluru",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 128,
+  "slug": "chiknayakanhalli",
+  "name": "Chiknayakanhalli",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 129,
+  "slug": "tiptur",
+  "name": "Tiptur",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 130,
+  "slug": "turuvekere",
+  "name": "Turuvekere",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 131,
+  "slug": "kunigal",
+  "name": "Kunigal",
+  "district": "Tumakuru",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 132,
+  "slug": "tumkur-city",
+  "name": "Tumkur City",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 133,
+  "slug": "tumkur-rural",
+  "name": "Tumkur Rural",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 134,
+  "slug": "koratagere",
+  "name": "Koratagere",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 135,
+  "slug": "gubbi",
+  "name": "Gubbi",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 136,
+  "slug": "sira",
+  "name": "Sira",
+  "district": "Tumakuru",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 137,
+  "slug": "pavagada",
+  "name": "Pavagada",
+  "district": "Tumakuru",
+  "pc_name": "Chitradurga"
+ },
+ {
+  "ac_no": 138,
+  "slug": "madhugiri",
+  "name": "Madhugiri",
+  "district": "Tumakuru",
+  "pc_name": "Tumkur"
+ },
+ {
+  "ac_no": 139,
+  "slug": "gauribidanur",
+  "name": "Gauribidanur",
+  "district": "Chikkaballapura",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 140,
+  "slug": "bagepalli",
+  "name": "Bagepalli",
+  "district": "Chikkaballapura",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 141,
+  "slug": "chikkaballapur",
+  "name": "Chikkaballapur",
+  "district": "Chikkaballapura",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 142,
+  "slug": "sidlaghatta",
+  "name": "Sidlaghatta",
+  "district": "Chikkaballapura",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 143,
+  "slug": "chintamani",
+  "name": "Chintamani",
+  "district": "Chikkaballapura",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 144,
+  "slug": "srinivaspur",
+  "name": "Srinivaspur",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 145,
+  "slug": "mulbagal",
+  "name": "Mulbagal",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 146,
+  "slug": "kolar-gold-field",
+  "name": "Kolar Gold Field",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 147,
+  "slug": "bangarapet",
+  "name": "Bangarapet",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 148,
+  "slug": "kolar",
+  "name": "Kolar",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 149,
+  "slug": "malur",
+  "name": "Malur",
+  "district": "Kolar",
+  "pc_name": "Kolar"
+ },
+ {
+  "ac_no": 150,
+  "slug": "yelahanka",
+  "name": "Yelahanka",
+  "district": "Bengaluru Urban",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 151,
+  "slug": "k-r-pura",
+  "name": "K.R.Pura",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 152,
+  "slug": "byatarayanapura",
+  "name": "Byatarayanapura",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 153,
+  "slug": "yeshvanthapura",
+  "name": "Yeshvanthapura",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 154,
+  "slug": "rajarajeshwarinagar",
+  "name": "Rajarajeshwarinagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 155,
+  "slug": "dasarahalli",
+  "name": "Dasarahalli",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 156,
+  "slug": "mahalakshmi-layout",
+  "name": "Mahalakshmi Layout",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 157,
+  "slug": "malleshwaram",
+  "name": "Malleshwaram",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 158,
+  "slug": "hebbal",
+  "name": "Hebbal",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 159,
+  "slug": "pulakeshinagar",
+  "name": "Pulakeshinagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore North"
+ },
+ {
+  "ac_no": 160,
+  "slug": "sarvagnanagar",
+  "name": "Sarvagnanagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 161,
+  "slug": "c-v-raman-nagar",
+  "name": "C.V. Raman Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 162,
+  "slug": "shivajinagar",
+  "name": "Shivajinagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 163,
+  "slug": "shanti-nagar",
+  "name": "Shanti Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 164,
+  "slug": "gandhi-nagar",
+  "name": "Gandhi Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 165,
+  "slug": "rajaji-nagar",
+  "name": "Rajaji Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 166,
+  "slug": "govindraj-nagar",
+  "name": "Govindraj Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 167,
+  "slug": "vijay-nagar",
+  "name": "Vijay Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 168,
+  "slug": "chamrajpet",
+  "name": "Chamrajpet",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 169,
+  "slug": "chickpet",
+  "name": "Chickpet",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 170,
+  "slug": "basavanagudi",
+  "name": "Basavanagudi",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 171,
+  "slug": "padmanaba-nagar",
+  "name": "Padmanaba Nagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 172,
+  "slug": "b-t-m-layout",
+  "name": "B.T.M Layout",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 173,
+  "slug": "jayanagar",
+  "name": "Jayanagar",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 174,
+  "slug": "mahadevapura",
+  "name": "Mahadevapura",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Central"
+ },
+ {
+  "ac_no": 175,
+  "slug": "bommanahalli",
+  "name": "Bommanahalli",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore South"
+ },
+ {
+  "ac_no": 176,
+  "slug": "bangalore-south",
+  "name": "Bangalore South",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 177,
+  "slug": "anekal",
+  "name": "Anekal",
+  "district": "Bengaluru Urban",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 178,
+  "slug": "hosakote",
+  "name": "Hosakote",
+  "district": "Bengaluru North",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 179,
+  "slug": "devanahalli",
+  "name": "Devanahalli",
+  "district": "Bengaluru North",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 180,
+  "slug": "doddaballapur",
+  "name": "Doddaballapur",
+  "district": "Bengaluru North",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 181,
+  "slug": "nelamangala",
+  "name": "Nelamangala",
+  "district": "Bengaluru North",
+  "pc_name": "Chikkballapur"
+ },
+ {
+  "ac_no": 182,
+  "slug": "magadi",
+  "name": "Magadi",
+  "district": "Bengaluru South",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 183,
+  "slug": "ramanagaram",
+  "name": "Ramanagaram",
+  "district": "Bengaluru South",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 184,
+  "slug": "kanakapura",
+  "name": "Kanakapura",
+  "district": "Bengaluru South",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 185,
+  "slug": "channapatna",
+  "name": "Channapatna",
+  "district": "Bengaluru South",
+  "pc_name": "Bangalore Rural"
+ },
+ {
+  "ac_no": 186,
+  "slug": "malavalli",
+  "name": "Malavalli",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 187,
+  "slug": "maddur",
+  "name": "Maddur",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 188,
+  "slug": "melukote",
+  "name": "Melukote",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 189,
+  "slug": "mandya",
+  "name": "Mandya",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 190,
+  "slug": "shrirangapattana",
+  "name": "Shrirangapattana",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 191,
+  "slug": "nagamangala",
+  "name": "Nagamangala",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 192,
+  "slug": "krishnarajpet",
+  "name": "Krishnarajpet",
+  "district": "Mandya",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 193,
+  "slug": "shravanabelagola",
+  "name": "Shravanabelagola",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 194,
+  "slug": "arsikere",
+  "name": "Arsikere",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 195,
+  "slug": "belur",
+  "name": "Belur",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 196,
+  "slug": "hassan",
+  "name": "Hassan",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 197,
+  "slug": "holenarasipur",
+  "name": "Holenarasipur",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 198,
+  "slug": "arkalgud",
+  "name": "Arkalgud",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 199,
+  "slug": "sakleshpur",
+  "name": "Sakleshpur",
+  "district": "Hassan",
+  "pc_name": "Hassan"
+ },
+ {
+  "ac_no": 200,
+  "slug": "belthangady",
+  "name": "Belthangady",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 201,
+  "slug": "moodabidri",
+  "name": "Moodabidri",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 202,
+  "slug": "mangalore-city-north",
+  "name": "Mangalore City North",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 203,
+  "slug": "mangalore-city-south",
+  "name": "Mangalore City South",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 204,
+  "slug": "mangalore",
+  "name": "Mangalore",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 205,
+  "slug": "bantval",
+  "name": "Bantval",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 206,
+  "slug": "puttur",
+  "name": "Puttur",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 207,
+  "slug": "sullia",
+  "name": "Sullia",
+  "district": "Dakshina Kannada",
+  "pc_name": "Dakshina Kannada"
+ },
+ {
+  "ac_no": 208,
+  "slug": "madikeri",
+  "name": "Madikeri",
+  "district": "Kodagu",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 209,
+  "slug": "virajpet",
+  "name": "Virajpet",
+  "district": "Kodagu",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 210,
+  "slug": "piriyapatna",
+  "name": "Piriyapatna",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 211,
+  "slug": "krishnarajanagara",
+  "name": "Krishnarajanagara",
+  "district": "Mysuru",
+  "pc_name": "Mandya"
+ },
+ {
+  "ac_no": 212,
+  "slug": "hunsur",
+  "name": "Hunsur",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 213,
+  "slug": "heggadadevankote",
+  "name": "Heggadadevankote",
+  "district": "Mysuru",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 214,
+  "slug": "nanjangud",
+  "name": "Nanjangud",
+  "district": "Mysuru",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 215,
+  "slug": "chamundeshwari",
+  "name": "Chamundeshwari",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 216,
+  "slug": "krishnaraja",
+  "name": "Krishnaraja",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 217,
+  "slug": "chamaraja",
+  "name": "Chamaraja",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 218,
+  "slug": "narasimharaja",
+  "name": "Narasimharaja",
+  "district": "Mysuru",
+  "pc_name": "Mysore"
+ },
+ {
+  "ac_no": 219,
+  "slug": "varuna",
+  "name": "Varuna",
+  "district": "Mysuru",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 220,
+  "slug": "t-narasipur",
+  "name": "T.Narasipur",
+  "district": "Mysuru",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 221,
+  "slug": "hanur",
+  "name": "Hanur",
+  "district": "Chamarajanagar",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 222,
+  "slug": "kollegal",
+  "name": "Kollegal",
+  "district": "Chamarajanagar",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 223,
+  "slug": "chamarajanagar",
+  "name": "Chamarajanagar",
+  "district": "Chamarajanagar",
+  "pc_name": "Chamarajanagar"
+ },
+ {
+  "ac_no": 224,
+  "slug": "gundlupet",
+  "name": "Gundlupet",
+  "district": "Chamarajanagar",
+  "pc_name": "Chamarajanagar"
+ }
+]

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type {
   ExpressionSpecification,
   IControl,
@@ -9,6 +10,7 @@ import type {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
+import { constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
 // No API key, no cookies. Its credit ("OpenFreeMap © OpenMapTiles Data from
@@ -51,10 +53,6 @@ const IS_HIGHLIGHTED: ExpressionSpecification = [
   ["boolean", ["feature-state", "selected"], false],
 ];
 
-// What is selected right now (React "state"). `open` is false while the panel
-// slides away, so its content can stay visible during the animation.
-type Selection = { constituency: Constituency; open: boolean } | null;
-
 // The smallest box around a constituency's shape, for zooming to it
 function boundsOf(geometry: GeoJSON.Geometry): LngLatBoundsLike {
   let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
@@ -79,13 +77,47 @@ export default function ConstituencyMap() {
   const highlightedRef = useRef<number | null>(null); // which one has "selected" on the map
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [selection, setSelection] = useState<Selection>(null);
+  // Every constituency's details, keyed by number (filled in once the data has loaded)
+  const [details, setDetails] = useState<Map<number, Constituency> | null>(null);
+
+  // ---- What is selected right now comes from the web address ---------------
+  // /explore      -> nothing selected
+  // /explore/ron  -> Ron (67) selected, panel open
+  // Unknown addresses (e.g. /explore/abcxyz) select nothing.
+  const pathname = usePathname();
+  const router = useRouter();
+  const slug = pathname.startsWith("/explore/") ? pathname.slice("/explore/".length) : null;
+  const selectedId = (slug && findBySlug(slug)?.ac_no) || null;
+  const current = selectedId !== null ? (details?.get(selectedId) ?? null) : null;
+  const isOpen = current !== null;
+
+  // Keep showing the last constituency while the panel slides away
+  const [lastShown, setLastShown] = useState<Constituency | null>(null);
+  if (current && current !== lastShown) setLastShown(current);
+
+  // Change the selection by changing the address. This adds a step to the
+  // browser history, so the Back button returns to the previous view.
+  const goTo = useCallback(
+    (acNo: number | null) => {
+      const c = acNo === null ? undefined : findByNumber(acNo);
+      router.push(c ? constituencyPath(c) : "/explore", { scroll: false });
+    },
+    [router],
+  );
+
+  // The map's click handler is set up once, so it reads these through refs
+  const goToRef = useRef(goTo);
+  const selectedRef = useRef(selectedId);
+  useEffect(() => {
+    goToRef.current = goTo;
+    selectedRef.current = selectedId;
+  });
 
   // Close the panel, and put keyboard focus back on the map (not the top of the page)
   const closePanel = useCallback(() => {
-    setSelection((current) => (current ? { ...current, open: false } : null));
+    goTo(null);
     mapRef.current?.getCanvas().focus({ preventScroll: true });
-  }, []);
+  }, [goTo]);
 
   // ---- 1. Create the map once ------------------------------------------------
   useEffect(() => {
@@ -168,9 +200,13 @@ export default function ConstituencyMap() {
           return;
         }
         if (cancelled) return;
+        const detailsByNumber = new Map<number, Constituency>();
         for (const feature of data.features) {
-          shapesRef.current.set(Number(feature.properties?.ac_no), feature.geometry);
+          const acNo = Number(feature.properties?.ac_no);
+          shapesRef.current.set(acNo, feature.geometry);
+          detailsByNumber.set(acNo, feature.properties as Constituency);
         }
+        setDetails(detailsByNumber);
 
         // Our data goes underneath the base map's place names, so towns stay readable
         const firstLabelLayer = m.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
@@ -302,10 +338,10 @@ export default function ConstituencyMap() {
           const [feature] = m.queryRenderedFeatures(event.point, { layers: ["assembly-fill"] });
           if (feature) {
             label.remove(); // the panel shows the details now
-            setSelection({ constituency: feature.properties as Constituency, open: true });
-          } else {
-            // Clicked outside Karnataka: close the panel
-            setSelection((current) => (current ? { ...current, open: false } : null));
+            const id = Number(feature.id);
+            if (id !== selectedRef.current) goToRef.current(id); // e.g. go to /explore/ron
+          } else if (selectedRef.current !== null) {
+            goToRef.current(null); // clicked outside Karnataka: back to /explore
           }
         });
 
@@ -328,7 +364,6 @@ export default function ConstituencyMap() {
   }, []);
 
   // ---- 2. When the selection changes: update the highlight and zoom --------
-  const selectedId = selection?.open ? selection.constituency.ac_no : null;
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.getSource("assembly")) return;
@@ -357,10 +392,9 @@ export default function ConstituencyMap() {
       duration: 900,
       essential: false, // skipped for people who ask their device for less motion
     });
-  }, [selectedId]);
+  }, [selectedId, status]); // also runs once the map is ready, for links opened directly
 
   // ---- 3. The Escape key closes the panel ----------------------------------
-  const isOpen = selection?.open ?? false;
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -392,7 +426,7 @@ export default function ConstituencyMap() {
       )}
       <ConstituencyPanel
         ref={panelRef}
-        constituency={selection?.constituency ?? null}
+        constituency={current ?? lastShown}
         open={isOpen}
         onClose={closePanel}
       />

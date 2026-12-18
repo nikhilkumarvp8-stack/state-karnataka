@@ -17,7 +17,11 @@ export default function NavLinks() {
     <nav aria-label="Main" className="ml-auto">
       <ul className="flex items-center gap-0.5 sm:gap-2">
         {links.map((link) => {
-          const isActive = pathname === link.href;
+          // "Explore" stays highlighted on /explore/ron too
+          const isActive =
+            link.href === "/"
+              ? pathname === "/"
+              : pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
             <li key={link.href}>
               <Link

@@ -63,6 +63,23 @@ const pcName = new Map(lokSabha.map((p) => [p.pc_no, p.name]));
 const unknownSeat = assembly.filter((p) => !pcName.has(p.pc_no)).map((p) => p.ac_no);
 check(unknownSeat.length === 0, `Every assembly constituency belongs to a Lok Sabha seat in the Lok Sabha file${unknownSeat.length ? ` — not for ${unknownSeat.join(", ")}` : ""}`);
 
+console.log("\nWeb addresses (lib/constituencies.json)");
+let index = [];
+try {
+  index = JSON.parse(readFileSync("lib/constituencies.json", "utf8"));
+} catch (error) {
+  check(false, `lib/constituencies.json could not be read: ${error.message}`);
+}
+const indexByNo = new Map(index.map((c) => [c.ac_no, c]));
+const mismatched = assembly
+  .filter((p) => indexByNo.get(p.ac_no)?.name !== p.name)
+  .map((p) => p.ac_no);
+const slugs = index.map((c) => c.slug);
+check(index.length === assembly.length && mismatched.length === 0,
+  `Every constituency has a web address${mismatched.length ? ` — missing or outdated for ${mismatched.join(", ")} (run npm run data:index)` : ""}`);
+check(new Set(slugs).size === slugs.length, "No two constituencies share a web address");
+check(slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)), "Every web address uses only a–z, 0–9 and hyphens");
+
 console.log("\nFile sizes (download size is what a phone actually fetches, compressed)");
 for (const path of [ASSEMBLY, LOK_SABHA]) {
   try {
