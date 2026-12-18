@@ -52,12 +52,53 @@ const principles: { title: string; text: string; icon: ReactNode }[] = [
   },
 ];
 
+// Every dataset the site uses, with its licence. Add new sources here.
+const dataSources = [
+  {
+    title: "District boundaries",
+    what: "Karnataka's 31 districts",
+    source: "© OpenStreetMap contributors",
+    sourceUrl: "https://www.openstreetmap.org/copyright",
+    licence: "Open Database License (ODbL) 1.0",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+    changes: "Simplified the shapes and checked the Kannada names by hand.",
+  },
+  {
+    title: "Assembly constituency boundaries",
+    what: "All 224 constituencies, 2008 delimitation",
+    source: "DataMeet India community",
+    sourceUrl: "https://github.com/datameet/maps",
+    licence: "Creative Commons Attribution 2.5 India (CC BY 2.5 IN)",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.5/in/",
+    changes:
+      "Kept only Karnataka, simplified the shapes, tidied names and added current districts.",
+  },
+  {
+    title: "Lok Sabha constituency boundaries",
+    what: "All 28 constituencies, 2008 delimitation",
+    source: "Built from DataMeet's assembly constituency data",
+    sourceUrl: "https://github.com/datameet/maps",
+    licence: "Creative Commons Attribution 2.5 India (CC BY 2.5 IN)",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.5/in/",
+    changes: "Joined the 8 assembly constituencies that make up each Lok Sabha seat.",
+  },
+  {
+    title: "Election results",
+    what: "MLAs, MPs and results (coming soon)",
+    source: "Election Commission of India",
+    sourceUrl: "https://www.eci.gov.in/",
+    licence: "Terms of use will be checked before any data is added",
+    licenceUrl: null,
+    changes: "Not added yet. Every result will show its source and date.",
+  },
+];
+
 // A heading with the small gold bar above it, used for every section
 function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
     <>
       <div aria-hidden="true" className="mb-3 h-1.5 w-12 rounded-full bg-brand-gold" />
-      <h2 id={id} className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+      <h2 id={id} className="scroll-mt-28 text-2xl font-extrabold tracking-tight sm:text-3xl">
         {children}
       </h2>
     </>
@@ -128,40 +169,60 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        {/* Data sources and Who built this, side by side on large screens */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-8">
-          <section aria-labelledby="sources">
-            <SectionHeading id="sources">Data sources</SectionHeading>
-            <Card className="mt-6">
-              <ul className="space-y-5">
-                <li>
-                  <h3 className="font-bold">Map data</h3>
-                  <p className="mt-1 leading-relaxed text-ink/75">
-                    From{" "}
-                    <a href="https://www.openstreetmap.org/copyright" className={linkClass}>
-                      © OpenStreetMap contributors
-                    </a>
-                    , licensed under the{" "}
-                    <a href="https://opendatacommons.org/licenses/odbl/1-0/" className={linkClass}>
-                      Open Database License (ODbL)
-                    </a>
-                    .
-                  </p>
-                </li>
-                <li>
-                  <h3 className="font-bold">Election results</h3>
-                  <p className="mt-1 leading-relaxed text-ink/75">
-                    Will come from the{" "}
-                    <a href="https://www.eci.gov.in/" className={linkClass}>
-                      Election Commission of India
-                    </a>
-                    .
-                  </p>
-                </li>
-              </ul>
-            </Card>
-          </section>
+        {/* Data sources: one card per dataset, two per row on larger screens */}
+        <section aria-labelledby="sources" className="mt-16">
+          <SectionHeading id="sources">Data sources</SectionHeading>
+          <p className="mt-4 max-w-3xl leading-relaxed text-ink/75">
+            Everything on this site comes from open data. Here is where each piece comes
+            from, and the licence that lets us use it.
+          </p>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+            {dataSources.map((source) => (
+              <li key={source.title}>
+                <Card className="h-full">
+                  <h3 className="text-lg font-bold">{source.title}</h3>
+                  <p className="mt-1 text-sm font-medium text-ink/60">{source.what}</p>
+                  <dl className="mt-4 space-y-2 text-sm leading-relaxed">
+                    <div>
+                      <dt className="inline font-semibold">Source: </dt>
+                      <dd className="inline text-ink/75">
+                        <a href={source.sourceUrl} className={linkClass}>
+                          {source.source}
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold">Licence: </dt>
+                      <dd className="inline text-ink/75">
+                        {source.licenceUrl ? (
+                          <a href={source.licenceUrl} className={linkClass}>
+                            {source.licence}
+                          </a>
+                        ) : (
+                          source.licence
+                        )}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold">What we changed: </dt>
+                      <dd className="inline text-ink/75">{source.changes}</dd>
+                    </div>
+                  </dl>
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink/60">
+            Boundaries are simplified and for illustration only. They are not an official
+            or legal map. You can{" "}
+            <a href={`${REPO_URL}/tree/main/public/data`} className={linkClass}>
+              download our data files
+            </a>{" "}
+            and read exactly how they were made.
+          </p>
+        </section>
 
+        <div className="mt-16 max-w-3xl">
           <section aria-labelledby="who">
             <SectionHeading id="who">Who built this</SectionHeading>
             <Card className="mt-6">

@@ -72,6 +72,102 @@
 | **Cookie** | A small note a website saves in your browser to remember you. Trackers use them. My site sets none. |
 | **Privacy by design** | Building privacy in from the start, for example by not collecting data I don't need, instead of adding it later. |
 
+## 17–18 December 2026: constituency data
+
+### Two kinds of constituency
+
+Karnataka elects two kinds of representative, so it is divided up in two ways:
+
+| | **Assembly constituency** | **Lok Sabha constituency** |
+|---|---|---|
+| Elects | an **MLA** (Member of the Legislative Assembly) | an **MP** (Member of Parliament) |
+| Works in | the Karnataka Legislative Assembly, Bengaluru | the Lok Sabha, New Delhi |
+| How many in Karnataka | **224** | **28** |
+| Size | smaller | bigger: each one is made of **exactly 8** assembly constituencies |
+
+Example: **Yelahanka** (assembly constituency 150) is part of the **Chikkballapur** Lok Sabha seat.
+Seats don't always follow district lines. Yelahanka is in Bengaluru Urban district, but its Lok Sabha seat is Chikkballapur.
+
+Some seats are **reserved**: only candidates from Scheduled Castes (**SC**) or Scheduled Tribes (**ST**) can stand there.
+Karnataka has 36 SC and 15 ST assembly seats, and 5 SC and 2 ST Lok Sabha seats.
+
+### Delimitation
+
+**Delimitation** means drawing the borders of constituencies, so that each one has roughly the same number of people.
+Karnataka's current borders come from the **2008 delimitation** and are still used today.
+District borders have changed since then (for example, Vijayanagara district was created in 2021), but constituency borders have not.
+
+### What I built
+
+1. **Assembly file:** `public/data/karnataka-assembly.geojson`, with all 224 constituencies. Each has its number, name, district and Lok Sabha seat.
+   - Source: **DataMeet** (OpenStreetMap doesn't have Karnataka's constituencies).
+   - DataMeet had one extra shape: a 9.6 km² patch in Bengaluru with **no name and no number**. I left it out rather than guess which constituency it belongs to.
+   - DataMeet's districts were from 2001, so I worked out each constituency's **current** district by checking which district its area mostly falls in.
+   - I fixed a missing "SC" marker for Mahadevapura, so the SC/ST counts match the official numbers.
+2. **Lok Sabha file:** `public/data/karnataka-loksabha.geojson`, with all 28 seats. I made it by **joining up** the 8 assembly constituencies in each seat, so the two files always fit together perfectly.
+   - The unnamed Bengaluru patch belongs to **Bangalore South**, because both of DataMeet's own Lok Sabha maps say so.
+3. **Explore page preview:** the Explore page now draws all 224 constituencies from the real data file. Hovering over one shows its name. "Constituency boundaries" is ticked (3 of 6 done).
+4. **Credits:** the About page now has a **Data sources** section, with a card for each dataset (its source, its licence and what I changed). The footer credits both sources and links to it.
+
+### Data licences
+
+A **licence** is the rules for using someone else's work. The ones I met:
+
+| Licence | In simple words | Used for |
+|---|---|---|
+| **CC0** | Public domain. Use it however you like, no conditions. | (DataMeet's simplified Lok Sabha map, which I didn't need) |
+| **CC BY** (Attribution) | Use it freely, but **give credit**, link to the licence and say what you changed. | My assembly and Lok Sabha files (DataMeet, CC BY 2.5 India) |
+| **CC BY-SA** (ShareAlike) | Like CC BY, but anything you make from it must be **shared under the same licence**. | (DataMeet's detailed Lok Sabha map, which I didn't use) |
+| **ODbL** | For databases. Give credit, and share changed versions of the data under the ODbL too. | My district file (OpenStreetMap) |
+
+Rule I follow: **check the licence before using any data**, put the credit wherever the data is shown, and write down what I changed (`public/data/README.md`).
+
+### Simplifying shapes
+
+Real borders have thousands of tiny wiggles. A phone doesn't need all of them, so I **simplify** the shapes to make the files smaller.
+
+- The first method I tried kept only a percentage of the points. It made the small city constituencies in Mysuru lose almost their whole shape. ❌
+- The better method: **no border may move more than 200 metres**. Small seats keep their shape and big seats lose only tiny details. ✅
+- I measured the result: half the constituencies changed by 0.1% of their area or less. The worst changed by under 3%.
+- File sizes: assembly 457 KB, Lok Sabha 182 KB. Websites send files **compressed**, so a phone downloads only about 107 KB and 48 KB.
+
+### Data checks
+
+I wrote a check script that I can rerun anytime:
+
+```powershell
+npm run check:data
+```
+
+It checks that:
+- there are 224 assembly and 28 Lok Sabha constituencies, numbered correctly, with no gaps or duplicates
+- every constituency has a name and a district
+- every assembly constituency's Lok Sabha seat exists
+
+It also shows the file sizes and 10 random constituencies, so I can spot-check them myself.
+
+**A check is only useful if it can fail.** I tested it on a deliberately broken copy (with one constituency deleted, one number duplicated and one district blanked) and it caught all three.
+
+### Still to check
+
+- The boundaries haven't been compared with the **official** Election Commission maps yet.
+- Which assembly constituency the 9.6 km² Bengaluru patch belongs to.
+- The Election Commission's terms of use, before adding any election results.
+
+### New words
+
+| Word | In simple words |
+|---|---|
+| **MLA** | Member of the Legislative Assembly: my representative in the state assembly. |
+| **MP** | Member of Parliament: my representative in the Lok Sabha. |
+| **Constituency** | The area whose voters elect one representative. |
+| **Delimitation** | Drawing constituency borders so each has about the same number of people. |
+| **Reserved seat (SC/ST)** | A seat where only Scheduled Caste or Scheduled Tribe candidates can stand. |
+| **Enclave** | A small piece of one area completely surrounded by another. |
+| **Attribution** | Giving credit to whoever made the work I'm using. |
+| **Simplify** | Removing tiny details from shapes to make a file smaller. |
+| **Compression** | Squeezing a file smaller for sending. The browser unsqueezes it automatically. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -115,7 +211,9 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `app/globals.css` → styles for the whole site, including my **brand colours** (`brand-red`, `brand-gold`, `cream`, `ink`).
 - `components/` → my **reusable pieces**: header, links, footer, map and the "Why this exists" cards.
 - `lib/fonts.ts` → the Kannada font, shared by the map and the homepage.
-- `public/data/` → the **map data** file and its licence note.
+- `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
+- `scripts/check-data.mjs` → the data check (`npm run check:data`).
+- `components/ConstituencyPreview.tsx` → the constituency map preview on the Explore page.
 - `scripts/build-karnataka-map.mjs` → turns the map data into the SVG drawing.
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
@@ -131,6 +229,7 @@ git add -A                          # pick all my changes to save
 git commit -m "What I changed"      # save a snapshot
 git push                            # upload to GitHub (this also updates the live site)
 npm run map:build                   # redraw the map after changing the map data
+npm run check:data                  # check the constituency data files
 ```
 
 These commands only work **inside the project folder**.
