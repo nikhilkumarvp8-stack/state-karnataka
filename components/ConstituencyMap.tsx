@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Map as MapLibreMap } from "maplibre-gl";
+import type {
+  ExpressionSpecification,
+  LngLat,
+  MapGeoJSONFeature,
+  Map as MapLibreMap,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
@@ -26,6 +31,11 @@ const MIN_ZOOM = 4.5;
 
 const RED = "#c8102e";
 const LIGHT_YELLOW = "#fff3c4";
+const GOLD = "#ffcd00";
+
+// True for the constituency under the mouse (or the one tapped on a phone).
+// MapLibre calls this "feature state": a small note attached to one shape.
+const IS_ACTIVE: ExpressionSpecification = ["boolean", ["feature-state", "active"], false];
 
 export default function ConstituencyMap() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -75,30 +85,35 @@ export default function ConstituencyMap() {
 
       map.on("load", () => {
         if (!map) return;
+        const m = map;
 
         // Our data goes underneath the base map's place names, so towns stay readable
-        const firstLabelLayer = map.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
+        const firstLabelLayer = m.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
 
-        map.addSource("assembly", {
+        m.addSource("assembly", {
           type: "geojson",
           data: ASSEMBLY_DATA,
+          promoteId: "ac_no", // use the constituency number as each shape's ID
           attribution:
             'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
         });
 
-        // Layer 2: a very light yellow fill inside each constituency
-        map.addLayer(
+        // Layer 2: a very light yellow fill, stronger yellow for the active constituency
+        m.addLayer(
           {
             id: "assembly-fill",
             type: "fill",
             source: "assembly",
-            paint: { "fill-color": LIGHT_YELLOW, "fill-opacity": 0.5 },
+            paint: {
+              "fill-color": ["case", IS_ACTIVE, GOLD, LIGHT_YELLOW],
+              "fill-opacity": ["case", IS_ACTIVE, 0.55, 0.5],
+            },
           },
           firstLabelLayer,
         );
 
         // Layer 3: thin red outlines, a little thicker as you zoom in
-        map.addLayer(
+        m.addLayer(
           {
             id: "assembly-outline",
             type: "line",
@@ -110,6 +125,77 @@ export default function ConstituencyMap() {
           },
           firstLabelLayer,
         );
+
+        // Layer 4: a thick red border, only visible around the active constituency.
+        // It sits on top of the thin outlines so neighbours don't cover it.
+        m.addLayer(
+          {
+            id: "assembly-highlight",
+            type: "line",
+            source: "assembly",
+            paint: {
+              "line-color": RED,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2, 8, 3, 11, 4],
+              "line-opacity": ["case", IS_ACTIVE, 1, 0],
+            },
+          },
+          firstLabelLayer,
+        );
+
+        // ---- Interaction ----------------------------------------------------
+        // The little label box. setText (not HTML) keeps names safe to show.
+        const label = new maplibregl.Popup({
+          closeButton: false,
+          closeOnClick: false,
+          className: "constituency-label",
+          offset: 14,
+          maxWidth: "280px",
+        });
+        let activeId: number | null = null;
+
+        // Highlight one constituency and show its label at a point
+        function activate(feature: MapGeoJSONFeature, at: LngLat) {
+          const id = Number(feature.id);
+          if (id !== activeId) {
+            if (activeId !== null) m.setFeatureState({ source: "assembly", id: activeId }, { active: false });
+            m.setFeatureState({ source: "assembly", id }, { active: true });
+            activeId = id;
+            const { name, ac_no, district } = feature.properties;
+            label.setText(`${name} (${ac_no}) · ${district}`);
+          }
+          label.setLngLat(at).addTo(m);
+        }
+
+        // Remove the highlight and the label
+        function deactivate() {
+          if (activeId !== null) m.setFeatureState({ source: "assembly", id: activeId }, { active: false });
+          activeId = null;
+          label.remove();
+        }
+
+        // Does this device have a mouse that can hover? (Phones and tablets usually don't.)
+        const canHover = window.matchMedia("(hover: hover)").matches;
+
+        // Mouse moves over a constituency: pointer cursor, highlight, label follows the mouse
+        m.on("mousemove", "assembly-fill", (event) => {
+          if (!canHover || !event.features?.length) return;
+          m.getCanvas().style.cursor = "pointer";
+          activate(event.features[0], event.lngLat);
+        });
+
+        // Mouse leaves all constituencies (e.g. into the sea): back to normal
+        m.on("mouseleave", "assembly-fill", () => {
+          if (!canHover) return;
+          m.getCanvas().style.cursor = "";
+          deactivate();
+        });
+
+        // Tap or click: highlight what was tapped, or clear if you tapped outside Karnataka
+        m.on("click", (event) => {
+          const [feature] = m.queryRenderedFeatures(event.point, { layers: ["assembly-fill"] });
+          if (feature) activate(feature, event.lngLat);
+          else deactivate();
+        });
 
         setStatus("ready");
       });

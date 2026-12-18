@@ -20,3 +20,16 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
 }
+
+/* The small label shown over a constituency on the Explore map */
+.constituency-label {
+  pointer-events: none; /* let the mouse "see through" it to the map */
+}
+.constituency-label .maplibregl-popup-content {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  box-shadow: 0 4px 14px rgb(28 25 23 / 0.18);
+}

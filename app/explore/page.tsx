@@ -106,8 +106,9 @@ export default function ExplorePage() {
             All 224 assembly constituencies
           </h2>
           <p className="mt-2 max-w-2xl text-ink/70">
-            Drag to move around. Zoom with your mouse wheel, by pinching on a phone, or
-            with the + and – buttons. Boundaries are simplified and for illustration only.
+            Hover over a constituency (or tap it on a phone) to see its name. Drag to move
+            around. Zoom with your mouse wheel, by pinching on a phone, or with the + and –
+            buttons. Boundaries are simplified and for illustration only.
           </p>
         </div>
         <ConstituencyMap />
