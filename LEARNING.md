@@ -107,7 +107,7 @@ District borders have changed since then (for example, Vijayanagara district was
    - I fixed a missing "SC" marker for Mahadevapura, so the SC/ST counts match the official numbers.
 2. **Lok Sabha file:** `public/data/karnataka-loksabha.geojson`, with all 28 seats. I made it by **joining up** the 8 assembly constituencies in each seat, so the two files always fit together perfectly.
    - The unnamed Bengaluru patch belongs to **Bangalore South**, because both of DataMeet's own Lok Sabha maps say so.
-3. **Explore page preview:** the Explore page now draws all 224 constituencies from the real data file. Hovering over one shows its name. "Constituency boundaries" is ticked (3 of 6 done).
+3. **Explore page preview:** the Explore page now draws all 224 constituencies from the real data file. Hovering over one shows its name. "Constituency boundaries" is ticked (3 of 6 done). *(Replaced by the interactive map on 18 December.)*
 4. **Credits:** the About page now has a **Data sources** section, with a card for each dataset (its source, its licence and what I changed). The footer credits both sources and links to it.
 
 ### Data licences
@@ -169,6 +169,109 @@ It also shows the file sizes and 10 random constituencies, so I can spot-check t
 | **Simplify** | Removing tiny details from shapes to make a file smaller. |
 | **Compression** | Squeezing a file smaller for sending. The browser unsqueezes it automatically. |
 
+## 18 December 2026: the interactive map
+
+The simple preview on the Explore page is now a **real interactive map**, like a small Google Maps for Karnataka's 224 constituencies.
+
+### What I built
+
+1. **A big map** on the Explore page: full width, about three-quarters of the screen tall. The page now shows the map **first**, and the "Coming soon" progress box comes after it.
+2. **Zoom and drag:** zoom with the mouse wheel, by pinching on a phone, or with the **+ and –** buttons. Drag to move around.
+3. **Limits:** you can't drag far away from Karnataka or zoom out to the whole world. North always stays at the top.
+4. **Hover and tap:** move the mouse over a constituency (or tap it on a phone) and it lights up gold with a thick red border. A small label says, for example, **"Shivajinagar (162) · Bengaluru Urban"**.
+5. **Names on the map:** when you zoom in far enough, the constituency names appear on the map. They're hidden when zoomed out, so the map doesn't look cluttered.
+6. **Reset view:** a button that zooms back to all of Karnataka.
+7. **Credits** for every data source on the map, on the About page and in the footer.
+
+### MapLibre
+
+**MapLibre GL** is a free, open-source toolkit for putting interactive maps on a website. It draws the map with the computer's or phone's graphics chip (the "GL" part), so zooming and dragging stay smooth. It's free to use (BSD licence), and I installed it with `npm install maplibre-gl`.
+
+### Base map tiles
+
+The **base map** is the background: roads, rivers, coastline, town names and other states. Mine comes from **OpenFreeMap** (its light "Positron" style). It's free, needs **no API key**, sets **no cookies**, and says it keeps no IP addresses in its access logs.
+
+The base map arrives in **tiles**: small square pieces. The browser only downloads the tiles for the part of the map you're looking at, and fetches more as you move or zoom. That's why a map of the whole world can load quickly.
+
+**Privacy note:** the Explore page now downloads tiles from OpenFreeMap's servers. The rest of my site still only talks to my own website.
+
+### Layers
+
+A map is built like a stack of see-through sheets. Each sheet is a **layer**:
+
+```
+  5. Constituency names  (only when zoomed in)
+  4. Thick red border    (only around the highlighted constituency)
+  3. Thin red outlines   (all 224 constituencies)
+  2. Light yellow fill   (all 224 constituencies)
+  1. Base map            (roads, rivers, towns, from OpenFreeMap)
+```
+
+- A **source** is the data (my `karnataka-assembly.geojson` file). A **layer** is one way of drawing that data. The same source can be drawn by several layers: here as a fill, outlines and a highlight.
+- I put my layers **underneath the base map's town names**, so the towns stay readable.
+- A **symbol layer** draws text or icons. The names layer has a **minimum zoom**: below that zoom it isn't drawn at all. Names that would overlap are skipped automatically.
+
+### Map events: hover and tap
+
+An **event** is the browser saying **"something just happened"**: the mouse moved, the user tapped, the map finished loading.
+My code **listens** for an event and says *"when this happens, run this function"*.
+
+| Event | When it happens | What my map does |
+|---|---|---|
+| `load` | The map has finished starting up | Add my data and layers |
+| `mousemove` | The mouse moves over a constituency | Pointer cursor, highlight it, move the label |
+| `mouseleave` | The mouse leaves all constituencies | Normal cursor, remove the highlight |
+| `click` | A mouse click, or a **tap** on a phone | Highlight what was tapped, or clear if tapped outside |
+
+- **Phones can't hover**, so the code asks the browser *"can this device hover?"* Phones answer no, so they only use taps.
+- To make the highlight fast, each constituency gets a tiny on/off note called **feature state** ("active" or not). The colour rule is *"if active, gold; otherwise light yellow"*, so only one shape changes. Nothing is reloaded.
+- The label is added as **plain text, not HTML**, so a name can never accidentally run as code. That's a good security habit.
+
+### Fit bounds
+
+**Bounds** are a box drawn around an area: its west, south, east and north edges. **Fit bounds** means *"zoom and move the map so this whole box fits on the screen"*.
+- When the page opens, the map fits Karnataka's bounds, with a little space around it. This works on any screen, phone or computer.
+- **Reset view** does the same thing again.
+- To stop people dragging away, I don't use a box (on a wide screen it would cut Karnataka off). Instead, the map's **centre** must stay within Karnataka plus about 50 km.
+
+### Attribution
+
+**Attribution** means giving credit for the data I use. Every licence I use asks for it:
+
+| What | Credit |
+|---|---|
+| Base map | OpenFreeMap © OpenMapTiles, data from OpenStreetMap |
+| Constituency boundaries | DataMeet India community, CC BY 2.5 India (modified) |
+| District boundaries | © OpenStreetMap contributors, ODbL |
+
+- MapLibre shows the credits in the **corner of the map** automatically. On a phone it folds into a small ⓘ button once you touch the map.
+- The same credits are in the **footer** of every page and on the **About page**.
+
+### Problems I solved
+
+- **The map was stuck on "Loading…"**. MapLibre does its heavy work in a background helper called a **web worker**, and the browser couldn't find the worker's file. My fix: a small script (`scripts/copy-maplibre-worker.mjs`) copies it into `public/maplibre/` automatically before every `npm run dev` and `npm run build`.
+- **On small phones the map started too low.** I made the heading smaller on phones and moved the help text below the map.
+
+### Still to do
+
+- Check on my own phone and laptop how fast the map really loads.
+- Make the map usable with a **keyboard** (for people who can't use a mouse or touch screen).
+
+### New words
+
+| Word | In simple words |
+|---|---|
+| **MapLibre** | A free toolkit for interactive maps on websites. |
+| **Base map** | The background map: roads, rivers, towns. |
+| **Tile** | A small square piece of map. Only the tiles you can see are downloaded. |
+| **Layer** | One "see-through sheet" of the map, drawing data in one way (fill, line or text). |
+| **Source** | The data a layer draws from. |
+| **Event** | The browser saying "something happened" (hover, tap, load). |
+| **Feature state** | A small note attached to one shape, like "active", used to change its colour quickly. |
+| **Fit bounds** | Zoom and move the map so a whole area fits on screen. |
+| **Web worker** | A helper script that does heavy work in the background so the page stays smooth. |
+| **API key** | A password-like code some services need. OpenFreeMap needs none. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -178,6 +281,7 @@ It also shows the file sizes and 10 random constituencies, so I can spot-check t
 | **Git** | A "save game" button for my code. It saves snapshots (called **commits**), so I can go back if I break something. |
 | **Next.js** | A toolkit for building websites with React. It handles pages, speed and setup so I can focus on what the site shows. |
 | **TypeScript** | JavaScript with a spell-checker: it catches mistakes before the site runs. |
+| **MapLibre GL** | Draws the interactive map on the Explore page: zooming, dragging, layers and hover/tap. |
 | **Tailwind CSS** | A quick way to style things using short labels like `text-4xl` (big text) or `font-bold` (bold text). |
 
 ## New words: repository, push, deploy
@@ -214,7 +318,8 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `lib/fonts.ts` → the Kannada font, shared by the map and the homepage.
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
-- `components/ConstituencyPreview.tsx` → the constituency map preview on the Explore page.
+- `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover and tap, Reset view.
+- `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
 - `scripts/build-karnataka-map.mjs` → turns the map data into the SVG drawing.
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
@@ -231,6 +336,7 @@ git commit -m "What I changed"      # save a snapshot
 git push                            # upload to GitHub (this also updates the live site)
 npm run map:build                   # redraw the map after changing the map data
 npm run check:data                  # check the constituency data files
+npm run maplibre:worker             # copy MapLibre's worker (runs by itself before dev and build)
 ```
 
 These commands only work **inside the project folder**.
