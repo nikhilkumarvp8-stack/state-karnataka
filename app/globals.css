@@ -33,3 +33,12 @@ body {
   color: var(--color-ink);
   box-shadow: 0 4px 14px rgb(28 25 23 / 0.18);
 }
+
+/* The "Reset view" button on the Explore map: a text button in MapLibre's control style */
+.maplibregl-ctrl-group .reset-view-button {
+  width: auto;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}

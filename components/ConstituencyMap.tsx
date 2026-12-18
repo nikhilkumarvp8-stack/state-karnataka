@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type {
   ExpressionSpecification,
+  IControl,
   LngLat,
   MapGeoJSONFeature,
   Map as MapLibreMap,
@@ -29,7 +30,15 @@ const CENTRE_MARGIN = 0.5;
 // The furthest you can zoom out (about "the whole of South India")
 const MIN_ZOOM = 4.5;
 
+// Constituency names appear only when zoomed in at least this far
+// (the whole state is about zoom 5.5–6), so the map doesn't look cluttered.
+const NAMES_MIN_ZOOM = 7.5;
+
+// How the map fits Karnataka on opening and when "Reset view" is pressed
+const FIT_PADDING = 24;
+
 const RED = "#c8102e";
+const DARK_RED = "#7a0a1c";
 const LIGHT_YELLOW = "#fff3c4";
 const GOLD = "#ffcd00";
 
@@ -46,6 +55,12 @@ export default function ConstituencyMap() {
     let cancelled = false;
 
     async function start() {
+      // Start downloading our data straight away, while MapLibre loads
+      const dataRequest = fetch(ASSEMBLY_DATA).then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<GeoJSON.FeatureCollection>;
+      });
+
       // MapLibre only works in the browser, so it is loaded here, not on the server
       const maplibregl = await import("maplibre-gl");
       if (cancelled || !containerRef.current) return;
@@ -58,7 +73,7 @@ export default function ConstituencyMap() {
         container: containerRef.current,
         style: BASE_MAP_STYLE,
         bounds: KARNATAKA, // open the map fitted to Karnataka...
-        fitBoundsOptions: { padding: 24 }, // ...with a little space around it
+        fitBoundsOptions: { padding: FIT_PADDING }, // ...with a little space around it
         // Can't drag far away from Karnataka, or zoom out to the whole world
         transformConstrain: (centre, zoom) => {
           const [[west, south], [east, north]] = KARNATAKA;
@@ -83,16 +98,45 @@ export default function ConstituencyMap() {
       // The + and – buttons
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
-      map.on("load", () => {
+      // The "Reset view" button: a small custom control, styled like MapLibre's own
+      const resetView: IControl = {
+        onAdd(m) {
+          const group = document.createElement("div");
+          group.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "reset-view-button";
+          button.textContent = "Reset view";
+          button.title = "Reset view: show all of Karnataka";
+          button.addEventListener("click", () =>
+            m.fitBounds(KARNATAKA, { padding: FIT_PADDING }),
+          );
+          group.appendChild(button);
+          return group;
+        },
+        onRemove() {},
+      };
+      map.addControl(resetView, "top-left");
+
+      map.on("load", async () => {
         if (!map) return;
         const m = map;
+
+        let data: GeoJSON.FeatureCollection;
+        try {
+          data = await dataRequest;
+        } catch {
+          if (!cancelled) setStatus("error");
+          return;
+        }
+        if (cancelled) return;
 
         // Our data goes underneath the base map's place names, so towns stay readable
         const firstLabelLayer = m.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
 
         m.addSource("assembly", {
           type: "geojson",
-          data: ASSEMBLY_DATA,
+          data,
           promoteId: "ac_no", // use the constituency number as each shape's ID
           attribution:
             'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
@@ -141,6 +185,41 @@ export default function ConstituencyMap() {
           },
           firstLabelLayer,
         );
+
+        // Layer 5: constituency names, one point inside each constituency.
+        // Only shown when zoomed in; names that would overlap are skipped automatically.
+        m.addSource("assembly-names", {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection",
+            features: data.features.map((feature) => ({
+              type: "Feature",
+              geometry: {
+                type: "Point",
+                coordinates: [feature.properties?.label_lon, feature.properties?.label_lat],
+              },
+              properties: { name: feature.properties?.name },
+            })),
+          },
+        });
+        m.addLayer({
+          id: "assembly-names",
+          type: "symbol",
+          source: "assembly-names",
+          minzoom: NAMES_MIN_ZOOM,
+          layout: {
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Bold"], // a font the base map already provides
+            "text-size": ["interpolate", ["linear"], ["zoom"], NAMES_MIN_ZOOM, 11, 10, 13, 12, 15],
+            "text-max-width": 8, // wrap long names onto two lines
+            "text-padding": 4,
+          },
+          paint: {
+            "text-color": DARK_RED,
+            "text-halo-color": "#ffffff", // white outline so names read on any background
+            "text-halo-width": 1.5,
+          },
+        });
 
         // ---- Interaction ----------------------------------------------------
         // The little label box. setText (not HTML) keeps names safe to show.

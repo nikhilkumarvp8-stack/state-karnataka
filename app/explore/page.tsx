@@ -5,7 +5,7 @@ import ConstituencyMap from "@/components/ConstituencyMap";
 export const metadata: Metadata = {
   title: "Explore",
   description:
-    "The interactive map of all 224 Karnataka constituencies is being built. Check back soon!",
+    "An interactive map of all 224 Karnataka assembly constituencies. Hover or tap to see each name.",
 };
 
 // The build plan. Change done: false to done: true as each step is finished.
@@ -35,24 +35,39 @@ export default function ExplorePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
+      {/* 1. A short heading, so the map is visible straight away, even on small phones */}
+      <section className="mx-auto w-full max-w-6xl px-4 pb-4 pt-6 sm:px-6 sm:pb-6 sm:pt-12">
+        <div aria-hidden="true" className="mb-3 h-1.5 w-16 rounded-full bg-brand-gold sm:mb-4" />
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Explore</h1>
+        <p className="mt-1 text-base font-semibold sm:mt-2 sm:text-xl">
+          All 224 assembly constituencies of Karnataka
+        </p>
+      </section>
+
+      {/* 2. The interactive map: full width, most of the screen height */}
+      <ConstituencyMap />
+      <p className="mx-auto w-full max-w-6xl px-4 py-3 text-sm leading-relaxed text-ink/70 sm:px-6">
+        Hover over a constituency, or tap it on a phone, to see its name. Zoom in to see all the
+        names, and press <span className="font-semibold">Reset view</span> to see the whole state
+        again. Boundaries are simplified and for illustration only.
+      </p>
+
+      {/* 3. What's coming next */}
+      <section className="relative overflow-hidden border-t border-ink/10">
         {/* Faded Karnataka map in the background, like the homepage on phones */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[900px] max-h-full justify-center pt-8 opacity-[0.12] lg:justify-end lg:pr-16">
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[700px] max-h-full justify-center pt-8 opacity-[0.12] lg:justify-end lg:pr-16">
           <KarnatakaMap className="h-full w-auto max-w-full" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <div aria-hidden="true" className="mb-6 h-1.5 w-16 rounded-full bg-brand-gold" />
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">Explore</h1>
-
-          <div className="mt-10 max-w-xl rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8">
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="max-w-xl rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/30 px-3 py-1 text-sm font-semibold text-ink">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-red" />
               Coming soon
             </span>
             <p className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
-              The interactive map of all 224 Karnataka constituencies is being built.
-              Check back soon!
+              The map is here! MLA and MP details, search by PIN code and Kannada are being
+              built. Check back soon!
             </p>
 
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink/60">
@@ -94,24 +109,6 @@ export default function ExplorePage() {
             </ul>
           </div>
         </div>
-      </section>
-
-      {/* The interactive map: full width, most of the screen height */}
-      <section aria-labelledby="map-heading" className="border-t border-ink/10 bg-white/60">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-12 sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-red/10 px-3 py-1 text-sm font-semibold text-brand-red">
-            Preview
-          </span>
-          <h2 id="map-heading" className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-            All 224 assembly constituencies
-          </h2>
-          <p className="mt-2 max-w-2xl text-ink/70">
-            Hover over a constituency (or tap it on a phone) to see its name. Drag to move
-            around. Zoom with your mouse wheel, by pinching on a phone, or with the + and –
-            buttons. Boundaries are simplified and for illustration only.
-          </p>
-        </div>
-        <ConstituencyMap />
       </section>
     </>
   );
