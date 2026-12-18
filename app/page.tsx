@@ -1,5 +1,4 @@
 import Link from "next/link";
-import KarnatakaMap from "@/components/KarnatakaMap";
 import WhyThisExists from "@/components/WhyThisExists";
 import { notoKannada } from "@/lib/fonts";
 
@@ -14,7 +13,20 @@ export default function Home() {
             aria-hidden="true"
             className="absolute right-0 top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(255_205_0/0.28),transparent)] lg:block"
           />
-          <KarnatakaMap className="relative h-[92%] w-auto max-w-full" />
+          {/* An image file (made by `npm run map:build`) instead of drawing the map in
+              the page: the browser downloads it once, caches it, and draws it without
+              holding up the page. The Kannada names use Noto Sans Kannada, packed
+              inside the image. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- an SVG needs no image optimisation */}
+          <img
+            src="/images/karnataka-map-labelled.svg"
+            alt="Map of Karnataka's 31 districts, with their names in Kannada"
+            width={1000}
+            height={1568}
+            fetchPriority="high"
+            decoding="async"
+            className="relative h-[92%] w-auto max-w-full"
+          />
         </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">

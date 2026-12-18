@@ -448,7 +448,7 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `app/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
 - `lib/constituencies.json` + `lib/constituencies.ts` → the list of 224 slugs and the helpers that look them up.
 - `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
-- `scripts/build-karnataka-map.mjs` → turns the map data into the SVG drawing.
+- `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the homepage map has a small Noto Sans Kannada font packed inside, see `scripts/assets/README.md`).
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
 
