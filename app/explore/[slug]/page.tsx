@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExploreProgress from "@/components/ExploreProgress";
@@ -26,22 +25,16 @@ export async function generateMetadata({
   };
 }
 
-// The page doesn't wait for its address: that way Next.js can reuse the same
-// page "shell" for all 224 links, and moving between constituencies is instant.
-export default function ConstituencyPage({ params }: PageProps<"/explore/[slug]">) {
-  return (
-    <>
-      <Suspense fallback={null}>
-        <CheckSlug params={params} />
-      </Suspense>
-      <ExploreProgress />
-    </>
-  );
-}
+// The page checks its address *before* sending anything, so unknown links get a
+// real 404 and there is no half-finished part left behind in the browser.
+// "instant = false" tells Next.js that waiting for the address here is on purpose.
+// (The map lives in the layout and never reloads, so moving between
+// constituencies still feels quick.)
+export const instant = false;
 
-// Only the 224 known slugs are accepted; anything else shows ./not-found.tsx
-async function CheckSlug({ params }: { params: PageProps<"/explore/[slug]">["params"] }) {
+export default async function ConstituencyPage({ params }: PageProps<"/explore/[slug]">) {
   const { slug } = await params;
+  // Only the 224 known slugs are accepted; anything else shows ./not-found.tsx
   if (!findBySlug(slug)) notFound();
-  return null;
+  return <ExploreProgress />;
 }

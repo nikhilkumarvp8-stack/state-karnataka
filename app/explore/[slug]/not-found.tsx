@@ -18,6 +18,7 @@ export default function ConstituencyNotFound() {
         </p>
         <Link
           href="/explore"
+          scroll={false} // stay at the top, where the map is (not jump down the page)
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-red px-5 py-2.5 font-semibold text-white transition-colors hover:bg-brand-red-dark focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
         >
           <span aria-hidden="true">←</span> Back to the full map
