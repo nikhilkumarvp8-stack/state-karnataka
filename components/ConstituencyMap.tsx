@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   ExpressionSpecification,
   IControl,
-  LngLat,
-  MapGeoJSONFeature,
+  LngLatBoundsLike,
   Map as MapLibreMap,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
 // No API key, no cookies. Its credit ("OpenFreeMap © OpenMapTiles Data from
@@ -42,14 +42,52 @@ const DARK_RED = "#7a0a1c";
 const LIGHT_YELLOW = "#fff3c4";
 const GOLD = "#ffcd00";
 
-// True for the constituency under the mouse (or the one tapped on a phone).
-// MapLibre calls this "feature state": a small note attached to one shape.
-const IS_ACTIVE: ExpressionSpecification = ["boolean", ["feature-state", "active"], false];
+// MapLibre "feature state": small notes attached to one shape.
+//   hover    – the mouse is over it (computers only)
+//   selected – it was clicked or tapped, and its details panel is open
+const IS_HIGHLIGHTED: ExpressionSpecification = [
+  "any",
+  ["boolean", ["feature-state", "hover"], false],
+  ["boolean", ["feature-state", "selected"], false],
+];
+
+// What is selected right now (React "state"). `open` is false while the panel
+// slides away, so its content can stay visible during the animation.
+type Selection = { constituency: Constituency; open: boolean } | null;
+
+// The smallest box around a constituency's shape, for zooming to it
+function boundsOf(geometry: GeoJSON.Geometry): LngLatBoundsLike {
+  let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
+  const rings =
+    geometry.type === "Polygon" ? geometry.coordinates
+    : geometry.type === "MultiPolygon" ? geometry.coordinates.flat()
+    : [];
+  for (const ring of rings) {
+    for (const [lng, lat] of ring) {
+      west = Math.min(west, lng); east = Math.max(east, lng);
+      south = Math.min(south, lat); north = Math.max(north, lat);
+    }
+  }
+  return [[west, south], [east, north]];
+}
 
 export default function ConstituencyMap() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const panelRef = useRef<HTMLElement>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const shapesRef = useRef(new Map<number, GeoJSON.Geometry>()); // shape of each constituency
+  const highlightedRef = useRef<number | null>(null); // which one has "selected" on the map
 
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [selection, setSelection] = useState<Selection>(null);
+
+  // Close the panel, and put keyboard focus back on the map (not the top of the page)
+  const closePanel = useCallback(() => {
+    setSelection((current) => (current ? { ...current, open: false } : null));
+    mapRef.current?.getCanvas().focus({ preventScroll: true });
+  }, []);
+
+  // ---- 1. Create the map once ------------------------------------------------
   useEffect(() => {
     let map: MapLibreMap | undefined;
     let cancelled = false;
@@ -92,11 +130,9 @@ export default function ConstituencyMap() {
         touchPitch: false,
         attributionControl: { compact: true },
       });
+      mapRef.current = map;
       map.touchZoomRotate.disableRotation(); // pinch zooms, but doesn't twist the map
       map.keyboard.disableRotation();
-
-      // The + and – buttons
-      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
       // The "Reset view" button: a small custom control, styled like MapLibre's own
       const resetView: IControl = {
@@ -116,7 +152,9 @@ export default function ConstituencyMap() {
         },
         onRemove() {},
       };
+      // All buttons go on the left, so the details panel on the right never covers them
       map.addControl(resetView, "top-left");
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
 
       map.on("load", async () => {
         if (!map) return;
@@ -130,6 +168,9 @@ export default function ConstituencyMap() {
           return;
         }
         if (cancelled) return;
+        for (const feature of data.features) {
+          shapesRef.current.set(Number(feature.properties?.ac_no), feature.geometry);
+        }
 
         // Our data goes underneath the base map's place names, so towns stay readable
         const firstLabelLayer = m.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
@@ -142,15 +183,15 @@ export default function ConstituencyMap() {
             'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
         });
 
-        // Layer 2: a very light yellow fill, stronger yellow for the active constituency
+        // Layer 2: a very light yellow fill, stronger yellow when hovered or selected
         m.addLayer(
           {
             id: "assembly-fill",
             type: "fill",
             source: "assembly",
             paint: {
-              "fill-color": ["case", IS_ACTIVE, GOLD, LIGHT_YELLOW],
-              "fill-opacity": ["case", IS_ACTIVE, 0.55, 0.5],
+              "fill-color": ["case", IS_HIGHLIGHTED, GOLD, LIGHT_YELLOW],
+              "fill-opacity": ["case", IS_HIGHLIGHTED, 0.55, 0.5],
             },
           },
           firstLabelLayer,
@@ -170,7 +211,7 @@ export default function ConstituencyMap() {
           firstLabelLayer,
         );
 
-        // Layer 4: a thick red border, only visible around the active constituency.
+        // Layer 4: a thick red border, only visible when hovered or selected.
         // It sits on top of the thin outlines so neighbours don't cover it.
         m.addLayer(
           {
@@ -180,7 +221,7 @@ export default function ConstituencyMap() {
             paint: {
               "line-color": RED,
               "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2, 8, 3, 11, 4],
-              "line-opacity": ["case", IS_ACTIVE, 1, 0],
+              "line-opacity": ["case", IS_HIGHLIGHTED, 1, 0],
             },
           },
           firstLabelLayer,
@@ -221,8 +262,8 @@ export default function ConstituencyMap() {
           },
         });
 
-        // ---- Interaction ----------------------------------------------------
-        // The little label box. setText (not HTML) keeps names safe to show.
+        // ---- Hover (computers with a mouse) ---------------------------------
+        // The little label box that follows the mouse. setText (not HTML) keeps names safe.
         const label = new maplibregl.Popup({
           closeButton: false,
           closeOnClick: false,
@@ -230,50 +271,42 @@ export default function ConstituencyMap() {
           offset: 14,
           maxWidth: "280px",
         });
-        let activeId: number | null = null;
+        let hoverId: number | null = null;
+        const canHover = window.matchMedia("(hover: hover)").matches;
 
-        // Highlight one constituency and show its label at a point
-        function activate(feature: MapGeoJSONFeature, at: LngLat) {
+        m.on("mousemove", "assembly-fill", (event) => {
+          const feature = event.features?.[0];
+          if (!canHover || !feature) return;
+          m.getCanvas().style.cursor = "pointer";
           const id = Number(feature.id);
-          if (id !== activeId) {
-            if (activeId !== null) m.setFeatureState({ source: "assembly", id: activeId }, { active: false });
-            m.setFeatureState({ source: "assembly", id }, { active: true });
-            activeId = id;
+          if (id !== hoverId) {
+            if (hoverId !== null) m.setFeatureState({ source: "assembly", id: hoverId }, { hover: false });
+            m.setFeatureState({ source: "assembly", id }, { hover: true });
+            hoverId = id;
             const { name, ac_no, district } = feature.properties;
             label.setText(`${name} (${ac_no}) · ${district}`);
           }
-          label.setLngLat(at).addTo(m);
-        }
-
-        // Remove the highlight and the label
-        function deactivate() {
-          if (activeId !== null) m.setFeatureState({ source: "assembly", id: activeId }, { active: false });
-          activeId = null;
-          label.remove();
-        }
-
-        // Does this device have a mouse that can hover? (Phones and tablets usually don't.)
-        const canHover = window.matchMedia("(hover: hover)").matches;
-
-        // Mouse moves over a constituency: pointer cursor, highlight, label follows the mouse
-        m.on("mousemove", "assembly-fill", (event) => {
-          if (!canHover || !event.features?.length) return;
-          m.getCanvas().style.cursor = "pointer";
-          activate(event.features[0], event.lngLat);
+          label.setLngLat(event.lngLat).addTo(m);
         });
 
-        // Mouse leaves all constituencies (e.g. into the sea): back to normal
         m.on("mouseleave", "assembly-fill", () => {
           if (!canHover) return;
           m.getCanvas().style.cursor = "";
-          deactivate();
+          if (hoverId !== null) m.setFeatureState({ source: "assembly", id: hoverId }, { hover: false });
+          hoverId = null;
+          label.remove();
         });
 
-        // Tap or click: highlight what was tapped, or clear if you tapped outside Karnataka
+        // ---- Click or tap: select a constituency and open its panel ---------
         m.on("click", (event) => {
           const [feature] = m.queryRenderedFeatures(event.point, { layers: ["assembly-fill"] });
-          if (feature) activate(feature, event.lngLat);
-          else deactivate();
+          if (feature) {
+            label.remove(); // the panel shows the details now
+            setSelection({ constituency: feature.properties as Constituency, open: true });
+          } else {
+            // Clicked outside Karnataka: close the panel
+            setSelection((current) => (current ? { ...current, open: false } : null));
+          }
         });
 
         setStatus("ready");
@@ -289,9 +322,53 @@ export default function ConstituencyMap() {
 
     return () => {
       cancelled = true;
+      mapRef.current = null;
       map?.remove(); // tidy up when leaving the page
     };
   }, []);
+
+  // ---- 2. When the selection changes: update the highlight and zoom --------
+  const selectedId = selection?.open ? selection.constituency.ac_no : null;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.getSource("assembly")) return;
+
+    const previous = highlightedRef.current;
+    if (previous === selectedId) return;
+    if (previous !== null) map.setFeatureState({ source: "assembly", id: previous }, { selected: false });
+    highlightedRef.current = selectedId;
+    if (selectedId === null) return;
+
+    map.setFeatureState({ source: "assembly", id: selectedId }, { selected: true });
+
+    // Smoothly zoom to fit the constituency, leaving room for the panel:
+    // on the right on computers, at the bottom on phones.
+    const shape = shapesRef.current.get(selectedId);
+    if (!shape) return;
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const panelSize = wide
+      ? (panelRef.current?.offsetWidth ?? 340) + 12
+      : (panelRef.current?.offsetHeight ?? 0);
+    map.fitBounds(boundsOf(shape), {
+      padding: wide
+        ? { top: 40, bottom: 40, left: 80, right: panelSize + 40 }
+        : { top: 50, left: 30, right: 30, bottom: panelSize + 20 },
+      maxZoom: 11, // don't zoom in too far on tiny city constituencies
+      duration: 900,
+      essential: false, // skipped for people who ask their device for less motion
+    });
+  }, [selectedId]);
+
+  // ---- 3. The Escape key closes the panel ----------------------------------
+  const isOpen = selection?.open ?? false;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closePanel();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, closePanel]);
 
   return (
     <div className="relative h-[75vh] min-h-[420px] w-full overflow-hidden bg-[#f2efe9]">
@@ -299,7 +376,7 @@ export default function ConstituencyMap() {
         ref={containerRef}
         className="h-full w-full"
         role="region"
-        aria-label="Interactive map of Karnataka's 224 assembly constituencies. Drag to move, scroll or pinch to zoom."
+        aria-label="Interactive map of Karnataka's 224 assembly constituencies. Drag to move, scroll or pinch to zoom, click or tap a constituency for its details."
       />
       {status !== "ready" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
@@ -313,6 +390,12 @@ export default function ConstituencyMap() {
           </p>
         </div>
       )}
+      <ConstituencyPanel
+        ref={panelRef}
+        constituency={selection?.constituency ?? null}
+        open={isOpen}
+        onClose={closePanel}
+      />
     </div>
   );
 }
