@@ -255,7 +255,7 @@ My code **listens** for an event and says *"when this happens, run this function
 ### Still to do
 
 - Check on my own phone and laptop how fast the map really loads.
-- Make the map usable with a **keyboard** (for people who can't use a mouse or touch screen).
+- ~~Make the map usable with a **keyboard**~~ (done on 18 December: see the accessibility section below).
 
 ### New words
 
@@ -271,6 +271,127 @@ My code **listens** for an event and says *"when this happens, run this function
 | **Fit bounds** | Zoom and move the map so a whole area fits on screen. |
 | **Web worker** | A helper script that does heavy work in the background so the page stays smooth. |
 | **API key** | A password-like code some services need. OpenFreeMap needs none. |
+
+## 18 December 2026: details panel, shareable links and accessibility
+
+### What I built
+
+1. **Click a constituency → details panel.** It stays highlighted, the map zooms smoothly to fit it, and a panel shows its name and number, district, Lok Sabha seat and reserved category (General / SC / ST), plus a "MLA and MP details coming soon" card citing the Election Commission of India.
+2. **A link for every constituency**, e.g. `/explore/ron`. Clicking changes the address bar, opening the link opens that constituency, the Back button works, and each page has its own tab title like **"Ron (67) · State Karnataka"**.
+3. **A friendly "Constituency not found" page** for links that don't exist, like `/explore/abcxyz`.
+4. **Keyboard and screen-reader support**: a "Find a constituency" search that works with only a keyboard.
+
+### Click events
+
+A **click event** is the browser saying "someone clicked here". On a phone, a **tap counts as a click**.
+When the map gets a click, it asks *"is there a constituency under this point?"*:
+- **Yes:** select it (go to its link).
+- **No** (sea or another state): close the panel.
+
+Hover (mouse only) and click are separate: hover shows a quick label, while click *selects* a constituency and opens its panel.
+
+### React state
+
+**State is a component's memory of "what's true right now".** When state changes, React redraws everything that depends on it.
+
+```ts
+const [details, setDetails] = useState(null);   // the constituency data, once loaded
+```
+
+- First, "which constituency is selected" was kept in state. Changing it made the panel slide in **and** the map highlight and zoom, all from one change.
+- Then I moved that memory into the **web address** (see Routing below). The address *is* the state now, which is why sharing links and the Back button just work.
+
+### Side panel and bottom sheet
+
+- **On computers:** a **side panel** slides in from the right, on top of the map. The map leaves room for it when zooming.
+- **On phones:** the same panel becomes a **bottom sheet** that slides up from the bottom, with a little grab handle, because phone screens are narrow.
+- It's the **same component**, just placed differently depending on screen width (Tailwind's `md:` prefix means "on screens 768 pixels or wider").
+- Close it with the **X** button, the **Escape** key, or by clicking outside Karnataka.
+
+### URL slugs
+
+A **slug** is the short, web-safe version of a name used in an address: lower case, with spaces and dots turned into hyphens.
+
+| Name | Slug | Address |
+|---|---|---|
+| Ron | `ron` | `/explore/ron` |
+| K.R.Pura | `k-r-pura` | `/explore/k-r-pura` |
+| C.V. Raman Nagar | `c-v-raman-nagar` | `/explore/c-v-raman-nagar` |
+
+- `npm run data:index` makes the list of all 224 slugs (`lib/constituencies.json`), and refuses to continue if two constituencies would get the same slug.
+- `npm run check:data` now also checks that every constituency has a unique, web-safe slug.
+
+### Routing
+
+**Routing** is how the website decides which page to show for which address. In Next.js, **folders are routes**:
+
+```
+app/explore/page.tsx          →  /explore
+app/explore/[slug]/page.tsx   →  /explore/anything   (the [square brackets] part changes)
+app/explore/layout.tsx        →  shared by both: the heading and the map
+```
+
+- The map lives in the **layout**, so it **stays on screen** when you move between constituencies. Only the address, title and panel change.
+- All 224 constituency pages are **built ahead of time** (`generateStaticParams`), so shared links open instantly.
+- Clicking a constituency doesn't reload the page. It changes the address with `router.push`, and the browser remembers each step, so **Back** and **Forward** work.
+
+### 404 pages
+
+**404** is the web's code for **"page not found"**.
+- `app/explore/[slug]/not-found.tsx` is my friendly "Constituency not found" card, with a "Back to the full map" button.
+- It tells search engines **not to list** the page ("noindex").
+- On Vercel, bad links return a real **404**. On my laptop they returned 200, because of how the local server starts sending the page before the check finishes.
+
+### Input validation
+
+**Input validation** means checking anything a visitor sends you before using it. **The web address counts as input**: anyone can type anything into it.
+
+My rules:
+- **Only accept known values.** The page looks the slug up in my list of 224. Anything else (typos, capital letters, `<script>` tricks) is simply "not found". This is called an **allow-list**, and it's safer than trying to block bad things one by one.
+- **Never show raw input back.** The "not found" page and title never repeat what was typed. If they did, an attacker could make my site display their text or code (**cross-site scripting**, XSS).
+- **Show data as text, not HTML.** Names go into the page as plain text, so they can never run as code.
+
+I tested this with bad addresses like `/explore/%3Cscript%3E…`: all of them were "not found", and none of the typed text appeared on the page.
+
+### Accessibility
+
+**Accessibility** (often written **a11y**) means making the site usable by everyone, including people who use only a keyboard or a **screen reader** (software that reads the page aloud for blind or low-vision people).
+
+What I added:
+
+| Change | Why |
+|---|---|
+| **"Find a constituency" search**: type, or use ↓ ↑, Home/End and Enter, then Escape to close | A keyboard can't point at a shape on a map, but it can move through a list |
+| It follows the standard **combobox** pattern (ARIA roles like `combobox`, `listbox` and `option`) | Screen readers already know how to use it and read each highlighted option |
+| **"3 constituencies found"** is read aloud while typing (a "live region") | Blind users know whether the search worked |
+| **Focus moves** to the constituency name when the panel opens, and **back** to the search or map when it closes | Keyboard users never get lost or thrown to the top of the page |
+| The panel has a **name and description**, and the X button says **"Close details for Ron"** | An "X" icon means nothing to a screen reader |
+| The map has a **spoken description**, and the mouse-only hover label is **hidden** from screen readers | Avoids confusing or repeated announcements |
+| A **red focus ring** on everything you can Tab to | Keyboard users can see where they are |
+| The closed panel **can't be reached** with Tab, and animations are skipped for people who ask for **less motion** | Less confusion and less dizziness |
+
+**ARIA** labels are extra, invisible labels that tell screen readers what something is and what state it's in (open, closed, selected).
+
+To try it with a real screen reader on Windows: **Ctrl + Windows + Enter** starts or stops **Narrator**.
+
+### New words
+
+| Word | In simple words |
+|---|---|
+| **Click event** | The browser saying "someone clicked (or tapped) here". |
+| **State** | A component's memory of what's true right now. Change it and the page updates. |
+| **Side panel / bottom sheet** | A details box that slides in from the side (computers) or up from the bottom (phones). |
+| **Slug** | The web-safe short name in an address, like `k-r-pura`. |
+| **Routing** | Choosing which page to show for which address. |
+| **Dynamic route** | A page whose address has a changing part, like `[slug]`. |
+| **404** | "Page not found". |
+| **Input validation** | Checking anything a visitor sends before using it. |
+| **Allow-list** | Only accepting values from a list of known-good ones. |
+| **XSS (cross-site scripting)** | An attack where someone sneaks their own code into a website's page. |
+| **Accessibility (a11y)** | Making a site usable by everyone, including keyboard and screen-reader users. |
+| **Screen reader** | Software that reads the page aloud. |
+| **ARIA** | Invisible labels that tell screen readers what things are. |
+| **Focus** | Which element the keyboard is "on" right now. |
 
 ## What each tool is for
 
@@ -318,7 +439,14 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `lib/fonts.ts` → the Kannada font, shared by the map and the homepage.
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
-- `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover and tap, Reset view.
+- `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover, click, zoom-to-fit, Reset view.
+- `components/ConstituencyPanel.tsx` → the **details panel** (side panel on computers, bottom sheet on phones).
+- `components/ConstituencySearch.tsx` → the keyboard-friendly **"Find a constituency"** search.
+- `components/ExploreProgress.tsx` → the "Coming soon" progress box.
+- `app/explore/layout.tsx` → the heading and map, shared by all Explore pages.
+- `app/explore/[slug]/page.tsx` → one page per constituency, e.g. `/explore/ron`.
+- `app/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
+- `lib/constituencies.json` + `lib/constituencies.ts` → the list of 224 slugs and the helpers that look them up.
 - `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
 - `scripts/build-karnataka-map.mjs` → turns the map data into the SVG drawing.
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
@@ -337,6 +465,7 @@ git push                            # upload to GitHub (this also updates the li
 npm run map:build                   # redraw the map after changing the map data
 npm run check:data                  # check the constituency data files
 npm run maplibre:worker             # copy MapLibre's worker (runs by itself before dev and build)
+npm run data:index                  # rebuild the list of constituency web addresses (slugs)
 ```
 
 These commands only work **inside the project folder**.
