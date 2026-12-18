@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# State Karnataka
 
-## Getting Started
+**Find your MLA and MP — every Karnataka constituency, mapped.**
+Democracy works better when you know who represents you.
 
-First, run the development server:
+🌐 **Live site:** https://state-karnataka.vercel.app
+
+![The Explore page: Sira (assembly constituency 136) highlighted on the map, with its details panel showing Tumakuru district, the Chitradurga (SC) Lok Sabha seat and the General category](docs/images/explore-map-sira.png)
+
+---
+
+## Features
+
+**Done**
+
+- 🗺️ **Interactive map of all 224 assembly constituencies** (2008 delimitation): zoom, drag, pinch, and Reset view
+- 👆 **Click or tap a constituency** to see its number, district, Lok Sabha seat and reserved category (General / SC / ST)
+- 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
+- 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
+- ⌨️ **Works with a keyboard and screen readers** (see [Accessibility](#accessibility))
+- 📱 **Mobile-first design**: a side panel on computers, a bottom sheet on phones
+- ⚡ **Fast pages**: the heavy map only loads when you open it (or follow a constituency link)
+- 🖼️ **Link previews** on WhatsApp, LinkedIn and X (Open Graph)
+- 📂 **Open data files** you can download: [districts](public/data/karnataka-districts.geojson), [assembly](public/data/karnataka-assembly.geojson) and [Lok Sabha](public/data/karnataka-loksabha.geojson) boundaries
+
+**Roadmap — coming next**
+
+- [ ] MLA and MP details from the **Election Commission of India**, with the source and date on every result
+- [ ] Search by **PIN code**
+- [ ] **Kannada and English** versions of the whole site
+- [ ] Show the **28 Lok Sabha constituencies** on the map
+- [ ] Check the boundaries against the official ECI delimitation maps
+
+---
+
+## Tech stack
+
+| | |
+|---|---|
+| **Framework** | [Next.js](https://nextjs.org) 16 (App Router, Cache Components) |
+| **Language** | [TypeScript](https://www.typescriptlang.org) |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com) 4 |
+| **Map** | [MapLibre GL JS](https://maplibre.org) 6, with the [OpenFreeMap](https://openfreemap.org) base map (no API key) |
+| **Hosting** | [Vercel](https://vercel.com) — every push to `main` goes live automatically |
+| **Built with** | [Claude Code](https://claude.com/claude-code) |
+
+---
+
+## Data sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Assembly constituency boundaries (224) | [DataMeet India community](https://github.com/datameet/maps) | [CC BY 2.5 India](https://creativecommons.org/licenses/by/2.5/in/) (modified) |
+| Lok Sabha constituency boundaries (28) | Built from the DataMeet assembly data | [CC BY 2.5 India](https://creativecommons.org/licenses/by/2.5/in/) (modified) |
+| District boundaries (31) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| Base map tiles | [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), data © OpenStreetMap contributors | [OpenFreeMap terms](https://openfreemap.org/tos/); map data ODbL |
+| Election results *(coming)* | [Election Commission of India](https://www.eci.gov.in) | Terms of use will be checked before any data is added |
+| Fonts | [Geist](https://github.com/vercel/geist-font), [Noto Sans Kannada](https://github.com/notofonts/kannada) | [SIL Open Font License 1.1](https://openfontlicense.org) |
+
+Exactly how each data file was made — what was changed, and the checks it passed — is written down in [`public/data/README.md`](public/data/README.md).
+Boundaries are simplified and **for illustration only**; they are not an official or legal map.
+
+---
+
+## Security and privacy
+
+- 🔑 **No API keys or secrets.** The site needs none: the base map is free and keyless, and everything else is served from this site.
+- 🚫 **No tracking.** No cookies, no analytics, no personal data collected. The only outside service is OpenFreeMap's map tiles, loaded on the Explore page once the map is opened; OpenFreeMap says it sets no cookies and keeps no IP addresses in its access logs. (Vercel, the host, keeps basic server logs like any web host.)
+- ✅ **Input validation with an allow-list.** Constituency addresses are checked against the list of 224 known slugs; anything else is "not found". What a visitor typed is never shown back on the page, and names are always displayed as text, never as HTML — protecting against cross-site scripting (XSS).
+- 🔍 **Secret checks before every push.** Before each upload, the changes are scanned for `.env` and key files and for words like "password" or "token" (done by hand for now, not yet automated); `.gitignore` also blocks `.env` files.
+- 🧪 **Data validation.** `npm run check:data` confirms 224 assembly and 28 Lok Sabha constituencies, numbered with no gaps or duplicates, each with a name, a district and a unique web-safe address — and it was tested against a deliberately broken file to prove it fails when it should.
+
+---
+
+## Accessibility
+
+- ⌨️ **Keyboard-only use:** Tab to *Find a constituency*, use ↓ ↑ (and Home / End) to browse, **Enter** to open, **Escape** to close
+- 🗣️ **Screen readers:** the search follows the standard ARIA *combobox* pattern; result counts are announced ("3 constituencies found"); the details panel is named and described; the close button says which constituency it closes
+- 🎯 **Focus management:** opening a constituency moves focus to its name; closing returns focus to where you came from
+- 🎨 **Readable colours** that meet WCAG AA contrast, visible focus rings, and tap targets of at least 24 px
+- 🌀 **Less motion:** zooms and slides are instant for people who turn on "reduce motion"
+- 💯 Lighthouse Accessibility score: **100** on every page, on mobile and desktop
+
+---
+
+## Run it locally
+
+You'll need [Node.js](https://nodejs.org) **20.9 or newer** (developed on 26.15) and [Git](https://git-scm.com).
 
 ```bash
+git clone https://github.com/nikhilkumarvp8-stack/state-karnataka.git
+cd state-karnataka
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open **http://localhost:3000**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the site for development, at http://localhost:3000 |
+| `npm run build` | Build the production version (all 224 constituency pages and previews) |
+| `npm start` | Run the production build locally |
+| `npm run lint` | Check the code for common mistakes |
+| `npm run check:data` | Check the constituency data files |
+| `npm run map:build` | Redraw the map pictures after changing the district data |
+| `npm run data:index` | Rebuild the list of constituency web addresses after changing the assembly data |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                    Pages: home, explore (+ one page per constituency), about
+components/             The map, details panel, search, header, footer…
+lib/                    Constituency list and helpers, fonts, share-image design
+public/data/            The open boundary data (GeoJSON) and how it was made
+public/images/          Map pictures used on the pages
+scripts/                Data checks and the tools that build the data files and map pictures
+LEARNING.md             What I learned building this, in plain words
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Learning notes
 
-## Deploy on Vercel
+This project was built step by step as a learning project. Every step — from installing Node.js to maps, routing, security and accessibility — is explained in simple words in **[LEARNING.md](LEARNING.md)**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Disclaimer
+
+An independent, non-partisan learning project. Not affiliated with the Election Commission of India, any political party, or State (state.com).
+
+---
+
+Built by **Nikhil Kumar** · [GitHub repository](https://github.com/nikhilkumarvp8-stack/state-karnataka)
