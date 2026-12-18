@@ -27,7 +27,8 @@ export default function ExploreLayout({ children }: LayoutProps<"/explore">) {
         </Suspense>
       </div>
       <p className="order-4 mx-auto w-full max-w-6xl px-4 py-3 text-sm leading-relaxed text-ink/70 sm:px-6">
-        Click or tap a constituency, or search for it above the map, to see its details. Using a
+        Press <span className="font-semibold">Open the interactive map</span>, then click or tap a
+        constituency, or search for it above the map, to see its details. Using a
         keyboard? Tab to the search, use the arrow keys and Enter to open a constituency, and
         Escape to close it. Share any constituency&apos;s link from the address bar.
         Zoom in to see all the names, and press <span className="font-semibold">Reset view</span>{" "}

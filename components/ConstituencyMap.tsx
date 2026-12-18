@@ -76,6 +76,21 @@ export default function ConstituencyMap() {
   const [lastShown, setLastShown] = useState<Constituency | null>(null);
   if (current && current !== lastShown) setLastShown(current);
 
+  // ---- Tap to open ------------------------------------------------------------
+  // The interactive map is a big download and a lot of work for a phone, so on
+  // /explore it only starts when someone presses "Open the interactive map".
+  // A constituency link (e.g. /explore/ron), or choosing one in the search,
+  // opens it straight away, because then the person clearly wants the map.
+  const [mapRequested, setMapRequested] = useState(selectedId !== null);
+  if (selectedId !== null && !mapRequested) setMapRequested(true);
+  const openedByButtonRef = useRef(false);
+
+  // Start downloading the map code as soon as someone points at or focuses the
+  // button, so it opens faster when they press it
+  const warmUp = useCallback(() => {
+    void import("maplibre-gl");
+  }, []);
+
   // Change the selection by changing the address. This adds a step to the
   // browser history, so the Back button returns to the previous view.
   const goTo = useCallback(
@@ -115,8 +130,9 @@ export default function ConstituencyMap() {
     target?.focus({ preventScroll: true });
   }, [goTo]);
 
-  // ---- 1. Create the map once ------------------------------------------------
+  // ---- 1. Create the map once it's wanted -------------------------------------
   useEffect(() => {
+    if (!mapRequested) return;
     let map: MapLibreMap | undefined;
     let cancelled = false;
 
@@ -329,6 +345,8 @@ export default function ConstituencyMap() {
         });
 
         setStatus("ready");
+        // If they pressed the button, put keyboard focus on the map they asked for
+        if (openedByButtonRef.current) m.getCanvas().focus({ preventScroll: true });
       });
 
       // If our data file can't be loaded, say so instead of showing an empty map
@@ -344,7 +362,7 @@ export default function ConstituencyMap() {
       mapRef.current = null;
       map?.remove(); // tidy up when leaving the page
     };
-  }, []);
+  }, [mapRequested]);
 
   // ---- 2. When the selection changes: update the highlight and zoom --------
   useEffect(() => {
@@ -403,7 +421,41 @@ export default function ConstituencyMap() {
       aria-label="Constituency map"
     >
       <div ref={containerRef} className="h-full w-full" />
-      {status !== "ready" && (
+
+      {/* Before the map is opened: a picture of Karnataka and a big button */}
+      {!mapRequested && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG picture */}
+          <img
+            src="/images/karnataka-districts.svg"
+            alt=""
+            width={1000}
+            height={1568}
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 m-auto h-[85%] w-auto max-w-[90%] opacity-30"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              openedByButtonRef.current = true;
+              setMapRequested(true);
+            }}
+            onPointerEnter={warmUp}
+            onFocus={warmUp}
+            className="relative inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-lg font-semibold text-white shadow-lg shadow-brand-red/25 transition-colors hover:bg-brand-red-dark focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+              <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
+            </svg>
+            Open the interactive map
+          </button>
+          <p className="relative max-w-xs rounded-xl bg-cream/90 px-3 py-1.5 text-sm text-ink/80">
+            Zoom, drag and tap any of the 224 constituencies. Or use the search above.
+          </p>
+        </div>
+      )}
+
+      {mapRequested && status !== "ready" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
           <p
             role="status"
