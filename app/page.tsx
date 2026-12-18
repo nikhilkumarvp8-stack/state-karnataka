@@ -12,7 +12,7 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.15] lg:left-1/2 lg:justify-end lg:pr-6 lg:opacity-100">
           <div
             aria-hidden="true"
-            className="absolute right-0 top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-brand-gold/25 blur-3xl lg:block"
+            className="absolute right-0 top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(255_205_0/0.28),transparent)] lg:block"
           />
           <KarnatakaMap className="relative h-[92%] w-auto max-w-full" />
         </div>

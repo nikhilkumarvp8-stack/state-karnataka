@@ -96,7 +96,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
         Find a constituency
       </label>
       <div className="relative max-w-md">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/50" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/70" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
@@ -122,7 +122,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           onFocus={() => query && setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
-          className="w-full rounded-full border border-ink/20 bg-white py-2.5 pl-10 pr-4 text-base shadow-sm placeholder:text-ink/40 focus:border-brand-red focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/40"
+          className="w-full rounded-full border border-ink/20 bg-white py-2.5 pl-10 pr-4 text-base shadow-sm placeholder:text-ink/55 focus:border-brand-red focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/40"
         />
         <p id={`${listId}-hint`} className="sr-only">
           Type to search, or press the down arrow to browse all 224 constituencies. Press Enter
@@ -154,10 +154,10 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
               }`}
             >
               <span className="font-semibold">
-                {c.name} <span className="font-normal text-ink/60">({c.ac_no})</span>
+                {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
                 {c.ac_no === selectedId && <span className="sr-only"> (currently open)</span>}
               </span>
-              <span className="shrink-0 text-xs text-ink/60">{c.district}</span>
+              <span className="shrink-0 text-xs text-ink/70">{c.district}</span>
             </li>
           ))}
         </ul>
@@ -172,7 +172,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           : ""}
       </p>
       {open && query && results.length === 0 && (
-        <p className="mt-1 text-sm text-ink/60">No constituency matches that search.</p>
+        <p className="mt-1 text-sm text-ink/70">No constituency matches that search.</p>
       )}
     </div>
   );

@@ -5,13 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import type {
   ExpressionSpecification,
   IControl,
-  LngLatBoundsLike,
   Map as MapLibreMap,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
 import ConstituencySearch from "./ConstituencySearch";
-import { constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
+import { constituencies, constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
 // No API key, no cookies. Its credit ("OpenFreeMap © OpenMapTiles Data from
@@ -54,32 +53,13 @@ const IS_HIGHLIGHTED: ExpressionSpecification = [
   ["boolean", ["feature-state", "selected"], false],
 ];
 
-// The smallest box around a constituency's shape, for zooming to it
-function boundsOf(geometry: GeoJSON.Geometry): LngLatBoundsLike {
-  let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
-  const rings =
-    geometry.type === "Polygon" ? geometry.coordinates
-    : geometry.type === "MultiPolygon" ? geometry.coordinates.flat()
-    : [];
-  for (const ring of rings) {
-    for (const [lng, lat] of ring) {
-      west = Math.min(west, lng); east = Math.max(east, lng);
-      south = Math.min(south, lat); north = Math.max(north, lat);
-    }
-  }
-  return [[west, south], [east, north]];
-}
-
 export default function ConstituencyMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const shapesRef = useRef(new Map<number, GeoJSON.Geometry>()); // shape of each constituency
   const highlightedRef = useRef<number | null>(null); // which one has "selected" on the map
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  // Every constituency's details, keyed by number (filled in once the data has loaded)
-  const [details, setDetails] = useState<Map<number, Constituency> | null>(null);
 
   // ---- What is selected right now comes from the web address ---------------
   // /explore      -> nothing selected
@@ -89,7 +69,7 @@ export default function ConstituencyMap() {
   const router = useRouter();
   const slug = pathname.startsWith("/explore/") ? pathname.slice("/explore/".length) : null;
   const selectedId = (slug && findBySlug(slug)?.ac_no) || null;
-  const current = selectedId !== null ? (details?.get(selectedId) ?? null) : null;
+  const current: Constituency | null = selectedId !== null ? (findByNumber(selectedId) ?? null) : null;
   const isOpen = current !== null;
 
   // Keep showing the last constituency while the panel slides away
@@ -141,12 +121,6 @@ export default function ConstituencyMap() {
     let cancelled = false;
 
     async function start() {
-      // Start downloading our data straight away, while MapLibre loads
-      const dataRequest = fetch(ASSEMBLY_DATA).then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<GeoJSON.FeatureCollection>;
-      });
-
       // MapLibre only works in the browser, so it is loaded here, not on the server
       const maplibregl = await import("maplibre-gl");
       if (cancelled || !containerRef.current) return;
@@ -209,32 +183,20 @@ export default function ConstituencyMap() {
       map.addControl(resetView, "top-left");
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
 
-      map.on("load", async () => {
+      map.on("load", () => {
         if (!map) return;
         const m = map;
 
-        let data: GeoJSON.FeatureCollection;
-        try {
-          data = await dataRequest;
-        } catch {
-          if (!cancelled) setStatus("error");
-          return;
-        }
         if (cancelled) return;
-        const detailsByNumber = new Map<number, Constituency>();
-        for (const feature of data.features) {
-          const acNo = Number(feature.properties?.ac_no);
-          shapesRef.current.set(acNo, feature.geometry);
-          detailsByNumber.set(acNo, feature.properties as Constituency);
-        }
-        setDetails(detailsByNumber);
 
         // Our data goes underneath the base map's place names, so towns stay readable
         const firstLabelLayer = m.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
 
         m.addSource("assembly", {
           type: "geojson",
-          data,
+          // A web address, not the data itself: MapLibre's background helper (web
+          // worker) downloads and reads the big file, so the page stays responsive.
+          data: ASSEMBLY_DATA,
           promoteId: "ac_no", // use the constituency number as each shape's ID
           attribution:
             'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
@@ -290,13 +252,11 @@ export default function ConstituencyMap() {
           type: "geojson",
           data: {
             type: "FeatureCollection",
-            features: data.features.map((feature) => ({
+            // From the small constituency list, so the big file isn't needed here
+            features: constituencies.map((c) => ({
               type: "Feature",
-              geometry: {
-                type: "Point",
-                coordinates: [feature.properties?.label_lon, feature.properties?.label_lat],
-              },
-              properties: { name: feature.properties?.name },
+              geometry: { type: "Point", coordinates: c.label },
+              properties: { name: c.name },
             })),
           },
         });
@@ -401,13 +361,14 @@ export default function ConstituencyMap() {
 
     // Smoothly zoom to fit the constituency, leaving room for the panel:
     // on the right on computers, at the bottom on phones.
-    const shape = shapesRef.current.get(selectedId);
-    if (!shape) return;
+    const c = findByNumber(selectedId);
+    if (!c) return;
     const wide = window.matchMedia("(min-width: 768px)").matches;
     const panelSize = wide
       ? (panelRef.current?.offsetWidth ?? 340) + 12
       : (panelRef.current?.offsetHeight ?? 0);
-    map.fitBounds(boundsOf(shape), {
+    const [west, south, east, north] = c.bbox;
+    map.fitBounds([[west, south], [east, north]], {
       padding: wide
         ? { top: 40, bottom: 40, left: 80, right: panelSize + 40 }
         : { top: 50, left: 30, right: 30, bottom: panelSize + 20 },

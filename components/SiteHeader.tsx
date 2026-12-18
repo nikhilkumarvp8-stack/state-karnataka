@@ -3,7 +3,7 @@ import NavLinks from "./NavLinks";
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-ink/10 bg-cream/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-ink/10 bg-cream/95">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"

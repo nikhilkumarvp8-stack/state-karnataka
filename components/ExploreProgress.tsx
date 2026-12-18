@@ -1,4 +1,4 @@
-import KarnatakaMap from "@/components/KarnatakaMap";
+import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
 
 // The build plan. Change done: false to done: true as each step is finished.
 const progress = [
@@ -37,11 +37,11 @@ export default function ExploreProgress() {
       <section className="relative order-5 overflow-hidden border-t border-ink/10">
         {/* Faded Karnataka map in the background, like the homepage on phones */}
         <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[700px] max-h-full justify-center pt-8 opacity-[0.12] lg:justify-end lg:pr-16">
-          <KarnatakaMap className="h-full w-auto max-w-full" />
+          <FadedKarnatakaMap className="h-full w-auto max-w-full" />
         </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="max-w-xl rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8">
+          <div className="max-w-xl rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/30 px-3 py-1 text-sm font-semibold text-ink">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-red" />
               Coming soon
@@ -51,7 +51,7 @@ export default function ExploreProgress() {
               built. Check back soon!
             </p>
 
-            <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink/60">
+            <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink/70">
               Progress · {doneCount} of {progress.length} done
             </h2>
             {/* Progress bar: the red part grows as steps are ticked off */}

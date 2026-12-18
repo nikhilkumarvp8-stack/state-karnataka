@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import KarnatakaMap from "@/components/KarnatakaMap";
+import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
 
 export const metadata: Metadata = {
   title: "About",
@@ -119,7 +119,7 @@ function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8 ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 ${className}`}
     >
       <div
         aria-hidden="true"
@@ -138,7 +138,7 @@ export default function AboutPage() {
     <div className="relative flex-1 overflow-hidden">
       {/* Faded Karnataka map in the background */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[900px] max-h-full justify-center opacity-[0.12] lg:justify-end lg:pr-16">
-        <KarnatakaMap className="h-full w-auto max-w-full" />
+        <FadedKarnatakaMap className="h-full w-auto max-w-full" />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
@@ -191,7 +191,7 @@ export default function AboutPage() {
               <li key={source.title}>
                 <Card className="h-full">
                   <h3 className="text-lg font-bold">{source.title}</h3>
-                  <p className="mt-1 text-sm font-medium text-ink/60">{source.what}</p>
+                  <p className="mt-1 text-sm font-medium text-ink/70">{source.what}</p>
                   <dl className="mt-4 space-y-2 text-sm leading-relaxed">
                     <div>
                       <dt className="inline font-semibold">Source: </dt>
@@ -222,7 +222,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink/60">
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink/70">
             Boundaries are simplified and for illustration only. They are not an official
             or legal map. You can{" "}
             <a href={`${REPO_URL}/tree/main/public/data`} className={linkClass}>

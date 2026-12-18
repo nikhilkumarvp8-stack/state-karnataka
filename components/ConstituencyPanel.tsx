@@ -72,7 +72,7 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
               onClick={onClose}
               aria-label={`Close details for ${constituency.name}`}
               title="Close (Esc)"
-              className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-brand-gold/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+              className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-brand-gold/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -82,18 +82,18 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
 
           <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
             <div className="flex justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/60">District</dt>
+              <dt className="text-ink/70">District</dt>
               <dd className="text-right font-semibold">{constituency.district}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/60">Lok Sabha constituency</dt>
+              <dt className="text-ink/70">Lok Sabha constituency</dt>
               <dd className="text-right font-semibold">
                 {constituency.pc_no}. {constituency.pc_name}
                 {constituency.pc_reserved && ` (${constituency.pc_reserved})`}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/60">Reserved category</dt>
+              <dt className="text-ink/70">Reserved category</dt>
               <dd>
                 <span
                   className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${

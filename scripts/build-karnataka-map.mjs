@@ -4,7 +4,7 @@
 // Run it again only if the GeoJSON file changes:
 //   npm run map:build
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const INPUT = "public/data/karnataka-districts.geojson";
 const OUTPUT = "components/karnataka-map-data.ts";
@@ -93,4 +93,20 @@ export const districts: MapDistrict[] = ${JSON.stringify(districts, null, 2)};
 `;
 
 writeFileSync(OUTPUT, output);
+
+// Also save a plain picture of the map (no names) for faded page backgrounds.
+// As a separate file it's downloaded once and cached, instead of being built
+// into every page's code.
+const SVG_OUTPUT = "public/images/karnataka-districts.svg";
+mkdirSync("public/images", { recursive: true });
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}">
+<!-- Map data © OpenStreetMap contributors, ODbL 1.0 -->
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${HEIGHT}"><stop offset="0" stop-color="#ffcd00"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs>
+<g fill="url(#g)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round">
+${districts.map((d) => `<path d="${d.d}"/>`).join("\n")}
+</g>
+</svg>
+`;
+writeFileSync(SVG_OUTPUT, svg);
+console.log(`Wrote ${SVG_OUTPUT} (${Math.round(svg.length / 1024)} KB)`);
 console.log(`Wrote ${districts.length} districts to ${OUTPUT} (${WIDTH}x${HEIGHT}, ${Math.round(output.length / 1024)} KB)`);

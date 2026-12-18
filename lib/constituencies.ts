@@ -6,11 +6,16 @@ export type ConstituencyLink = {
   ac_no: number;
   slug: string;
   name: string;
+  reserved: "SC" | "ST" | null;
   district: string;
+  pc_no: number;
   pc_name: string;
+  pc_reserved: "SC" | "ST" | null;
+  label: [number, number]; // [longitude, latitude] where the name goes on the map
+  bbox: [number, number, number, number]; // [west, south, east, north] around the shape
 };
 
-export const constituencies: ConstituencyLink[] = list;
+export const constituencies = list as ConstituencyLink[];
 
 const bySlug = new Map(constituencies.map((c) => [c.slug, c]));
 const byNumber = new Map(constituencies.map((c) => [c.ac_no, c]));

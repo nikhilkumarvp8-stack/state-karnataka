@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 
-const creditLink = "underline decoration-ink/30 underline-offset-2 hover:text-ink";
+// inline-block + py-1 makes each small link at least 24px tall, an easy tap target
+const creditLink = "inline-block py-1 underline decoration-ink/30 underline-offset-2 hover:text-ink";
 
 // Works out the current year. "use cache" + cacheLife("days") tells Next.js:
 // "you can reuse this answer, but check again once a day", so the year
@@ -20,7 +21,7 @@ export default function SiteFooter() {
         <div className="flex-1 bg-brand-gold" />
         <div className="flex-1 bg-brand-red" />
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 px-4 py-6 text-sm text-ink/60 sm:flex-row sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 px-4 py-6 text-sm text-ink/70 sm:flex-row sm:px-6">
         <p>
           Built by <span className="font-semibold text-ink">Nikhil Kumar</span>
         </p>
@@ -29,7 +30,7 @@ export default function SiteFooter() {
         </p>
       </div>
       {/* Data credits. Each licence asks us to name the source and link to the licence. */}
-      <ul className="mx-auto max-w-6xl space-y-1 px-4 pb-6 text-center text-xs leading-relaxed text-ink/50 sm:px-6 sm:text-left">
+      <ul className="mx-auto max-w-6xl space-y-1 px-4 pb-6 text-center text-xs leading-relaxed text-ink/70 sm:px-6 sm:text-left">
         <li>
           District boundaries:{" "}
           <a href="https://www.openstreetmap.org/copyright" className={creditLink}>
