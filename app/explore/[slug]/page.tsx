@@ -19,9 +19,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = findBySlug(slug);
   if (!c) return { title: "Constituency not found" }; // never repeat the unknown address
+  const description = `${c.name} assembly constituency (${c.ac_no}) in ${c.district} district, part of the ${c.pc_name} Lok Sabha constituency, on the Karnataka constituency map.`;
+  // The title people see on a shared link, e.g. "Sira (136) · Tumakuru"
+  const shareTitle = `${c.name} (${c.ac_no}) · ${c.district}`;
   return {
     title: `${c.name} (${c.ac_no})`,
-    description: `${c.name} assembly constituency (${c.ac_no}) in ${c.district} district, part of the ${c.pc_name} Lok Sabha constituency, on the Karnataka constituency map.`,
+    description,
+    alternates: { canonical: `/explore/${c.slug}` },
+    // The picture comes from ./opengraph-image.tsx
+    openGraph: {
+      title: shareTitle,
+      description,
+      url: `/explore/${c.slug}`,
+      siteName: "State Karnataka",
+      type: "website",
+      locale: "en_IN",
+    },
+    twitter: { card: "summary_large_image", title: shareTitle, description },
   };
 }
 

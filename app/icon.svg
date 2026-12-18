@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- State Karnataka logo: golden yellow over deep red, like the header badge -->
+  <defs><clipPath id="r"><rect width="32" height="32" rx="7"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="32" height="16" fill="#ffcd00"/>
+    <rect y="16" width="32" height="16" fill="#c8102e"/>
+  </g>
+</svg>
