@@ -42,3 +42,15 @@ body {
   font-weight: 600;
   color: var(--color-ink);
 }
+
+/* A clear red ring around the map's buttons and the map itself when reached with the keyboard */
+.maplibregl-ctrl-group button:focus-visible,
+.maplibregl-ctrl-attrib-button:focus-visible {
+  outline: 3px solid var(--color-brand-red);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--color-brand-red);
+  outline-offset: -3px;
+}

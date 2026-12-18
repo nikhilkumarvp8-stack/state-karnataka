@@ -10,6 +10,7 @@ import type {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
+import ConstituencySearch from "./ConstituencySearch";
 import { constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
@@ -113,10 +114,25 @@ export default function ConstituencyMap() {
     selectedRef.current = selectedId;
   });
 
-  // Close the panel, and put keyboard focus back on the map (not the top of the page)
+  // ---- Keyboard focus ---------------------------------------------------------
+  // When the panel closes, focus goes back to where the person came from: the
+  // search box if they used it, otherwise the map (never the top of the page).
+  const searchRef = useRef<HTMLInputElement>(null);
+  const cameFromSearchRef = useRef(false);
+
+  const chooseFromSearch = useCallback(
+    (acNo: number) => {
+      cameFromSearchRef.current = true;
+      goTo(acNo);
+    },
+    [goTo],
+  );
+
   const closePanel = useCallback(() => {
     goTo(null);
-    mapRef.current?.getCanvas().focus({ preventScroll: true });
+    const target = cameFromSearchRef.current ? searchRef.current : mapRef.current?.getCanvas();
+    cameFromSearchRef.current = false;
+    target?.focus({ preventScroll: true });
   }, [goTo]);
 
   // ---- 1. Create the map once ------------------------------------------------
@@ -163,6 +179,11 @@ export default function ConstituencyMap() {
         attributionControl: { compact: true },
       });
       mapRef.current = map;
+      // What screen readers announce when the map itself gets keyboard focus
+      map.getCanvas().setAttribute(
+        "aria-label",
+        "Map of Karnataka's assembly constituencies. Arrow keys move the map, plus and minus zoom. To choose a constituency with the keyboard, use the Find a constituency search above the map.",
+      );
       map.touchZoomRotate.disableRotation(); // pinch zooms, but doesn't twist the map
       map.keyboard.disableRotation();
 
@@ -323,6 +344,7 @@ export default function ConstituencyMap() {
             label.setText(`${name} (${ac_no}) · ${district}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
+          label.getElement()?.setAttribute("aria-hidden", "true"); // mouse-only hint
         });
 
         m.on("mouseleave", "assembly-fill", () => {
@@ -339,6 +361,7 @@ export default function ConstituencyMap() {
           if (feature) {
             label.remove(); // the panel shows the details now
             const id = Number(feature.id);
+            cameFromSearchRef.current = false;
             if (id !== selectedRef.current) goToRef.current(id); // e.g. go to /explore/ron
           } else if (selectedRef.current !== null) {
             goToRef.current(null); // clicked outside Karnataka: back to /explore
@@ -404,14 +427,21 @@ export default function ConstituencyMap() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closePanel]);
 
+  // A short message for screen readers when the panel closes
+  const announcement = !isOpen && lastShown ? `Details for ${lastShown.name} closed.` : "";
+
   return (
-    <div className="relative h-[75vh] min-h-[420px] w-full overflow-hidden bg-[#f2efe9]">
-      <div
-        ref={containerRef}
-        className="h-full w-full"
-        role="region"
-        aria-label="Interactive map of Karnataka's 224 assembly constituencies. Drag to move, scroll or pinch to zoom, click or tap a constituency for its details."
-      />
+    <>
+    <ConstituencySearch selectedId={selectedId} onChoose={chooseFromSearch} inputRef={searchRef} />
+    <p role="status" className="sr-only">
+      {announcement}
+    </p>
+    <div
+      className="relative h-[75vh] min-h-[420px] w-full overflow-hidden bg-[#f2efe9]"
+      role="region"
+      aria-label="Constituency map"
+    >
+      <div ref={containerRef} className="h-full w-full" />
       {status !== "ready" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
           <p
@@ -431,5 +461,6 @@ export default function ConstituencyMap() {
         onClose={closePanel}
       />
     </div>
+    </>
   );
 }

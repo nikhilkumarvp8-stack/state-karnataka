@@ -39,6 +39,7 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
     <aside
       ref={ref}
       aria-labelledby="constituency-panel-title"
+      aria-describedby="constituency-panel-hint"
       aria-hidden={!open}
       inert={!open} // when closed, its buttons and links can't be reached by Tab
       className={`absolute inset-x-0 bottom-0 z-10 flex max-h-[66%] flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_-8px_30px_rgb(28_25_23/0.18)] transition-transform duration-300 ease-out motion-reduce:transition-none md:inset-x-auto md:bottom-auto md:right-3 md:top-3 md:max-h-[calc(100%-1.5rem)] md:w-[340px] md:rounded-2xl md:shadow-xl ${
@@ -69,7 +70,7 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close details"
+              aria-label={`Close details for ${constituency.name}`}
               title="Close (Esc)"
               className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-brand-gold/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
             >
@@ -106,6 +107,10 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
               </dd>
             </div>
           </dl>
+
+          <p id="constituency-panel-hint" className="sr-only">
+            Constituency details. Press Escape or the close button to go back to the map.
+          </p>
 
           {/* Placeholder until we add election data */}
           <div className="mt-3 rounded-xl border-2 border-dashed border-brand-gold bg-brand-gold/10 p-3 sm:mt-5 sm:p-4">
