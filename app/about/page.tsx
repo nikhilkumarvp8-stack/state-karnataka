@@ -83,6 +83,16 @@ const dataSources = [
     changes: "Joined the 8 assembly constituencies that make up each Lok Sabha seat.",
   },
   {
+    title: "Base map",
+    what: "Roads, towns and coastline behind the Explore map",
+    source: "OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors",
+    sourceUrl: "https://openfreemap.org/",
+    licence: "Free to use, no key or cookies; map data under the ODbL",
+    licenceUrl: "https://openfreemap.org/tos/",
+    changes:
+      "Nothing. Map tiles load from OpenFreeMap's servers, which say they keep no IP addresses in their access logs.",
+  },
+  {
     title: "Election results",
     what: "MLAs, MPs and results (coming soon)",
     source: "Election Commission of India",

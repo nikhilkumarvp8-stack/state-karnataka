@@ -55,6 +55,7 @@
    - **Who built this:** me, an MSc Cyber Security student at the University of Surrey, with a link to my GitHub code.
 7. **Checked my privacy promise.** I checked what a visitor's browser does when it opens my site:
    - It only talks to my own website, with **no cookies** and **nothing saved** in the browser.
+   - *Update, 18 December:* the Explore page's interactive map also downloads map tiles from **OpenFreeMap** (no cookies, no tracking, no IP addresses in their access logs). Every other page still only talks to my own website.
    - The Kannada and English fonts are **stored on my own site** (Next.js does this), so visitors' browsers don't contact Google.
    - Note: Vercel, my host, keeps basic server logs (like any web host). My own code doesn't collect anything.
 

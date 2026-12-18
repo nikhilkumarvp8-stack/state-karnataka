@@ -52,6 +52,19 @@ export default function SiteFooter() {
           (modified)
         </li>
         <li>
+          Base map:{" "}
+          <a href="https://openfreemap.org/" className={creditLink}>
+            OpenFreeMap
+          </a>{" "}
+          <a href="https://www.openmaptiles.org/" className={creditLink}>
+            © OpenMapTiles
+          </a>
+          , data from{" "}
+          <a href="https://www.openstreetmap.org/copyright" className={creditLink}>
+            OpenStreetMap
+          </a>
+        </li>
+        <li>
           <Link href="/about#sources" className={creditLink}>
             All data sources and licences
           </Link>
