@@ -1,0 +1,247 @@
+{
+  "description": "Untouched copies of ECI results pages for the 2023 Karnataka Legislative Assembly election, as saved by the Internet Archive Wayback Machine. Downloaded with the id_ flag, so the bytes are the original page without the Wayback toolbar.",
+  "source": "ECI results page via Wayback Machine",
+  "downloaded_on": "2026-12-19",
+  "files": [
+    {
+      "file": "statewiseS101.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS101.htm",
+      "snapshot_timestamp": "20230626083431",
+      "snapshot_date": "2023-06-26",
+      "snapshot_url": "https://web.archive.org/web/20230626083431/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS101.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35456,
+      "sha256": "a3d396eb9401ab2d622482a190d0069659c2047e6f634c73fceda7fdf9260310"
+    },
+    {
+      "file": "statewiseS102.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS102.htm",
+      "snapshot_timestamp": "20230605164900",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605164900/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS102.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35572,
+      "sha256": "71e895344bb7638af1a2e9ad6410b1fd4411bbd679752c306b8b837b6660e3cc"
+    },
+    {
+      "file": "statewiseS103.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS103.htm",
+      "snapshot_timestamp": "20230605165939",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605165939/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS103.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35474,
+      "sha256": "35bafa06443d04f63a01af889d4f305ba0465daac8308bc47fadc7df1d2f3e97"
+    },
+    {
+      "file": "statewiseS104.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS104.htm",
+      "snapshot_timestamp": "20230605170945",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605170945/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS104.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35551,
+      "sha256": "5e42768dee7b0a990dac05bbdb158442714b31859b4944a7c861ed2bbf414d65"
+    },
+    {
+      "file": "statewiseS105.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS105.htm",
+      "snapshot_timestamp": "20230621184920",
+      "snapshot_date": "2023-06-21",
+      "snapshot_url": "https://web.archive.org/web/20230621184920/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS105.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35497,
+      "sha256": "ace939acc2d6fb98ee4033150bc9f66708566e7a7b9d0095f34b4c2194776821"
+    },
+    {
+      "file": "statewiseS106.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS106.htm",
+      "snapshot_timestamp": "20230605172853",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605172853/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS106.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35483,
+      "sha256": "f8714558f460635fcf0a1f32abeaf34fee5082622c21ebdf5b45a85acff1a1da"
+    },
+    {
+      "file": "statewiseS107.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS107.htm",
+      "snapshot_timestamp": "20230605173812",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605173812/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS107.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35576,
+      "sha256": "48dc8f110716c6b537ace16a166b299d3b074f493d8444f9eafbed34cd9762a3"
+    },
+    {
+      "file": "statewiseS108.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS108.htm",
+      "snapshot_timestamp": "20230605174718",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605174718/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS108.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35536,
+      "sha256": "83e81f280151d9b1b0eb6a3626fffd551edd336c8ba555d3e321ce2480a87c76"
+    },
+    {
+      "file": "statewiseS109.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS109.htm",
+      "snapshot_timestamp": "20230605175853",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605175853/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS109.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35473,
+      "sha256": "82d153d01eabdb4b29a92adac955810cd91259cfa47bebf7c8cd26f62047b120"
+    },
+    {
+      "file": "statewiseS1010.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1010.htm",
+      "snapshot_timestamp": "20230605170045",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605170045/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1010.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35523,
+      "sha256": "9506b480b491f5602e89314ea08712875a2aaf4ef9bf79a813ca62d29a6a6adc"
+    },
+    {
+      "file": "statewiseS1011.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1011.htm",
+      "snapshot_timestamp": "20230605170348",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605170348/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1011.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35464,
+      "sha256": "d9d8548be78d414140d939f5e53480651f5b43f4e78024b6d5bc97f76857e73c"
+    },
+    {
+      "file": "statewiseS1012.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1012.htm",
+      "snapshot_timestamp": "20230605170721",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605170721/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1012.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35514,
+      "sha256": "6a7a0a77e09e06b8d706c8ccc803909bf038c390f1d9bda16ba520e19417b27d"
+    },
+    {
+      "file": "statewiseS1013.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1013.htm",
+      "snapshot_timestamp": "20230605171052",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171052/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1013.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35500,
+      "sha256": "429494c01123b1dc6d8af2874ed3b94bdc8d7309861b7a4cedbb2c4f70194080"
+    },
+    {
+      "file": "statewiseS1014.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1014.htm",
+      "snapshot_timestamp": "20230605171433",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171433/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1014.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35491,
+      "sha256": "013fdd2a9840cfe96344d3f55b4ae3b15a2dc76b97b43f69b71b3b3b9674696f"
+    },
+    {
+      "file": "statewiseS1015.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1015.htm",
+      "snapshot_timestamp": "20230605171811",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171811/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1015.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35497,
+      "sha256": "2c79c086766cdac3d32fcc4095b7efc175496f838796a234ab6befded00f4333"
+    },
+    {
+      "file": "statewiseS1016.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1016.htm",
+      "snapshot_timestamp": "20230605172215",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605172215/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1016.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35570,
+      "sha256": "4c73b627ebd9b8b053537e376f9d13a2f139bb539eba5efa30af065f3d188ed1"
+    },
+    {
+      "file": "statewiseS1017.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1017.htm",
+      "snapshot_timestamp": "20230605172357",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605172357/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1017.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35503,
+      "sha256": "e766f2848d05b713dbfd0506bc560ec4e23d7018a36c77446282d1e23cddb3b4"
+    },
+    {
+      "file": "statewiseS1018.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1018.htm",
+      "snapshot_timestamp": "20230605172809",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605172809/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1018.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35498,
+      "sha256": "133890cee7a35c3d66971bec10970a4877f1afee8cfb22f45a9eb7727e4fd627"
+    },
+    {
+      "file": "statewiseS1019.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1019.htm",
+      "snapshot_timestamp": "20230605173221",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605173221/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1019.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35532,
+      "sha256": "f05f70a81b44cff3e036a499087e506af241c578afd97c5b0793e2325f9d4c61"
+    },
+    {
+      "file": "statewiseS1020.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1020.htm",
+      "snapshot_timestamp": "20230605171000",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171000/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1020.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35480,
+      "sha256": "39344701881b7a156f3515f972b071ff9262015c1443ad5aa271781b82d84c72"
+    },
+    {
+      "file": "statewiseS1021.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1021.htm",
+      "snapshot_timestamp": "20230605171338",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171338/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1021.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35492,
+      "sha256": "8c9dd80576deef90398da5a3f1682c1ed2058dbf515598574e522d591c13d3c0"
+    },
+    {
+      "file": "statewiseS1022.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1022.htm",
+      "snapshot_timestamp": "20230605171733",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605171733/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1022.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 35450,
+      "sha256": "4df9ab721d8f334b6f790fef18820c12b7e56a79acb00d55c51d98091e205a96"
+    },
+    {
+      "file": "statewiseS1023.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1023.htm",
+      "snapshot_timestamp": "20230605172138",
+      "snapshot_date": "2023-06-05",
+      "snapshot_url": "https://web.archive.org/web/20230605172138/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1023.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 27874,
+      "sha256": "2ae97ca6f5dacb2a91a8ce2b73aae31360dc76f48a35d7f5ed089cd880e8465f"
+    },
+    {
+      "file": "partywiseresult-S10.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcGenMay2023/partywiseresult-S10.htm",
+      "snapshot_timestamp": "20230514171123",
+      "snapshot_date": "2023-05-14",
+      "snapshot_url": "https://web.archive.org/web/20230514171123/https://results.eci.gov.in/ResultAcGenMay2023/partywiseresult-S10.htm",
+      "page_last_updated": " 08:30 am On 14/05/2023",
+      "bytes": 28897,
+      "sha256": "56283de9e04f91dbd4ea1d33cbd7c8550f6506fe971e66b1937dfa478c1c8a9a"
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "maplibre:worker": "node scripts/copy-maplibre-worker.mjs",
     "predev": "npm run -s maplibre:worker",
     "prebuild": "npm run -s maplibre:worker",
-    "data:index": "node scripts/build-constituency-index.mjs"
+    "data:index": "node scripts/build-constituency-index.mjs",
+    "data:results2023": "node scripts/build-election-results-2023.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",
