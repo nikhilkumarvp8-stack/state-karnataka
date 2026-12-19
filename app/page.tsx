@@ -33,7 +33,7 @@ export default function Home() {
           <div className="lg:max-w-[52%]">
             <div aria-hidden="true" className="mb-6 h-1.5 w-16 rounded-full bg-brand-gold" />
             <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
-              State <span className="text-brand-red">Karnataka</span>
+              Namma <span className="text-brand-red">Karnataka</span>
             </h1>
 
             {/* What the site is for, in one sentence */}
