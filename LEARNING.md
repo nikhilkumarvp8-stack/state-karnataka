@@ -578,50 +578,100 @@ A hidden message also says what changed, e.g. "Showing the Lok Sabha map: 28 con
 
 ## 19 December 2026: PIN code search
 
-Type a 6-digit PIN code in the search box, e.g. `560001`, to see its **likely** constituencies. Choosing one opens it on the map.
+Type a 6-digit PIN code, e.g. `560001`, in the search box to see which constituencies it's **likely** in:
+- **One likely constituency:** the map opens it straight away, e.g. "PIN 560003 is most likely in Malleshwaram (157)."
+- **Several:** a list of them, each with its MLA and party, e.g. "PIN 560001 covers parts of these constituencies:".
 
-### Where the data comes from
+### PIN codes vs constituencies
 
-- **Source:** India Post's official **All India Pincode Directory** on **data.gov.in**, the Government of India's open data website. It's updated monthly.
-- **Download:** the website asks a CAPTCHA (a picture code), which only a person may answer, so **I downloaded it myself** into `data/sources/indiapost/`.
-- **Recorded:** like ECI's files, its link, dates and fingerprint are in `manifest.json`. The big file stays on my laptop.
-- **Licence:** the **Government Open Data License – India (GODL)**. It lets anyone use, change and publish the data, even commercially, as long as you:
-  1. **credit it** with the licence's attribution statement (it's on the About page, and next to PIN results);
-  2. **never suggest** the government endorses your site.
+They're drawn for **different jobs**:
+- **A PIN code** is for delivering post. India Post draws its areas around post offices and delivery routes.
+- **A constituency** is for elections. The Delimitation Commission draws its borders so each covers a roughly similar population.
+
+Their borders **don't line up**. From India Post's data, after the 10 km rule below:
+
+| Karnataka's 1,359 PIN codes | |
+|---|---|
+| Likely in **one** constituency | 774 |
+| Cover **several** constituencies (up to 5) | 556 |
+| Can't tell (no usable location) | 29 |
+
+**A PIN code can only ever give a likely answer.** The official way to know your constituency is your entry in the voter list, so every PIN result links to ECI's official voter search: **electoralsearch.eci.gov.in**. I found that address on ECI's own home page, rather than typing it from memory.
+
+### data.gov.in and the GODL licence
+
+- **data.gov.in** is the Government of India's **Open Government Data Platform**. Ministries publish data there for anyone to use. India Post's **All India Pincode Directory** is there, updated monthly.
+- **Download:** it needs a form with a **CAPTCHA** (a picture code only a person should answer), so I downloaded it myself into `data/sources/indiapost/`.
+- **Record:** a `manifest.json` records where the file came from, the dates and its **fingerprint**. The download link contained the website's access key, so that was **left out** of the record.
+- **Licence:** the data is under the **Government Open Data License – India (GODL)**. In simple words:
+  - ✅ **You may:** use it for free, change it and publish it, even in products and services, even commercially.
+  - ✍️ **You must** credit the source with the licence's **attribution statement**: provider, year, dataset name, website, date and link, plus the licence's name and link. Mine is on the About page, in the footer and under every PIN result.
+  - 🚫 **You must not** suggest the government endorses your site.
+  - ⚠️ **No guarantee:** the providers aren't responsible for errors, and may stop updating.
 
 ### Point in polygon: which constituency is a post office in?
 
-Most post offices have a **latitude and longitude**. To find which constituency a point is in, the script draws an imaginary line from the point to the east and counts how many times it crosses the constituency's border:
-- **odd** = inside;
-- **even** = outside.
+Most post offices have a **latitude and longitude**. To find which constituency a point is in, the script draws an imaginary line from the point towards the east and counts how many times it crosses the constituency's border:
+- **odd** number of crossings = **inside**;
+- **even** = **outside**.
 
-This trick is called **ray casting**.
+This is called **ray casting**. A quick first check skips constituencies whose **bounding box** (the rectangle around the shape) doesn't contain the point, so it's fast.
 
-### Real data is messy: check it
+### Uncertainty and honest design
 
-India Post's data had problems:
-- 1,280 offices have **no location**.
-- Some have latitude and longitude **swapped** or broken; one Chitradurga office was placed in Belgium (51.15°N, 3.59°E).
-- Some are **hundreds of km** from their own district. One office in Bidar district had a location in Tumakuru, 476 km away.
+India Post's data has real problems:
+- **No location:** 1,280 of 9,658 offices.
+- **Garbled locations:** some latitude/longitude pairs are **swapped or broken**. One Chitradurga office was placed in Belgium (51.15°N, 3.59°E).
+- **Wrong district:** some locations are **hundreds of km** from the office's own district. One office in Bidar district had a location in Tumakuru, 476 km away.
 
-**The 10 km rule:** a location is only used if it's inside the district India Post names for that office, or within 10 km of it. Anything further away is listed in a report but **never "fixed" by guessing**. 8,094 of 9,658 offices are placed.
+How the site stays honest about that:
+1. **The 10 km rule.** A location is only used if it's inside the district India Post gives for that office, or within 10 km of it. Anything else is listed in `data/pincodes-report.json` and **never "fixed" by guessing**.
+2. **The site says "likely",** and how many post offices fall in each constituency (e.g. "7 of 9 post offices").
+3. **It admits when it can't tell.** For 29 PIN codes no office has a usable location, so the site says "we can't tell its constituency" instead of picking one.
+4. **It points to the official source:** ECI's voter search, for a definite answer.
+5. **The checks catch mistakes.** `npm run check:data` fails if any office is placed without a location, or outside the 10 km rule. A safety check also caught "Bengaluru North" almost being matched to "Bengaluru South", which are only 2 letters apart.
 
-**Names differ between sources.** India Post writes "BAGALKOT"; the map says "Bagalkote". The script allows tiny spelling differences, but an exact match always wins. It nearly matched "Bengaluru North" with "Bengaluru South" (only 2 letters apart) before a safety check caught it.
+An honest "I'm not sure" is better than a confident wrong answer, especially for something like "who is my representative?".
 
-### A PIN code is not a constituency
+### Input validation: checking what people type
 
-One PIN code often covers **several** constituencies (617 of them do), and a post office's point is just one spot in the area it serves. So the site says **"likely"**, shows how many post offices fall in each, and explains when it can't tell.
+The search box sorts every input into one kind before doing anything:
+
+| Typed | Treated as | Message |
+|---|---|---|
+| `162` (1–3 digits) | Constituency number | Normal search |
+| `5600` (4–5 digits) | A PIN being typed | "PIN codes have 6 digits. Keep typing…" |
+| `560001` or `560 001` | A PIN code | The answer |
+| `56000123` (7+ digits) | Too long | "That's too many digits…" |
+| `56000l` (digits and letters) | Not valid | "A PIN code is 6 digits only…" |
+
+**Never repeat raw input.** The page only ever shows back a PIN that has passed the "exactly 6 digits" check. Anything else typed, like `<b>560001</b>`, is **never put on the page**. React also turns text into plain text, never code, as a second safety layer. Not-Karnataka PINs get a friendly message using Karnataka's real range (560001 to 591346), which comes from India Post's own list.
+
+### Privacy: PIN searches never leave the browser
+
+A PIN code says roughly **where someone lives**, so it's personal. The search is built so nobody learns it:
+- **Same download for everyone:** the lookup list (about 68 KB) is identical whatever you type, so the server can't tell what anyone searched for.
+- **No messages:** the lookup happens **in your own browser**. No message is sent with the PIN in it.
+- **Not in the address:** the PIN never appears in the web address, only the constituency you choose does.
+- **Nothing saved:** no cookies, no browser storage, no logs, no analytics.
+
+**I tested it:** after many searches, none of the page's 41 network requests contained a typed PIN, and the browser's storage was empty. The site tells visitors too: "Searches stay in your browser and aren't saved."
 
 ### New words
 
 | Word | Meaning |
 |---|---|
-| **PIN code** | Postal Index Number: India's 6-digit postcode. Karnataka's start with 56–59. |
+| **PIN code** | Postal Index Number: India's 6-digit postcode. Karnataka's run from 560001 to 591346. |
+| **Delimitation** | Drawing election constituency borders, done by the Delimitation Commission. |
+| **Open data** | Data published so anyone can use it, under a clear licence. |
+| **GODL** | Government Open Data License – India, the licence for data.gov.in data. |
+| **Attribution statement** | The exact credit line a licence asks you to show. |
 | **Point in polygon** | Working out whether a point lies inside a shape. |
 | **Ray casting** | Counting border crossings along a line to test "inside or outside". |
-| **Data quality** | How correct and complete data is. Always check it before trusting it. |
+| **Bounding box** | The smallest rectangle around a shape, used for a quick first check. |
+| **Uncertainty** | How sure (or unsure) an answer is. Good design shows it honestly. |
+| **Input validation** | Checking what someone typed before using it. |
 | **CAPTCHA** | A small test, like typing letters from a picture, that proves a person is using the website. |
-| **GODL** | Government Open Data License – India, the licence for data.gov.in data. |
 
 ## What each tool is for
 
