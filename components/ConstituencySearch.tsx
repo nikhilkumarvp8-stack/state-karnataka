@@ -2,12 +2,17 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type Ref } from "react";
 import { constituencies, findByNumber, type ConstituencyLink } from "@/lib/constituencies";
+import { loadSeatResults, type SeatResultsData } from "./SeatResults";
 
 // ---- PIN codes --------------------------------------------------------------
 // India Post's directory (lib/pincode-index.json, made by npm run data:pincodes):
 // PIN code -> its post offices, each [office name, district, likely assembly
 // constituency number, or 0 if its location couldn't be used]. About 68 KB, so
 // it is only downloaded when someone starts typing a PIN code.
+//
+// Privacy: the PIN code is looked up here, in the visitor's own browser. It is
+// never sent to any server, put in the web address, saved, logged or tracked.
+// (The lookup file is the same download for everyone, whatever they type.)
 type PincodeIndex = {
   data_as_of: string; // dd/mm/yyyy, as data.gov.in shows it
   source_url: string;
@@ -25,15 +30,16 @@ function loadPincodes(): Promise<PincodeIndex> {
     });
   return pincodePromise;
 }
-const PIN = /^\d{6}$/;
-const looksLikePin = (q: string) => /^5\d{3,5}$/.test(q); // Karnataka PINs start with 5
 
+// ECI's official voter search (linked from eci.gov.in as "Search Electoral Roll")
+const ECI_VOTER_SEARCH = "https://electoralsearch.eci.gov.in/";
+
+type PinSeat = { c: ConstituencyLink; offices: string[] };
 type PinResult = {
   pin: string;
   offices: number; // post offices with this PIN
   districts: string[];
-  notPlaced: number; // offices whose location couldn't be used
-  seats: { c: ConstituencyLink; offices: string[] }[]; // most post offices first
+  seats: PinSeat[]; // likely constituencies, most post offices first
 };
 function lookUpPin(index: PincodeIndex, pin: string): PinResult | null {
   const rows = index.pins[pin];
@@ -41,18 +47,34 @@ function lookUpPin(index: PincodeIndex, pin: string): PinResult | null {
   const bySeat = new Map<number, string[]>();
   for (const [office, , acNo] of rows) if (acNo) bySeat.set(acNo, [...(bySeat.get(acNo) ?? []), office]);
   const seats = [...bySeat]
-    .map(([acNo, offices]) => ({ c: findByNumber(acNo)!, offices }))
-    .filter((x) => x.c)
+    .map(([acNo, offices]) => ({ c: findByNumber(acNo), offices }))
+    .filter((x): x is PinSeat => Boolean(x.c))
     .sort((a, b) => b.offices.length - a.offices.length || a.c.ac_no - b.c.ac_no);
-  return {
-    pin,
-    offices: rows.length,
-    districts: [...new Set(rows.map(([, d]) => d))],
-    notPlaced: rows.filter(([, , acNo]) => !acNo).length,
-    seats,
-  };
+  return { pin, offices: rows.length, districts: [...new Set(rows.map(([, d]) => d))], seats };
 }
 const titleCase = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+
+// What kind of search is this? Only digits that passed these checks are ever
+// shown back on the page; anything else typed is never repeated.
+type PinQuery =
+  | { kind: "none" } // a normal name / number / district search
+  | { kind: "partial" } // 4–5 digits: probably a PIN being typed
+  | { kind: "too-long" } // 7 or more digits
+  | { kind: "mixed" } // digits mixed with letters, e.g. "56000l"
+  | { kind: "pin"; pin: string }; // exactly 6 digits
+function classify(query: string): PinQuery {
+  const text = query.trim();
+  const digitCount = (text.match(/\d/g) ?? []).length;
+  if (/^[\d\s-]+$/.test(text)) {
+    const digits = text.replace(/\D/g, "");
+    if (digits.length === 6) return { kind: "pin", pin: digits };
+    if (digits.length > 6) return { kind: "too-long" };
+    if (digits.length >= 4) return { kind: "partial" };
+    return { kind: "none" }; // 1–3 digits: a constituency number, e.g. 162
+  }
+  if (digitCount >= 4) return { kind: "mixed" };
+  return { kind: "none" };
+}
 
 // "K.R. Pura" and "kr pura" should both match "K.R.Pura": compare letters and numbers only
 const simplify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -65,6 +87,9 @@ function matches(c: ConstituencyLink, query: string) {
   );
 }
 
+const linkClass =
+  "font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
+
 type Props = {
   selectedId: number | null;
   onChoose: (acNo: number) => void;
@@ -74,28 +99,7 @@ type Props = {
 // A search box with a drop-down list, usable with only a keyboard:
 //   Tab to it, type to filter, ↓/↑ to move, Enter to open, Escape to close the list.
 // It follows the standard "combobox" pattern, so screen readers know how to use it.
-// The sentence shown (and read out) for a PIN code search
-function pinMessage(
-  digits: string,
-  index: PincodeIndex | null,
-  failed: boolean,
-  result: PinResult | null,
-  forScreenReader: boolean,
-): string {
-  if (failed) return "The PIN code list could not be loaded. Please check your connection and try again.";
-  if (!PIN.test(digits)) return forScreenReader ? "" : "PIN codes have 6 digits. Keep typing…";
-  if (!index) return "Looking up the PIN code…";
-  if (!result) return `PIN code ${digits} isn't in India Post's list of Karnataka post offices. Please check the number.`;
-  const place = result.districts.map(titleCase).join(", ");
-  const offices = `${result.offices} post ${result.offices === 1 ? "office" : "offices"} in ${place}`;
-  if (result.seats.length === 0) {
-    return `PIN code ${digits}: ${offices}, but none has a reliable location, so we can't tell its constituency. Try searching by name or district instead.`;
-  }
-  const seats = `${result.seats.length} likely ${result.seats.length === 1 ? "constituency" : "constituencies"}`;
-  const unplaced = result.notPlaced ? ` ${result.notPlaced} of the post offices couldn't be placed on the map.` : "";
-  return `PIN code ${digits}: ${offices}. ${seats}${forScreenReader ? "" : " below"}.${unplaced}`;
-}
-
+// Typing a 6-digit PIN code shows its likely constituencies below the box instead.
 export default function ConstituencySearch({ selectedId, onChoose, inputRef }: Props) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -103,27 +107,50 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
 
-  // PIN code search: when the box holds 4–6 digits starting with 5, load India
-  // Post's directory; with exactly 6 digits, list that PIN's likely constituencies.
-  const digits = query.replace(/\s/g, "");
-  const pinMode = looksLikePin(digits);
+  // ---- PIN code search ----
+  const pinQuery = useMemo(() => classify(query), [query]);
+  const pinMode = pinQuery.kind !== "none";
   const [pinIndex, setPinIndex] = useState<PincodeIndex | null>(null);
+  const [seatData, setSeatData] = useState<SeatResultsData | null>(null);
   const [pinError, setPinError] = useState(false);
+  const wantsPinData = pinQuery.kind === "pin" || pinQuery.kind === "partial";
   useEffect(() => {
-    if (!pinMode || pinIndex) return;
+    if (!wantsPinData || (pinIndex && seatData)) return;
     let current = true;
-    loadPincodes()
-      .then((index) => current && setPinIndex(index))
+    Promise.all([loadPincodes(), loadSeatResults()])
+      .then(([index, seats]) => {
+        if (!current) return;
+        setPinIndex(index);
+        setSeatData(seats);
+      })
       .catch(() => current && setPinError(true));
     return () => {
       current = false;
     };
-  }, [pinMode, pinIndex]);
+  }, [wantsPinData, pinIndex, seatData]);
+
   const { pinResult, results } = useMemo(() => {
     if (!pinMode) return { pinResult: null, results: constituencies.filter((c) => matches(c, query)) };
-    const found = PIN.test(digits) && pinIndex ? lookUpPin(pinIndex, digits) : null;
-    return { pinResult: found, results: found?.seats.map((x) => x.c) ?? [] };
-  }, [query, digits, pinMode, pinIndex]);
+    const found = pinQuery.kind === "pin" && pinIndex ? lookUpPin(pinIndex, pinQuery.pin) : null;
+    return { pinResult: found, results: [] as ConstituencyLink[] };
+  }, [query, pinMode, pinQuery, pinIndex]);
+
+  // Karnataka's PIN range, from India Post's list itself (for the "not found" message)
+  const pinRange = useMemo(() => {
+    if (!pinIndex) return null;
+    const keys = Object.keys(pinIndex.pins).sort();
+    return keys.length ? `${keys[0]} to ${keys[keys.length - 1]}` : null;
+  }, [pinIndex]);
+
+  // One likely constituency: open it on the map straight away (once per PIN code)
+  const autoOpenedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!pinResult || pinResult.seats.length !== 1) return;
+    if (autoOpenedRef.current === pinResult.pin) return;
+    autoOpenedRef.current = pinResult.pin;
+    onChoose(pinResult.seats[0].c.ac_no);
+  }, [pinResult, onChoose]);
+
   const optionId = (c: ConstituencyLink) => `${listId}-option-${c.ac_no}`;
   const activeOption = open && active >= 0 ? results[active] : undefined;
 
@@ -144,18 +171,20 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     switch (event.key) {
       case "ArrowDown":
+        if (pinMode) return;
         event.preventDefault();
         setOpen(true);
         setActive((i) => Math.min(i + 1, results.length - 1));
         break;
       case "ArrowUp":
+        if (pinMode) return;
         event.preventDefault();
         setOpen(true);
         setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
         break;
       case "Home":
       case "End":
-        if (!open) return;
+        if (!open || pinMode) return;
         event.preventDefault();
         setActive(event.key === "Home" ? 0 : results.length - 1);
         break;
@@ -173,7 +202,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
         if (open || query) {
           event.preventDefault();
           event.stopPropagation();
-          if (open) setOpen(false);
+          if (open && !pinMode) setOpen(false);
           else setQuery("");
           setActive(-1);
         }
@@ -181,7 +210,28 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
     }
   }
 
-  const showList = open && results.length > 0;
+  const showList = open && !pinMode && results.length > 0;
+
+  // The PIN sentence, shown below the box and read out by screen readers
+  let pinSentence = "";
+  if (pinQuery.kind === "partial") pinSentence = "PIN codes have 6 digits. Keep typing…";
+  else if (pinQuery.kind === "too-long") pinSentence = "That's too many digits. A PIN code has exactly 6, for example 560001.";
+  else if (pinQuery.kind === "mixed") pinSentence = "A PIN code is 6 digits only, for example 560001. To search by name, type letters only.";
+  else if (pinQuery.kind === "pin") {
+    const pin = pinQuery.pin; // checked: exactly 6 digits
+    if (pinError) pinSentence = "The PIN code list could not be loaded. Please check your connection and try again.";
+    else if (!pinIndex || !seatData) pinSentence = "Looking up the PIN code…";
+    else if (!pinResult) {
+      pinSentence = `PIN ${pin} isn't in India Post's list of Karnataka post offices.${pinRange ? ` Karnataka PIN codes run from ${pinRange}.` : ""} Please check the number.`;
+    } else if (pinResult.seats.length === 0) {
+      pinSentence = `PIN ${pin} is in ${pinResult.districts.map(titleCase).join(", ")}, but none of its ${pinResult.offices} post ${pinResult.offices === 1 ? "office has" : "offices have"} a reliable location, so we can't tell its constituency.`;
+    } else if (pinResult.seats.length === 1) {
+      const c = pinResult.seats[0].c;
+      pinSentence = `PIN ${pin} is most likely in ${c.name} (${c.ac_no}). It's open on the map.`;
+    } else {
+      pinSentence = `PIN ${pin} covers parts of these constituencies:`;
+    }
+  }
 
   return (
     <div className="relative mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6">
@@ -205,6 +255,8 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           aria-describedby={`${listId}-hint`}
           autoComplete="off"
           spellCheck={false}
+          inputMode="search"
+          maxLength={80}
           placeholder="Name, number, district or PIN code, e.g. Ron, 162, 560001"
           value={query}
           onChange={(event) => {
@@ -226,21 +278,11 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           ref={listRef}
           id={`${listId}-list`}
           role="listbox"
-          aria-label={pinMode ? `Likely constituencies for PIN code ${digits}` : "Matching constituencies"}
+          aria-label="Matching constituencies"
           hidden={!showList}
           className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-2xl border border-ink/10 bg-white py-1 shadow-xl"
         >
-          {/* For a PIN code, a short heading at the top of the list (screen readers
-              already hear the full sentence from the status message) */}
-          {pinResult && pinResult.seats.length > 0 && (
-            <li role="presentation" aria-hidden="true" className="px-4 pb-1 pt-1.5 text-xs font-semibold text-ink/60">
-              PIN {pinResult.pin} · {pinResult.offices} post {pinResult.offices === 1 ? "office" : "offices"} · likely{" "}
-              {pinResult.seats.length === 1 ? "constituency" : "constituencies"}
-            </li>
-          )}
-          {results.map((c, i) => {
-            const pinSeat = pinResult?.seats.find((x) => x.c.ac_no === c.ac_no);
-            return (
+          {results.map((c, i) => (
             <li
               key={c.ac_no}
               id={optionId(c)}
@@ -256,62 +298,99 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
                 i === active ? "bg-brand-gold/30" : ""
               }`}
             >
-              <span className="min-w-0">
-                <span className="font-semibold">
-                  {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
-                  {c.ac_no === selectedId && <span className="sr-only"> (currently open)</span>}
-                </span>
-                {pinSeat && (
-                  <span className="mt-0.5 block truncate text-xs text-ink/70">
-                    {pinSeat.offices.slice(0, 3).join(", ")}
-                    {pinSeat.offices.length > 3 && ` and ${pinSeat.offices.length - 3} more`}
-                  </span>
-                )}
+              <span className="font-semibold">
+                {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
+                {c.ac_no === selectedId && <span className="sr-only"> (currently open)</span>}
               </span>
-              <span className="shrink-0 text-xs text-ink/70">
-                {pinSeat && pinResult
-                  ? `${pinSeat.offices.length} of ${pinResult.offices} post offices`
-                  : c.district}
-              </span>
+              <span className="shrink-0 text-xs text-ink/70">{c.district}</span>
             </li>
-            );
-          })}
+          ))}
         </ul>
       </div>
 
-      {/* Read out by screen readers while typing, e.g. "3 constituencies found" */}
+      {/* Read out by screen readers while typing */}
       <p role="status" className="sr-only">
         {open && query && !pinMode
           ? results.length
             ? `${results.length} ${results.length === 1 ? "constituency" : "constituencies"} found`
             : "No constituencies found"
           : ""}
-        {open && pinMode ? pinMessage(digits, pinIndex, pinError, pinResult, true) : ""}
+        {pinMode && pinSentence
+          ? `${pinSentence}${pinResult && pinResult.seats.length > 1 ? ` ${pinResult.seats.length} constituencies, listed below the search box.` : ""}`
+          : ""}
       </p>
       {open && query && !pinMode && results.length === 0 && (
         <p className="mt-1 text-sm text-ink/70">No constituency matches that search.</p>
       )}
-      {/* PIN code search: what was found, how sure it is, and the source */}
+
+      {/* PIN code search: the answer, the likely constituencies, the ECI note and the source */}
       {pinMode && (
-        <div className="mt-2 max-w-md text-sm">
-          <p className="text-ink/80">{pinMessage(digits, pinIndex, pinError, pinResult, false)}</p>
-          {pinResult && pinIndex && (
-            <p className="mt-1 text-xs leading-relaxed text-ink/70">
-              A PIN code can cover more than one constituency; these are likely, based on where
-              India Post places each post office. PIN data:{" "}
-              <a href={pinIndex.source_url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red">
+        <section aria-label="PIN code search" className="mt-2 max-w-md rounded-2xl border border-ink/10 bg-white p-3 text-sm shadow-sm sm:p-4">
+          <p className="font-semibold">{pinSentence}</p>
+
+          {pinResult && pinResult.seats.length > 0 && (
+            <ul className="mt-2 divide-y divide-ink/10 rounded-xl border border-ink/10">
+              {pinResult.seats.map(({ c, offices }) => {
+                const mla = seatData?.mla[c.ac_no];
+                return (
+                  <li key={c.ac_no}>
+                    <button
+                      type="button"
+                      onClick={() => onChoose(c.ac_no)}
+                      className="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-red"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-semibold">
+                          {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
+                          {c.ac_no === selectedId && <span className="sr-only"> (currently open)</span>}
+                        </span>
+                        {mla && (
+                          <span className="mt-0.5 block text-xs text-ink/75">
+                            MLA: {mla.name} ({mla.party_short ?? mla.party})
+                          </span>
+                        )}
+                        {pinResult.seats.length > 1 && (
+                          <span className="mt-0.5 block text-xs text-ink/60">
+                            {offices.length} of {pinResult.offices} post offices
+                          </span>
+                        )}
+                      </span>
+                      <span aria-hidden="true" className="mt-0.5 shrink-0 text-brand-red">
+                        →
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {/* Always shown for a PIN code search */}
+          <p className="mt-3 text-xs leading-relaxed text-ink/75">
+            PIN codes don&apos;t follow constituency borders exactly. To confirm your constituency, use
+            the Election Commission&apos;s{" "}
+            <a href={ECI_VOTER_SEARCH} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              official voter search
+              <span className="sr-only"> (electoralsearch.eci.gov.in, opens in a new tab)</span>
+            </a>
+            .
+          </p>
+          {pinIndex && (
+            <p className="mt-1.5 text-xs leading-relaxed text-ink/60">
+              PIN data:{" "}
+              <a href={pinIndex.source_url} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 India Post, All India Pincode Directory
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
-              (data.gov.in, updated {pinIndex.data_as_of}),{" "}
-              <a href={pinIndex.licence_url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red">
+              on data.gov.in (updated {pinIndex.data_as_of}), under the{" "}
+              <a href={pinIndex.licence_url} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 Government Open Data License – India
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              .
+              . Searches stay in your browser and aren&apos;t saved.
             </p>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

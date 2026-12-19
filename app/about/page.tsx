@@ -103,7 +103,7 @@ const dataSources: DataSource[] = [
   },
   {
     title: "PIN codes and post offices",
-    what: "Karnataka's post offices and their PIN codes, for the PIN code search",
+    what: "Karnataka's post offices and their PIN codes, for the PIN code search. Searches happen in your browser and are never sent, saved or tracked.",
     source: "India Post (Department of Posts), All India Pincode Directory, on data.gov.in",
     sourceUrl: "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
     licence: "Government Open Data License – India (GODL)",

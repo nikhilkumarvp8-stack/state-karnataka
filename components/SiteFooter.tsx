@@ -66,6 +66,16 @@ export default function SiteFooter() {
           </a>
         </li>
         <li>
+          PIN codes:{" "}
+          <a href="https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month" className={creditLink}>
+            India Post, All India Pincode Directory
+          </a>{" "}
+          (data.gov.in),{" "}
+          <a href="https://www.data.gov.in/Godl" className={creditLink}>
+            Government Open Data License – India
+          </a>
+        </li>
+        <li>
           <Link href="/about#sources" className={creditLink}>
             All data sources and licences
           </Link>
