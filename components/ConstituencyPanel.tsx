@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type Ref } from "react";
+import SeatResults, { loadSeatResults } from "./SeatResults";
 
 // The details of one constituency, as stored in public/data/karnataka-assembly.geojson
 export type Constituency = {
@@ -29,6 +30,12 @@ type Props = {
 // bottom on phones. It is always in the page, and slides out of view when closed.
 export default function ConstituencyPanel({ constituency, open, onClose, ref }: Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // Start downloading the election results as soon as the map is shown, so they
+  // are usually ready by the time someone opens a constituency
+  useEffect(() => {
+    loadSeatResults().catch(() => {});
+  }, []);
 
   // When a constituency is opened, move keyboard and screen-reader focus to its name
   useEffect(() => {
@@ -112,19 +119,12 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
             Constituency details. Press Escape or the close button to go back to the map.
           </p>
 
-          {/* Placeholder until we add election data */}
-          <div className="mt-3 rounded-xl border-2 border-dashed border-brand-gold bg-brand-gold/10 p-3 sm:mt-5 sm:p-4">
-            <p className="font-semibold">MLA and MP details coming soon</p>
-            <p className="mt-1 text-sm text-ink/70">
-              Source:{" "}
-              <a
-                href="https://www.eci.gov.in/"
-                className="font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red"
-              >
-                Election Commission of India
-              </a>
-            </p>
-          </div>
+          <SeatResults
+            acNo={constituency.ac_no}
+            acName={constituency.name}
+            pcNo={constituency.pc_no}
+            pcName={constituency.pc_name}
+          />
         </div>
       )}
     </aside>

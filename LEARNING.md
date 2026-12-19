@@ -393,6 +393,71 @@ To try it with a real screen reader on Windows: **Ctrl + Windows + Enter** start
 | **ARIA** | Invisible labels that tell screen readers what things are. |
 | **Focus** | Which element the keyboard is "on" right now. |
 
+## 19 December 2026: election results, checked and shown
+
+### What I built
+
+1. **2023 Assembly results** for all 224 seats, and **2024 Lok Sabha results** for all 28 seats, from the **Election Commission of India (ECI)**.
+2. **By-elections**: 6 seats had a by-election after 2023, so they show the by-election winner as the current MLA.
+3. **The constituency panel now shows your MLA and MP**: name, party, margin, runner-up, when they were elected, and a "Source · Data as of" line linking to the exact ECI page or file. There is a "Report an error" link too.
+4. **`npm run check:data`** now checks the election data as well.
+
+### The golden rule: never type election facts by hand
+
+Every name and number was **copied by a script from a downloaded official file**, never typed in or remembered.
+- The original files are kept **untouched** in `data/sources/`, with a **manifest** (where each came from, when, and its fingerprint).
+- If a fact isn't in a file, it stays **empty**. For example, the 2024 by-elections have no poll date in our sources, so none is shown.
+
+### Where the files came from
+
+| Data | Source | How |
+|---|---|---|
+| Assembly 2023 | ECI's counting-day results pages | Saved copies from the **Wayback Machine** (ECI's own archive server would not connect from here) |
+| By-elections since 2023 | ECI's by-election results pages, plus ECI's report spreadsheets for 2026 | Wayback Machine, plus eci.gov.in |
+| Lok Sabha 2024 | ECI's official **Statistical Report** | Downloaded from eci.gov.in |
+
+### Fingerprints (SHA-256)
+
+A **fingerprint** is a long code worked out from a file's exact bytes. Change one letter and the code changes completely. The build scripts check every fingerprint before reading a file, so a changed file is caught at once.
+
+### Checking against a second source
+
+Each result was compared with a different ECI document. Two examples:
+- **Assembly:** seats won per party from the seat pages matched ECI's party-wise page exactly (INC 135, BJP 66, JD(S) 19, IND 2, KRPP 1, SKP 1).
+- **Lok Sabha:** the winners list matched the full candidate table, the candidates' votes added up to the valid votes, and 22 seats also matched ECI's counting-day pages.
+
+The scripts **stop and write nothing** if anything doesn't match. This caught real mistakes in my own code twice.
+
+### Proving the checks work
+
+To prove a check works, I gave it a copy of the data with **mistakes planted on purpose**: a missing seat, a negative margin, a misspelt party. It caught every one. A check that has never failed might not be checking anything.
+
+### Loading data only when it's needed
+
+The results file (about 9 KB compressed) is loaded with `import()` only when the map opens, so the homepage stays fast:
+
+```ts
+const results = await import("@/lib/seat-results.json");
+```
+
+### Terms of use
+
+ECI's terms say its content is ECI's property under Indian copyright law. The site shows only **public results** (names, parties, votes and margins), credits ECI and links to the exact source.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **By-election** | An extra election for one seat when it becomes empty between general elections. |
+| **Margin** | How many more votes the winner got than the runner-up. |
+| **NOTA** | "None of the Above", a choice on the voting machine; ECI doesn't count it in "valid votes". |
+| **Wayback Machine** | The Internet Archive's library of old copies of web pages, with the date each was saved. |
+| **Manifest** | A list of files with where each came from, when, and its fingerprint. |
+| **SHA-256 fingerprint** | A code worked out from a file's bytes; any change to the file changes the code. |
+| **CSV** | A plain text table: one row per line, values separated by commas. |
+| **Cross-check** | Comparing the same fact in two independent sources. |
+| **Dynamic import** | Loading a piece of code or data only when it's needed, instead of with the page. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -463,12 +528,17 @@ git add -A                          # pick all my changes to save
 git commit -m "What I changed"      # save a snapshot
 git push                            # upload to GitHub (this also updates the live site)
 npm run map:build                   # redraw the map after changing the map data
-npm run check:data                  # check the constituency data files
+npm run check:data                  # check the map and election data files
+npm run data:results                # rebuild all election data from the saved ECI files
 npm run maplibre:worker             # copy MapLibre's worker (runs by itself before dev and build)
 npm run data:index                  # rebuild the list of constituency web addresses (slugs)
 ```
 
-These commands only work **inside the project folder**.
+These commands only work **inside the project folder**, `C:\state-karnataka`:
+
+```powershell
+cd C:\state-karnataka
+```
 
 ## Lesson learned
 

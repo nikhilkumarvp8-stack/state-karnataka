@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
+import { REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Why State Karnataka exists, the principles it follows, where its data comes from and who built it.",
 };
-
-const REPO_URL = "https://github.com/nikhilkumarvp8-stack/state-karnataka";
 
 // Simple line icons, drawn with the current text colour
 const iconProps = {
@@ -94,12 +93,13 @@ const dataSources = [
   },
   {
     title: "Election results",
-    what: "MLAs, MPs and results (coming soon)",
+    what: "Current MLAs (2023 election and later by-elections) and MPs (2024 election)",
     source: "Election Commission of India",
     sourceUrl: "https://www.eci.gov.in/",
-    licence: "Terms of use will be checked before any data is added",
-    licenceUrl: null,
-    changes: "Not added yet. Every result will show its source and date.",
+    licence: "Official public results, credited to ECI and linked to its source; see ECI's terms",
+    licenceUrl: "https://www.eci.gov.in/terms-and-conditions",
+    changes:
+      "Copied only names, parties, votes and margins, and checked them against a second ECI source. Every result shows its source and date.",
   },
 ];
 

@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { REPO_URL } from "@/lib/site";
+
+// One elected representative, as written by scripts/build-panel-results.mjs
+type Result = {
+  name: string;
+  party: string;
+  margin: number;
+  elected: string; // e.g. "Elected May 2023" or "Won by-election, 4 May 2026"
+  runner_up: string;
+  runner_up_party: string;
+  source_url: string;
+  data_as_of: string; // YYYY-MM-DD
+};
+type SeatResults = { mla: Record<string, Result>; mp: Record<string, Result> };
+
+// The results file is only downloaded when it's first needed (it has its own small
+// file, about 9 KB), and then kept, so opening another constituency is instant.
+let resultsPromise: Promise<SeatResults> | null = null;
+export function loadSeatResults(): Promise<SeatResults> {
+  resultsPromise ??= import("@/lib/seat-results.json")
+    .then((m) => m.default as SeatResults)
+    .catch((error) => {
+      resultsPromise = null; // let the next try download it again
+      throw error;
+    });
+  return resultsPromise;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "2024-06-04" -> "4 June 2024" (done by hand, so time zones can't shift the day)
+const formatDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+const formatVotes = (n: number) => n.toLocaleString("en-IN");
+
+const linkClass =
+  "font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
+
+// Every party gets the same neutral grey label (no party colours).
+function PartyLabel({ party }: { party: string }) {
+  return (
+    <span className="inline-block rounded-full bg-ink/[0.06] px-2.5 py-0.5 text-xs font-semibold text-ink/80 ring-1 ring-inset ring-ink/10">
+      {party}
+    </span>
+  );
+}
+
+function SourceLine({ result }: { result: Result }) {
+  const isArchived = result.source_url.startsWith("https://web.archive.org/");
+  const isSpreadsheet = /\.xlsx?$/.test(result.source_url);
+  return (
+    <p className="mt-3 text-xs leading-relaxed text-ink/70">
+      Source:{" "}
+      <a href={result.source_url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        Election Commission of India
+        {isArchived && " (archived page)"}
+        {isSpreadsheet && " (Excel file)"}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>{" "}
+      · Data as of {formatDate(result.data_as_of)}
+    </p>
+  );
+}
+
+function ResultCard({ id, role, place, result }: { id: string; role: string; place?: string; result: Result }) {
+  return (
+    <section aria-labelledby={id} className="rounded-xl border border-ink/10 p-3 sm:p-4">
+      <h3 id={id} className="text-xs font-semibold uppercase tracking-wider text-ink/70">
+        {role}
+        {place && <span className="font-normal normal-case tracking-normal"> · {place}</span>}
+      </h3>
+      <p className="mt-2 text-lg font-bold leading-snug">{result.name}</p>
+      <div className="mt-1.5">
+        <PartyLabel party={result.party} />
+      </div>
+      <p className="mt-2 text-sm font-medium">{result.elected}</p>
+      <p className="mt-0.5 text-sm">
+        Margin: <span className="font-semibold">{formatVotes(result.margin)}</span> votes
+      </p>
+      <p className="mt-2 text-sm text-ink/70">
+        Runner-up: <span className="font-medium text-ink">{result.runner_up}</span> ({result.runner_up_party})
+      </p>
+      <SourceLine result={result} />
+    </section>
+  );
+}
+
+type Props = { acNo: number; acName: string; pcNo: number; pcName: string };
+
+export default function SeatResults({ acNo, acName, pcNo, pcName }: Props) {
+  const [data, setData] = useState<SeatResults | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    loadSeatResults()
+      .then((d) => current && setData(d))
+      .catch(() => current && setFailed(true));
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  if (failed) {
+    return (
+      <p role="alert" className="mt-3 rounded-xl bg-brand-red/5 p-3 text-sm sm:mt-5">
+        The election results could not be loaded. Please check your connection and reload the page.
+      </p>
+    );
+  }
+  if (!data) {
+    return (
+      <p aria-live="polite" className="mt-3 animate-pulse rounded-xl bg-ink/[0.04] p-4 text-sm text-ink/70 motion-reduce:animate-none sm:mt-5">
+        Loading election results…
+      </p>
+    );
+  }
+
+  const mla = data.mla[acNo];
+  const mp = data.mp[pcNo];
+  // A pre-filled GitHub issue, so a report says which seat and what was shown.
+  const report = new URL(`${REPO_URL}/issues/new`);
+  report.searchParams.set("title", `Data error: ${acNo} ${acName}`);
+  report.searchParams.set(
+    "body",
+    [
+      `Assembly constituency: ${acNo} ${acName}`,
+      `Lok Sabha constituency: ${pcNo} ${pcName}`,
+      "",
+      "What is wrong, and what should it say? Please include a link to an official source if you can.",
+      "",
+      "",
+      "---",
+      mla && `MLA shown: ${mla.name} (${mla.party}), source: ${mla.source_url}`,
+      mp && `MP shown: ${mp.name} (${mp.party}), source: ${mp.source_url}`,
+    ]
+      .filter((line) => line !== undefined)
+      .join("\n"),
+  );
+
+  return (
+    <div className="mt-3 space-y-3 sm:mt-5">
+      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} />}
+      {mp && <ResultCard id="seat-results-mp" role="Your MP" place={`Lok Sabha ${pcNo}. ${pcName}`} result={mp} />}
+      <p className="text-xs text-ink/70">
+        Spotted a mistake?{" "}
+        <a href={report.toString()} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          Report an error
+          <span className="sr-only"> (on GitHub, opens in a new tab)</span>
+        </a>
+      </p>
+    </div>
+  );
+}

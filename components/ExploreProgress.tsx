@@ -5,7 +5,7 @@ const progress = [
   { label: "Website set up and live", done: true },
   { label: "Karnataka district map", done: true },
   { label: "Constituency boundaries", done: true },
-  { label: "MLA and MP data (Election Commission of India)", done: false },
+  { label: "MLA and MP data (Election Commission of India)", done: true },
   { label: "Search by PIN code", done: false },
   { label: "Kannada and English", done: false },
 ];
@@ -47,8 +47,8 @@ export default function ExploreProgress() {
               Coming soon
             </span>
             <p className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
-              The map is here! MLA and MP details, search by PIN code and Kannada are being
-              built. Check back soon!
+              The map and MLA and MP details are here! Search by PIN code and Kannada are
+              being built. Check back soon!
             </p>
 
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink/70">

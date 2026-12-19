@@ -15,6 +15,7 @@ Democracy works better when you know who represents you.
 
 - 🗺️ **Interactive map of all 224 assembly constituencies** (2008 delimitation): zoom, drag, pinch, and Reset view
 - 👆 **Click or tap a constituency** to see its number, district, Lok Sabha seat and reserved category (General / SC / ST)
+- 🗳️ **Your MLA and MP** in the panel: name, party, margin, runner-up and when they were elected (including by-elections), from the **Election Commission of India**, with the source link and date on every result
 - 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
 - 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
 - ⌨️ **Works with a keyboard and screen readers** (see [Accessibility](#accessibility))
@@ -25,7 +26,6 @@ Democracy works better when you know who represents you.
 
 **Roadmap — coming next**
 
-- [ ] MLA and MP details from the **Election Commission of India**, with the source and date on every result
 - [ ] Search by **PIN code**
 - [ ] **Kannada and English** versions of the whole site
 - [ ] Show the **28 Lok Sabha constituencies** on the map
@@ -54,7 +54,7 @@ Democracy works better when you know who represents you.
 | Lok Sabha constituency boundaries (28) | Built from the DataMeet assembly data | [CC BY 2.5 India](https://creativecommons.org/licenses/by/2.5/in/) (modified) |
 | District boundaries (31) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Base map tiles | [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), data © OpenStreetMap contributors | [OpenFreeMap terms](https://openfreemap.org/tos/); map data ODbL |
-| Election results *(coming)* | [Election Commission of India](https://www.eci.gov.in) | Terms of use will be checked before any data is added |
+| Election results: current MLAs (2023 and by-elections) and MPs (2024) | [Election Commission of India](https://www.eci.gov.in) | Official public results, credited and linked to the source; see [ECI's terms](https://www.eci.gov.in/terms-and-conditions) |
 | Fonts | [Geist](https://github.com/vercel/geist-font), [Noto Sans Kannada](https://github.com/notofonts/kannada) | [SIL Open Font License 1.1](https://openfontlicense.org) |
 
 Exactly how each data file was made — what was changed, and the checks it passed — is written down in [`public/data/README.md`](public/data/README.md).
