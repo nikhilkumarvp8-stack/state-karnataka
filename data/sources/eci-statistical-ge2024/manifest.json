@@ -1,0 +1,50 @@
+{
+  "description": "Official ECI Statistical Report files for the General Election to Lok Sabha 2024, downloaded directly from eci.gov.in. Untouched originals; CSV copies made by scripts/convert-eci-xls.py are in csv/.",
+  "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+  "report_page": "https://www.eci.gov.in/general-election-to-loksabha-2024-statistical-reports",
+  "downloaded_on": "2026-12-19",
+  "files": [
+    {
+      "file": "1-The-Schedule-of-GE-to-Lok-Sabha.xls",
+      "title": "1. The Schedule of GE To Lok Sabha",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/1-The-Schedule-of-GE-to-Lok-Sabha.xls",
+      "bytes": 10752,
+      "sha256": "f3e24e8840d34ebd40eb40028f70596ca461387d6b4ca5dccb8890e6f917890d"
+    },
+    {
+      "file": "1A-Other-Abbreviations-And-Description.xlsx",
+      "title": "1(A). Other Abbreviations and Descriptions",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/1A-Other-Abbreviations-And-Description.xlsx",
+      "bytes": 7614,
+      "sha256": "454bded6fa7d174985c217690b7737ce8ebb35f45203909390bb6ca0ff8848b9"
+    },
+    {
+      "file": "3-List-Of-Political-Parties-Participated.xlsx",
+      "title": "3. List of Political Parties Participated",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/3-List-Of-Political-Parties-Participated.xlsx",
+      "bytes": 41097,
+      "sha256": "88af41cdee72ad51a5a9563dca69f5966fc2012995a78db6d9a889cdb39244aa"
+    },
+    {
+      "file": "4-List-Of-Successful-Candidate.xls",
+      "title": "4. List of Successful Candidate",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "bytes": 231424,
+      "sha256": "10736d4b36ce02d80e3fbf77bb507ca41cd5d87ed7c2f7fc2bf316e3a2836ef0"
+    },
+    {
+      "file": "7-Constituency-(PC)-Wise-Summary.xls",
+      "title": "7. Constituency Wise Summary",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/7-Constituency-(PC)-Wise-Summary.xls",
+      "bytes": 131072,
+      "sha256": "4c669944f5c8b7db6fb2fe0799b9dbe379594938c76b14f2e30f2a608cfa8bdd"
+    },
+    {
+      "file": "33-Constituency-Wise-Detailed-Result.xls",
+      "title": "33. Constituency Wise Detailed Result",
+      "file_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+      "bytes": 2812928,
+      "sha256": "91010daf2f545c89b053a45ebf17f04c6a602e0017d0b81d20f4eb5c456a0fac"
+    }
+  ]
+}

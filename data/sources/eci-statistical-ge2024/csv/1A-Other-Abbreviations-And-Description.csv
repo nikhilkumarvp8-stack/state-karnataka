@@ -1,0 +1,29 @@
+1 (A) - Other Abbreviations And Description
+ABBREVIATIONS,DESCRIPTIONS
+FD,Forfeited Deposits
+GEN,General Constituency
+SC,Scheduled Castes
+ST,Scheduled Tribes
+M,Male
+F,Female
+TG,Third Gender
+T,Total
+N,National Party
+S,State Party
+U,Registered (Unrecognised) Party
+IND,Independent
+NOTA,None of the Above
+AC,Assembly Constituency
+PC,Parliamentary Constituency
+PS,Polling Stations
+VTR,Voters Turnout Rate
+EVM Votes Rejected/Not Counted,EVM Votes not Counted as per ECI Instructions
+Type of PC mentioned as SC and ST indicates PC is reserved for SC and ST respectively.
+Formulas Used in Report for Calculation of Some Important Indicators:
+"1. VTR / Poll Participation % = (No. of Votes Polled)*100 / (Total No of Electors)
+Specific Value of Denominator and Numerator may be used to calculate the value of indicator at Specific Level/Group."
+2. Valid Votes Polled = Total Votes Polled - [Rejected Votes including Test Votes + NOTA Votes]
+3. Average No. of Electors Per Polling Station = Total No. of Electors / No. of Polling Station
+Disclaimer
+These statistical reports are prepared only for academic and research purposes from the secondary data filled in the Index Cards. The primary data is in the statutory forms maintained by the concerned Returning Officers and the data kept in statutory forms is final.,,,,,
+,,,,,

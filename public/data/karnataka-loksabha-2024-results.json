@@ -1,0 +1,760 @@
+{
+  "title": "Lok Sabha general election 2024: Karnataka results by constituency",
+  "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+  "source_page": "https://www.eci.gov.in/general-election-to-loksabha-2024-statistical-reports",
+  "source_note": "Winner, runner-up, votes, margin and total valid votes from ECI's file 4 (List of Successful Candidate), checked against file 33 (Constituency Wise Detailed Result). Total valid votes do not include NOTA. ECI notes these reports are prepared from Index Card data; the statutory forms held by Returning Officers are final.",
+  "data_as_of": "2024-06-04",
+  "data_as_of_note": "Date of counting, from ECI's schedule (file 1): 04 Jun 2024.",
+  "generated_by": "scripts/build-loksabha-results-2024.mjs",
+  "sources_manifests": [
+    "data/sources/eci-statistical-ge2024/manifest.json",
+    "data/sources/eci-wayback-ge2024/manifest.json"
+  ],
+  "seats_won_by_party": {
+    "Bharatiya Janata Party": 17,
+    "Indian National Congress": 9,
+    "Janata Dal (Secular)": 2
+  },
+  "counting_day_cross_check": [
+    {
+      "pc_no": 1,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240702113005/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S101.htm"
+    },
+    {
+      "pc_no": 2,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 3,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 4,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 5,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20241201054923/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S105.htm"
+    },
+    {
+      "pc_no": 6,
+      "result": "matches",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604203433/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S106.htm"
+    },
+    {
+      "pc_no": 7,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240702120528/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S107.htm"
+    },
+    {
+      "pc_no": 8,
+      "result": "matches",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604203525/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S108.htm"
+    },
+    {
+      "pc_no": 9,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240613072751/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S109.htm"
+    },
+    {
+      "pc_no": 10,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240616144310/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1010.htm"
+    },
+    {
+      "pc_no": 11,
+      "result": "matches",
+      "page_last_updated": "05:10 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114259/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1011.htm"
+    },
+    {
+      "pc_no": 12,
+      "result": "matches",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114257/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1012.htm"
+    },
+    {
+      "pc_no": 13,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240613072739/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1013.htm"
+    },
+    {
+      "pc_no": 14,
+      "result": "matches",
+      "page_last_updated": "04:15 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604105117/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1014.htm"
+    },
+    {
+      "pc_no": 15,
+      "result": "matches",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114243/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1015.htm"
+    },
+    {
+      "pc_no": 16,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240729170619/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1016.htm"
+    },
+    {
+      "pc_no": 17,
+      "result": "matches",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114231/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1017.htm"
+    },
+    {
+      "pc_no": 18,
+      "result": "matches",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114235/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1018.htm"
+    },
+    {
+      "pc_no": 19,
+      "result": "matches",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604114253/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1019.htm"
+    },
+    {
+      "pc_no": 20,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20241216132815/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1020.htm"
+    },
+    {
+      "pc_no": 21,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 22,
+      "result": "matches",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604203502/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1022.htm"
+    },
+    {
+      "pc_no": 23,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240730041311/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1023.htm"
+    },
+    {
+      "pc_no": 24,
+      "result": "matches",
+      "page_last_updated": "06:20 pm On 04/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240604125317/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1024.htm"
+    },
+    {
+      "pc_no": 25,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240730051559/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1025.htm"
+    },
+    {
+      "pc_no": 26,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 27,
+      "result": "no usable saved copy"
+    },
+    {
+      "pc_no": 28,
+      "result": "matches",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "snapshot_url": "https://web.archive.org/web/20240730053151/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1028.htm"
+    }
+  ],
+  "results": [
+    {
+      "pc_no": 1,
+      "name": "Chikkodi",
+      "reserved": null,
+      "winner": "PRIYANKA SATISH JARKIHOLI",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 713461,
+      "runner_up": "ANNASAHEB SHANKAR JOLLE",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 622627,
+      "margin": 90834,
+      "total_valid_votes": 1390485,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240702113005/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S101.htm"
+      ]
+    },
+    {
+      "pc_no": 2,
+      "name": "Belgaum",
+      "reserved": null,
+      "winner": "JAGADISH SHETTAR",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 762029,
+      "runner_up": "MRINAL R HEBBALKAR",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 583592,
+      "margin": 178437,
+      "total_valid_votes": 1378163,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 3,
+      "name": "Bagalkot",
+      "reserved": null,
+      "winner": "GADDIGOUDAR. PARVATAGOUDA. CHANDANAGOUDA.",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 671039,
+      "runner_up": "SAMYUKTA SHIVANAND PATIL",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 602640,
+      "margin": 68399,
+      "total_valid_votes": 1314141,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 4,
+      "name": "Bijapur",
+      "reserved": "SC",
+      "winner": "RAMESH JIGAJINAGI",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 672781,
+      "runner_up": "RAJU ALAGUR.",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 595552,
+      "margin": 77229,
+      "total_valid_votes": 1288612,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 5,
+      "name": "Gulbarga",
+      "reserved": "SC",
+      "winner": "RADHAKRISHNA",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 652321,
+      "runner_up": "DR. UMESH G JADHAV",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 625116,
+      "margin": 27205,
+      "total_valid_votes": 1302048,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20241201054923/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S105.htm"
+      ]
+    },
+    {
+      "pc_no": 6,
+      "name": "Raichur",
+      "reserved": "ST",
+      "winner": "G. KUMAR NAIK.",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 670966,
+      "runner_up": "RAJA AMARESHWARA NAIK.",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 591185,
+      "margin": 79781,
+      "total_valid_votes": 1289769,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604203433/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S106.htm"
+      ]
+    },
+    {
+      "pc_no": 7,
+      "name": "Bidar",
+      "reserved": null,
+      "winner": "SAGAR ESHWAR KHANDRE",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 666317,
+      "runner_up": "BHAGWANTH KHUBA",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 537442,
+      "margin": 128875,
+      "total_valid_votes": 1237636,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240702120528/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S107.htm"
+      ]
+    },
+    {
+      "pc_no": 8,
+      "name": "Koppal",
+      "reserved": null,
+      "winner": "K. RAJASHEKAR BASAVARAJ HITNAL",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 663511,
+      "runner_up": "DR . BASAVARAJ. K. SHARANAPPA",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 617154,
+      "margin": 46357,
+      "total_valid_votes": 1325417,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604203525/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S108.htm"
+      ]
+    },
+    {
+      "pc_no": 9,
+      "name": "Bellary",
+      "reserved": "ST",
+      "winner": "E. TUKARAM",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 730845,
+      "runner_up": "B. SREERAMULU",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 631853,
+      "margin": 98992,
+      "total_valid_votes": 1382025,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240613072751/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S109.htm"
+      ]
+    },
+    {
+      "pc_no": 10,
+      "name": "Haveri",
+      "reserved": null,
+      "winner": "BASAVARAJ BOMMAI",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 705538,
+      "runner_up": "ANANDSWAMY GADDADEVARMATH",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 662025,
+      "margin": 43513,
+      "total_valid_votes": 1384947,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240616144310/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1010.htm"
+      ]
+    },
+    {
+      "pc_no": 11,
+      "name": "Dharwad",
+      "reserved": null,
+      "winner": "PRALHAD JOSHI",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 716231,
+      "runner_up": "VINOD ASOOTI",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 618907,
+      "margin": 97324,
+      "total_valid_votes": 1360344,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114259/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1011.htm"
+      ]
+    },
+    {
+      "pc_no": 12,
+      "name": "Uttara Kannada",
+      "reserved": null,
+      "winner": "VISHWESHWAR HEGDE KAGERI",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 782495,
+      "runner_up": "DR. ANJALI NIMBALKAR",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 445067,
+      "margin": 337428,
+      "total_valid_votes": 1252585,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114257/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1012.htm"
+      ]
+    },
+    {
+      "pc_no": 13,
+      "name": "Davanagere",
+      "reserved": null,
+      "winner": "DR. PRABHA MALLIKARJUN",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 633059,
+      "runner_up": "GAYITHRI SIDDESHWARA",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 606965,
+      "margin": 26094,
+      "total_valid_votes": 1317192,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240613072739/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1013.htm"
+      ]
+    },
+    {
+      "pc_no": 14,
+      "name": "Shimoga",
+      "reserved": null,
+      "winner": "B.Y.RAGHAVENDRA",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 778721,
+      "runner_up": "GEETHA SHIVARAJKUMAR",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 535006,
+      "margin": 243715,
+      "total_valid_votes": 1372892,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604105117/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1014.htm"
+      ]
+    },
+    {
+      "pc_no": 15,
+      "name": "Udupi Chikmagalur",
+      "reserved": null,
+      "winner": "KOTA SRINIVAS POOJARY",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 732234,
+      "runner_up": "K. JAYAPRAKASH HEGDE",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 473059,
+      "margin": 259175,
+      "total_valid_votes": 1218149,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114243/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1015.htm"
+      ]
+    },
+    {
+      "pc_no": 16,
+      "name": "Hassan",
+      "reserved": null,
+      "winner": "SHREYAS. M. PATEL",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 672988,
+      "runner_up": "PRAJWAL REVANNA",
+      "runner_up_party": "Janata Dal (Secular)",
+      "runner_up_party_short": "JD(S)",
+      "runner_up_votes": 630339,
+      "margin": 42649,
+      "total_valid_votes": 1346466,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240729170619/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1016.htm"
+      ]
+    },
+    {
+      "pc_no": 17,
+      "name": "Dakshina Kannada",
+      "reserved": null,
+      "winner": "CAPTAIN BRIJESH CHOWTA",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 764132,
+      "runner_up": "PADMARAJ.R.POOJARY",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 614924,
+      "margin": 149208,
+      "total_valid_votes": 1392194,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114231/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1017.htm"
+      ]
+    },
+    {
+      "pc_no": 18,
+      "name": "Chitradurga",
+      "reserved": "SC",
+      "winner": "GOVIND MAKTHAPPA KARJOL",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 684890,
+      "runner_up": "B.N.CHANDRAPPA",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 636769,
+      "margin": 48121,
+      "total_valid_votes": 1363719,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114235/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1018.htm"
+      ]
+    },
+    {
+      "pc_no": 19,
+      "name": "Tumkur",
+      "reserved": null,
+      "winner": "V. SOMANNA",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 720946,
+      "runner_up": "S.P. MUDDAHANUMEGOWDA",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 545352,
+      "margin": 175594,
+      "total_valid_votes": 1296991,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604114253/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1019.htm"
+      ]
+    },
+    {
+      "pc_no": 20,
+      "name": "Mandya",
+      "reserved": null,
+      "winner": "H.D. KUMARASWAMY",
+      "winner_party": "Janata Dal (Secular)",
+      "winner_party_short": "JD(S)",
+      "winner_votes": 851881,
+      "runner_up": "VENKATARAMANE GOWDA (STAR CHANDRU)",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 567261,
+      "margin": 284620,
+      "total_valid_votes": 1452531,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20241216132815/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1020.htm"
+      ]
+    },
+    {
+      "pc_no": 21,
+      "name": "Mysore",
+      "reserved": null,
+      "winner": "YADUVEER KRISHNADATTA CHAMARAJA WADIYAR",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 795503,
+      "runner_up": "M. LAKSHMANA",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 656241,
+      "margin": 139262,
+      "total_valid_votes": 1479983,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 22,
+      "name": "Chamarajanagar",
+      "reserved": "SC",
+      "winner": "SUNIL BOSE",
+      "winner_party": "Indian National Congress",
+      "winner_party_short": "INC",
+      "winner_votes": 751671,
+      "runner_up": "BALARAJ.S",
+      "runner_up_party": "Bharatiya Janata Party",
+      "runner_up_party_short": "BJP",
+      "runner_up_votes": 562965,
+      "margin": 188706,
+      "total_valid_votes": 1361654,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604203502/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1022.htm"
+      ]
+    },
+    {
+      "pc_no": 23,
+      "name": "Bangalore Rural",
+      "reserved": null,
+      "winner": "DR C N MANJUNATH",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 1079002,
+      "runner_up": "D K SURESH",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 809355,
+      "margin": 269647,
+      "total_valid_votes": 1908891,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240730041311/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1023.htm"
+      ]
+    },
+    {
+      "pc_no": 24,
+      "name": "Bangalore North",
+      "reserved": null,
+      "winner": "SHOBHA KARANDLAJE",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 986049,
+      "runner_up": "PROFESSOR M.V RAJEEV GOWDA",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 726573,
+      "margin": 259476,
+      "total_valid_votes": 1738950,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240604125317/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1024.htm"
+      ]
+    },
+    {
+      "pc_no": 25,
+      "name": "Bangalore central",
+      "reserved": null,
+      "winner": "P C MOHAN",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 658915,
+      "runner_up": "MANSOOR ALI KHAN",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 626208,
+      "margin": 32707,
+      "total_valid_votes": 1304384,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240730051559/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1025.htm"
+      ]
+    },
+    {
+      "pc_no": 26,
+      "name": "Bangalore South",
+      "reserved": null,
+      "winner": "TEJASVI SURYA",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 750830,
+      "runner_up": "SOWMYA REDDY",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 473747,
+      "margin": 277083,
+      "total_valid_votes": 1241485,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 27,
+      "name": "Chikkballapur",
+      "reserved": null,
+      "winner": "DR.K.SUDHAKAR",
+      "winner_party": "Bharatiya Janata Party",
+      "winner_party_short": "BJP",
+      "winner_votes": 822619,
+      "runner_up": "M.S. RAKSHA RAMAIAH",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 659159,
+      "margin": 163460,
+      "total_valid_votes": 1524224,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls"
+      ]
+    },
+    {
+      "pc_no": 28,
+      "name": "Kolar",
+      "reserved": "SC",
+      "winner": "M. MALLESH BABU",
+      "winner_party": "Janata Dal (Secular)",
+      "winner_party_short": "JD(S)",
+      "winner_votes": 691481,
+      "runner_up": "K V GOWTHAM",
+      "runner_up_party": "Indian National Congress",
+      "runner_up_party_short": "INC",
+      "runner_up_votes": 620093,
+      "margin": 71388,
+      "total_valid_votes": 1349397,
+      "source": "ECI Statistical Report, General Election to Lok Sabha 2024",
+      "source_url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.xls",
+      "cross_checked_with": [
+        "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.xls",
+        "https://web.archive.org/web/20240730053151/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1028.htm"
+      ]
+    }
+  ]
+}

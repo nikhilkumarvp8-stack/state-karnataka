@@ -1,0 +1,47 @@
+{
+  "made_by": "scripts/convert-eci-xls.py (xlrd 2.0.1)",
+  "conversions": [
+    {
+      "original": "1-The-Schedule-of-GE-to-Lok-Sabha.xls",
+      "original_sha256": "f3e24e8840d34ebd40eb40028f70596ca461387d6b4ca5dccb8890e6f917890d",
+      "csv": "csv/1-The-Schedule-of-GE-to-Lok-Sabha.csv",
+      "csv_sha256": "a176eba49161db8aa824209882e278b0162f8da0c9fefcec25724a815edc2033",
+      "rows": 63
+    },
+    {
+      "original": "1A-Other-Abbreviations-And-Description.xlsx",
+      "original_sha256": "454bded6fa7d174985c217690b7737ce8ebb35f45203909390bb6ca0ff8848b9",
+      "csv": "csv/1A-Other-Abbreviations-And-Description.csv",
+      "csv_sha256": "c08b646a15fe8564c6daa1e24ee5386dab0ab3a75982e9c9ea165759c464354e",
+      "rows": 28
+    },
+    {
+      "original": "3-List-Of-Political-Parties-Participated.xlsx",
+      "original_sha256": "88af41cdee72ad51a5a9563dca69f5966fc2012995a78db6d9a889cdb39244aa",
+      "csv": "csv/3-List-Of-Political-Parties-Participated.csv",
+      "csv_sha256": "595e778ac5ad004eab2bf281cfce41c2c2acde1983dd3af2e83100ad0360c7c0",
+      "rows": 755
+    },
+    {
+      "original": "33-Constituency-Wise-Detailed-Result.xls",
+      "original_sha256": "91010daf2f545c89b053a45ebf17f04c6a602e0017d0b81d20f4eb5c456a0fac",
+      "csv": "csv/33-Constituency-Wise-Detailed-Result.csv",
+      "csv_sha256": "72e448f39bfffa4a7e2322b1940b539cbf0d0004bbd0e3cf91196d3413af1161",
+      "rows": 8911
+    },
+    {
+      "original": "4-List-Of-Successful-Candidate.xls",
+      "original_sha256": "10736d4b36ce02d80e3fbf77bb507ca41cd5d87ed7c2f7fc2bf316e3a2836ef0",
+      "csv": "csv/4-List-Of-Successful-Candidate.csv",
+      "csv_sha256": "1f7a94d96e0c324a377729ff7058601338d847001790fc04ab0d9632eece4f61",
+      "rows": 552
+    },
+    {
+      "original": "7-Constituency-(PC)-Wise-Summary.xls",
+      "original_sha256": "4c669944f5c8b7db6fb2fe0799b9dbe379594938c76b14f2e30f2a608cfa8bdd",
+      "csv": "csv/7-Constituency-(PC)-Wise-Summary.csv",
+      "csv_sha256": "957172a63016ea98d33f8d2e83e794b7ee125dbd43f352389e2e08cd0439bda2",
+      "rows": 625
+    }
+  ]
+}

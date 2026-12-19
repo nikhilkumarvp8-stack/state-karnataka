@@ -1,0 +1,239 @@
+{
+  "description": "ECI counting-day results pages (results.eci.gov.in, June 2024) for Karnataka Lok Sabha seats, as saved by the Internet Archive Wayback Machine (original bytes, id_ flag). Used only to cross-check the official statistical report. Seats with no usable saved copy are simply absent.",
+  "source": "ECI results page via Wayback Machine",
+  "downloaded_on": "2026-12-19",
+  "final_update": "08:55 am On 05/06/2024",
+  "final_update_note": "The last update time shown on ECI's Karnataka party-wise page; a seat page showing this time was saved after counting finished.",
+  "files": [
+    {
+      "file": "candidateswise-S101.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S101.htm",
+      "snapshot_timestamp": "20240702113005",
+      "snapshot_date": "2024-07-02",
+      "snapshot_url": "https://web.archive.org/web/20240702113005/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S101.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 23758,
+      "sha256": "3c25cb0cefd61ca26da6496bb42a5c65a63930629a85742f64b17d144c1994b1"
+    },
+    {
+      "file": "candidateswise-S105.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S105.htm",
+      "snapshot_timestamp": "20241201054923",
+      "snapshot_date": "2024-12-01",
+      "snapshot_url": "https://web.archive.org/web/20241201054923/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S105.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 20390,
+      "sha256": "8651657e910a87d5425984c3bdebb93cecb8203c99f9f12385dd00999b602b74"
+    },
+    {
+      "file": "candidateswise-S106.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S106.htm",
+      "snapshot_timestamp": "20240604203433",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604203433/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S106.htm",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "bytes": 15466,
+      "sha256": "e65397fd6f753069eaf997142fc788dfa81c2f87d852d0a4306e519ba9faf357"
+    },
+    {
+      "file": "candidateswise-S107.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S107.htm",
+      "snapshot_timestamp": "20240702120528",
+      "snapshot_date": "2024-07-02",
+      "snapshot_url": "https://web.archive.org/web/20240702120528/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S107.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 23806,
+      "sha256": "772ba7195d31914842a8f092ef4daec05633a7b894b3c4a733803c58ef9fdd8a"
+    },
+    {
+      "file": "candidateswise-S108.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S108.htm",
+      "snapshot_timestamp": "20240604203525",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604203525/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S108.htm",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "bytes": 24621,
+      "sha256": "a781a3bc7d8d816f9351a64f00a1efd6c924a94b954e37257c6f05361e69de1a"
+    },
+    {
+      "file": "candidateswise-S109.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S109.htm",
+      "snapshot_timestamp": "20240613072751",
+      "snapshot_date": "2024-06-13",
+      "snapshot_url": "https://web.archive.org/web/20240613072751/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S109.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 17058,
+      "sha256": "872886e09033a3dd9ed3fcf66cd56533f3fdf4594b18031f1db354b196225fef"
+    },
+    {
+      "file": "candidateswise-S1010.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1010.htm",
+      "snapshot_timestamp": "20240616144310",
+      "snapshot_date": "2024-06-16",
+      "snapshot_url": "https://web.archive.org/web/20240616144310/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1010.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 20594,
+      "sha256": "ed2e877212f0881ef05e9820378cddfdea52cdf599d57ea343a7fb15c73fafe9"
+    },
+    {
+      "file": "candidateswise-S1011.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1011.htm",
+      "snapshot_timestamp": "20240604114259",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114259/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1011.htm",
+      "page_last_updated": "05:10 pm On 04/06/2024",
+      "bytes": 23001,
+      "sha256": "a932187b7c26e2248a78d3da7c15825b8a69c471140a742896bf032630467fc7"
+    },
+    {
+      "file": "candidateswise-S1012.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1012.htm",
+      "snapshot_timestamp": "20240604114257",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114257/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1012.htm",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "bytes": 19595,
+      "sha256": "32e44c4ca4256bfb9105e97ce450d5abd585a5192b1911f9b1a15179bff78bec"
+    },
+    {
+      "file": "candidateswise-S1013.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1013.htm",
+      "snapshot_timestamp": "20240613072739",
+      "snapshot_date": "2024-06-13",
+      "snapshot_url": "https://web.archive.org/web/20240613072739/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1013.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 33565,
+      "sha256": "70a3613ac0447cf3e3305058496a9adc217f927f5a2e57fd34064f9f0bd0f82c"
+    },
+    {
+      "file": "candidateswise-S1014.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1014.htm",
+      "snapshot_timestamp": "20240604105117",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604105117/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1014.htm",
+      "page_last_updated": "04:15 pm On 04/06/2024",
+      "bytes": 27732,
+      "sha256": "defaf18e33e652957e6cacb2e4adcbb823948d19e9bf026dd2d4f2b18455d675"
+    },
+    {
+      "file": "candidateswise-S1015.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1015.htm",
+      "snapshot_timestamp": "20240604114243",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114243/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1015.htm",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "bytes": 17112,
+      "sha256": "7c892b1d117a410ca66367641ba5cfb27f0a021aa64794d9a32b3d29b259d09c"
+    },
+    {
+      "file": "candidateswise-S1016.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1016.htm",
+      "snapshot_timestamp": "20240729170619",
+      "snapshot_date": "2024-07-29",
+      "snapshot_url": "https://web.archive.org/web/20240729170619/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1016.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 21219,
+      "sha256": "ee9bc9d485875a0ba2a205cc6b3bd87a1c2e72e88e414dc10a107b742fe44b44"
+    },
+    {
+      "file": "candidateswise-S1017.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1017.htm",
+      "snapshot_timestamp": "20240604114231",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114231/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1017.htm",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "bytes": 16266,
+      "sha256": "c5b684ee4fb3fc5565287f5018abc8a35a1d5b7e5ddb03056cdff081cc6d6fb0"
+    },
+    {
+      "file": "candidateswise-S1018.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1018.htm",
+      "snapshot_timestamp": "20240604114235",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114235/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1018.htm",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "bytes": 25391,
+      "sha256": "02fe9795050a743ca68cdf1311109db1fb00c053cdad5ac9f91ec9969248306a"
+    },
+    {
+      "file": "candidateswise-S1019.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1019.htm",
+      "snapshot_timestamp": "20240604114253",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604114253/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1019.htm",
+      "page_last_updated": "05:05 pm On 04/06/2024",
+      "bytes": 23670,
+      "sha256": "e8b54015a5e403b98530dd7654c10c73377ed5b3dc76a931bc68afc555fa3bcd"
+    },
+    {
+      "file": "candidateswise-S1020.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1020.htm",
+      "snapshot_timestamp": "20241216132815",
+      "snapshot_date": "2024-12-16",
+      "snapshot_url": "https://web.archive.org/web/20241216132815/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1020.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 20508,
+      "sha256": "671254c4fe3fffdefbb8c5a80128f129a16d8a29aa0cfb14ad81f0ffa351dcdd"
+    },
+    {
+      "file": "candidateswise-S1022.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1022.htm",
+      "snapshot_timestamp": "20240604203502",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604203502/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1022.htm",
+      "page_last_updated": "02:00 am On 05/06/2024",
+      "bytes": 20455,
+      "sha256": "7b04b7be5497e601ca9d9811122741410c7ccbaceba3e0c4c908c3f8298f2e9c"
+    },
+    {
+      "file": "candidateswise-S1023.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1023.htm",
+      "snapshot_timestamp": "20240730041311",
+      "snapshot_date": "2024-07-30",
+      "snapshot_url": "https://web.archive.org/web/20240730041311/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1023.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 21247,
+      "sha256": "5b5a49f4f274d6d40637a352c66132aad55657c5fbc6ff014ffe55e6a36ea71b"
+    },
+    {
+      "file": "candidateswise-S1024.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1024.htm",
+      "snapshot_timestamp": "20240604125317",
+      "snapshot_date": "2024-06-04",
+      "snapshot_url": "https://web.archive.org/web/20240604125317/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1024.htm",
+      "page_last_updated": "06:20 pm On 04/06/2024",
+      "bytes": 26286,
+      "sha256": "0a4e566c37604ffb6969909c119847e37d0e523d07b95f2abd0f2015568d8e68"
+    },
+    {
+      "file": "candidateswise-S1025.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1025.htm",
+      "snapshot_timestamp": "20240730051559",
+      "snapshot_date": "2024-07-30",
+      "snapshot_url": "https://web.archive.org/web/20240730051559/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1025.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 28720,
+      "sha256": "a4a6a8126ef34884b1e3c3874edaaa947c898767316dc7fd421d360289abfe17"
+    },
+    {
+      "file": "candidateswise-S1028.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1028.htm",
+      "snapshot_timestamp": "20240730053151",
+      "snapshot_date": "2024-07-30",
+      "snapshot_url": "https://web.archive.org/web/20240730053151/https://results.eci.gov.in/PcResultGenJune2024/candidateswise-S1028.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 23668,
+      "sha256": "e3b584397f2dec0b6c5783ace87df6ada6e49a123ce3237334444011c1552243"
+    },
+    {
+      "file": "partywiseresult-S10.htm",
+      "original_url": "https://results.eci.gov.in/PcResultGenJune2024/partywiseresult-S10.htm",
+      "snapshot_timestamp": "20240605080925",
+      "snapshot_date": "2024-06-05",
+      "snapshot_url": "https://web.archive.org/web/20240605080925/https://results.eci.gov.in/PcResultGenJune2024/partywiseresult-S10.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 24705,
+      "sha256": "8c5ad694363493bdfe806cd6d831ddefd8c102922d8d8b6fd27502e547ecc9f6"
+    }
+  ]
+}

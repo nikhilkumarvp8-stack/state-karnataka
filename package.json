@@ -15,7 +15,8 @@
     "data:index": "node scripts/build-constituency-index.mjs",
     "data:results2023": "node scripts/build-election-results-2023.mjs",
     "data:byelections": "node scripts/build-byelection-results.mjs",
-    "data:results": "npm run data:results2023 && npm run data:byelections"
+    "data:results": "npm run data:results2023 && npm run data:byelections && npm run data:loksabha2024",
+    "data:loksabha2024": "node scripts/build-loksabha-results-2024.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",

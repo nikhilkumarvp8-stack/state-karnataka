@@ -17,6 +17,7 @@ const RESULTS = process.argv[4] ?? "public/data/karnataka-assembly-2023-results.
 // The by-election seats are found from the saved ECI pages themselves (one
 // candidateswise-S10<number>.htm page per seat), not from the build script.
 const BYELECTION_MANIFEST = "data/sources/eci-wayback-byelections/manifest.json";
+const LS_RESULTS = process.argv[5] ?? "public/data/karnataka-loksabha-2024-results.json";
 
 let failures = 0;
 function check(ok, message) {
@@ -168,13 +169,49 @@ check(currentProblems.length === 0, `Every current_mla has a winner, party, runn
 const noDates = rows.filter((r) => r.current_mla && (!r.current_mla.poll_date || !r.current_mla.result_declared_on)).map((r) => r.ac_no);
 if (noDates.length) console.log(`ℹ️  Poll and declaration dates not in the saved sources (left empty, not guessed) for: ${noDates.join(", ")}`);
 
-console.log("\nEvery party name used in the results (check the spelling is consistent)");
 const partyCount = new Map();
 const countParty = (name, role) => {
-  const entry = partyCount.get(name) ?? { winner: 0, runnerUp: 0, byeWinner: 0, byeRunnerUp: 0 };
+  const entry = partyCount.get(name) ?? { winner: 0, runnerUp: 0, byeWinner: 0, byeRunnerUp: 0, lsWinner: 0, lsRunnerUp: 0 };
   entry[role]++;
   partyCount.set(name, entry);
 };
+console.log("\nLok Sabha results 2024 (" + LS_RESULTS + ")");
+let lsElection = { results: [] };
+try {
+  lsElection = JSON.parse(readFileSync(LS_RESULTS, "utf8"));
+} catch (error) {
+  check(false, `${LS_RESULTS} could not be read: ${error.message}`);
+}
+const lsRows = lsElection.results ?? [];
+checkNumbers("Lok Sabha results", lsRows.map((r) => r.pc_no), 28);
+const lsMap = new Map(lokSabha.map((p) => [p.pc_no, p.name]));
+const lsNotOnMap = lsRows.filter((r) => !lsMap.has(r.pc_no)).map((r) => r.pc_no);
+const lsNameDiff = lsRows.filter((r) => lsMap.has(r.pc_no) && simple(lsMap.get(r.pc_no)) !== simple(r.name)).map((r) => `${r.pc_no}: map "${lsMap.get(r.pc_no)}", ECI "${r.name}"`);
+check(lsNotOnMap.length === 0 && lsRows.length === lokSabha.length, `Every Lok Sabha result's number is on the map${listOf(lsNotOnMap)}`);
+if (lsNameDiff.length) console.log(`ℹ️  Names spelled differently on the map and by ECI (same numbers):\n      ${lsNameDiff.join("\n      ")}`);
+const ECI_REPORT = /^https:\/\/www\.eci\.gov\.in\/eci-backend\/public\/all_files\/GE-2024-statistical-report\//;
+const lsProblems = [];
+for (const r of lsRows) {
+  const add = (msg) => lsProblems.push(`${r.pc_no}: ${msg}`);
+  if (!isFilled(r.winner) || !isFilled(r.winner_party)) add("no winner or party");
+  if (!isFilled(r.runner_up) || !isFilled(r.runner_up_party)) add("no runner-up or party");
+  if (!ECI_REPORT.test(r.source_url ?? "")) add("source URL is not ECI's 2024 statistical report");
+  if (!Number.isInteger(r.margin) || r.margin <= 0) add(`margin ${r.margin}`);
+  if (!(r.winner_votes > r.runner_up_votes)) add(`winner votes ${r.winner_votes} not higher than runner-up ${r.runner_up_votes}`);
+  else if (r.winner_votes - r.runner_up_votes !== r.margin) add(`margin ${r.margin} is not ${r.winner_votes} - ${r.runner_up_votes}`);
+  if (!(r.total_valid_votes >= r.winner_votes + r.runner_up_votes)) add("total valid votes smaller than winner + runner-up");
+}
+check(lsProblems.length === 0, `Every Lok Sabha row has winner, runner-up, parties, ECI source, votes, valid votes, and margin = winner minus runner-up${listOf(lsProblems)}`);
+check(isRealDate(lsElection.data_as_of), `The Lok Sabha file has a data_as_of date (${lsElection.data_as_of ?? "missing"})`);
+const lsCross = lsElection.counting_day_cross_check ?? [];
+const lsDiffers = lsCross.filter((c) => c.result === "DIFFERS").map((c) => c.pc_no);
+check(lsDiffers.length === 0, `No seat differs from ECI's counting-day page (${lsCross.filter((c) => c.result === "matches").length} of 28 matched; ${lsCross.filter((c) => c.result !== "matches").length} had no usable saved copy)${listOf(lsDiffers)}`);
+for (const r of lsRows) {
+  countParty(r.winner_party, "lsWinner");
+  countParty(r.runner_up_party, "lsRunnerUp");
+}
+
+console.log("\nEvery party name used in the results (check the spelling is consistent)");
 for (const r of rows) {
   countParty(r.winner_party, "winner");
   countParty(r.runner_up_party, "runnerUp");
@@ -189,6 +226,8 @@ console.table([...partyCount].sort((a, b) => a[0].localeCompare(b[0])).map(([par
   "Runner-up 2023": c.runnerUp,
   "Won by-election": c.byeWinner,
   "Runner-up by-election": c.byeRunnerUp,
+  "Won Lok Sabha 2024": c.lsWinner,
+  "Runner-up Lok Sabha 2024": c.lsRunnerUp,
 })));
 // Two names that only differ in capitals, spaces or punctuation are probably the
 // same party spelled two ways.
