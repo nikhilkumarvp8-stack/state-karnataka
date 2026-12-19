@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type Ref } from "react";
 import SeatResults, { loadSeatResults } from "./SeatResults";
+import { constituencyPath, findByNumber } from "@/lib/constituencies";
+import type { LokSabhaSeat } from "@/lib/loksabha";
 
 // The details of one constituency, as stored in public/data/karnataka-assembly.geojson
 export type Constituency = {
@@ -14,23 +17,46 @@ export type Constituency = {
   pc_reserved: "SC" | "ST" | null;
 };
 
+// What the panel shows: an assembly constituency or a Lok Sabha constituency
+export type PanelItem =
+  | { kind: "assembly"; constituency: Constituency }
+  | { kind: "loksabha"; seat: LokSabhaSeat };
+
 const RESERVED_LABEL = {
   SC: "SC (Scheduled Castes)",
   ST: "ST (Scheduled Tribes)",
 } as const;
 
 type Props = {
-  constituency: Constituency | null; // what to show (kept while the panel slides away)
+  item: PanelItem | null; // what to show (kept while the panel slides away)
   open: boolean;
   onClose: () => void;
   coloursOn: boolean; // party colours on the map and labels
+  // Asked each time the panel opens: should keyboard focus move to its title?
+  // (Not when the map view switch opened it, so arrow keys keep working there.)
+  takeFocus?: () => boolean;
   ref?: Ref<HTMLElement>;
 };
 
+const rowClass = "flex justify-between gap-4 py-2 sm:py-2.5";
+
+function ReservedBadge({ reserved }: { reserved: "SC" | "ST" | null }) {
+  return (
+    <span
+      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+        reserved ? "bg-brand-red/10 text-brand-red" : "bg-brand-gold/30 text-ink"
+      }`}
+    >
+      {reserved ? RESERVED_LABEL[reserved] : "General"}
+    </span>
+  );
+}
+
 // The details panel: on the right on computers, a sheet that slides up from the
 // bottom on phones. It is always in the page, and slides out of view when closed.
-export default function ConstituencyPanel({ constituency, open, onClose, coloursOn, ref }: Props) {
+export default function ConstituencyPanel({ item, open, onClose, coloursOn, takeFocus, ref }: Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const itemKey = item ? (item.kind === "assembly" ? `ac${item.constituency.ac_no}` : `pc${item.seat.pc_no}`) : null;
 
   // Start downloading the election results as soon as the map is shown, so they
   // are usually ready by the time someone opens a constituency
@@ -40,8 +66,10 @@ export default function ConstituencyPanel({ constituency, open, onClose, colours
 
   // When a constituency is opened, move keyboard and screen-reader focus to its name
   useEffect(() => {
-    if (open) titleRef.current?.focus({ preventScroll: true });
-  }, [open, constituency?.ac_no]);
+    if (open && (takeFocus?.() ?? true)) titleRef.current?.focus({ preventScroll: true });
+  }, [open, itemKey, takeFocus]);
+
+  const name = item ? (item.kind === "assembly" ? item.constituency.name : item.seat.name) : "";
 
   return (
     <aside
@@ -59,12 +87,14 @@ export default function ConstituencyPanel({ constituency, open, onClose, colours
       {/* Little grab handle, so the bottom sheet looks like one on phones */}
       <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 md:hidden" />
 
-      {constituency && (
+      {item && (
         <div className="overflow-y-auto p-4 pt-2 sm:p-5 sm:pt-3 md:pt-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-brand-red">
-                Assembly constituency {constituency.ac_no}
+                {item.kind === "assembly"
+                  ? `Assembly constituency ${item.constituency.ac_no}`
+                  : `Lok Sabha constituency ${item.seat.pc_no}`}
               </p>
               <h2
                 id="constituency-panel-title"
@@ -72,13 +102,13 @@ export default function ConstituencyPanel({ constituency, open, onClose, colours
                 tabIndex={-1}
                 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight outline-none sm:text-3xl"
               >
-                {constituency.name}
+                {name}
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label={`Close details for ${constituency.name}`}
+              aria-label={`Close details for ${name}`}
               title="Close (Esc)"
               className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-brand-gold/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
             >
@@ -88,45 +118,86 @@ export default function ConstituencyPanel({ constituency, open, onClose, colours
             </button>
           </div>
 
-          <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
-            <div className="flex justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/70">District</dt>
-              <dd className="text-right font-semibold">{constituency.district}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/70">Lok Sabha constituency</dt>
-              <dd className="text-right font-semibold">
-                {constituency.pc_no}. {constituency.pc_name}
-                {constituency.pc_reserved && ` (${constituency.pc_reserved})`}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-2 sm:py-2.5">
-              <dt className="text-ink/70">Reserved category</dt>
-              <dd>
-                <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                    constituency.reserved
-                      ? "bg-brand-red/10 text-brand-red"
-                      : "bg-brand-gold/30 text-ink"
-                  }`}
-                >
-                  {constituency.reserved ? RESERVED_LABEL[constituency.reserved] : "General"}
-                </span>
-              </dd>
-            </div>
-          </dl>
+          {item.kind === "assembly" ? (
+            <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
+              <div className={rowClass}>
+                <dt className="text-ink/70">District</dt>
+                <dd className="text-right font-semibold">{item.constituency.district}</dd>
+              </div>
+              <div className={rowClass}>
+                <dt className="text-ink/70">Lok Sabha constituency</dt>
+                <dd className="text-right font-semibold">
+                  {item.constituency.pc_no}. {item.constituency.pc_name}
+                  {item.constituency.pc_reserved && ` (${item.constituency.pc_reserved})`}
+                </dd>
+              </div>
+              <div className={`${rowClass} items-center`}>
+                <dt className="text-ink/70">Reserved category</dt>
+                <dd>
+                  <ReservedBadge reserved={item.constituency.reserved} />
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
+              <div className={rowClass}>
+                <dt className="text-ink/70">Assembly constituencies</dt>
+                <dd className="text-right font-semibold">{item.seat.ac_nos.length}</dd>
+              </div>
+              <div className={`${rowClass} items-center`}>
+                <dt className="text-ink/70">Reserved category</dt>
+                <dd>
+                  <ReservedBadge reserved={item.seat.reserved} />
+                </dd>
+              </div>
+            </dl>
+          )}
 
           <p id="constituency-panel-hint" className="sr-only">
             Constituency details. Press Escape or the close button to go back to the map.
           </p>
 
-          <SeatResults
-            acNo={constituency.ac_no}
-            acName={constituency.name}
-            pcNo={constituency.pc_no}
-            pcName={constituency.pc_name}
-            coloursOn={coloursOn}
-          />
+          {item.kind === "assembly" ? (
+            <SeatResults
+              acNo={item.constituency.ac_no}
+              acName={item.constituency.name}
+              pcNo={item.constituency.pc_no}
+              pcName={item.constituency.pc_name}
+              coloursOn={coloursOn}
+            />
+          ) : (
+            <>
+              <SeatResults pcNo={item.seat.pc_no} pcName={item.seat.name} coloursOn={coloursOn} />
+              {/* The assembly constituencies inside this seat. Each link opens it on
+                  the assembly map. */}
+              <section aria-labelledby="panel-ac-list-title" className="mt-4">
+                <h3 id="panel-ac-list-title" className="text-xs font-semibold uppercase tracking-wider text-ink/70">
+                  Assembly constituencies in {item.seat.name}
+                </h3>
+                <ul className="mt-2 divide-y divide-ink/10 rounded-xl border border-ink/10 text-sm">
+                  {item.seat.ac_nos.map((acNo) => {
+                    const c = findByNumber(acNo);
+                    if (!c) return null;
+                    return (
+                      <li key={acNo}>
+                        <Link
+                          href={constituencyPath(c)}
+                          scroll={false}
+                          className="flex items-center justify-between gap-3 px-3 py-2.5 font-medium transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-red"
+                        >
+                          <span>
+                            <span className="tabular-nums text-ink/60">{c.ac_no}.</span> {c.name}
+                            {c.reserved && <span className="text-ink/60"> ({c.reserved})</span>}
+                          </span>
+                          <span aria-hidden="true" className="text-brand-red">→</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </>
+          )}
         </div>
       )}
     </aside>

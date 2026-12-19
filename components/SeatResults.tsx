@@ -17,7 +17,12 @@ type Result = {
   data_as_of: string; // YYYY-MM-DD
 };
 export type LegendEntry = { party: string; short: string | null; seats: number };
-export type SeatResultsData = { legend: LegendEntry[]; mla: Record<string, Result>; mp: Record<string, Result> };
+export type SeatResultsData = {
+  legend: LegendEntry[]; // seats held by each party's MLAs (adds up to 224)
+  legend_lok_sabha: LegendEntry[]; // seats held by each party's MPs (adds up to 28)
+  mla: Record<string, Result>;
+  mp: Record<string, Result>;
+};
 type SeatResults = SeatResultsData;
 
 // The results file is only downloaded when it's first needed (it has its own small
@@ -96,7 +101,8 @@ function ResultCard({ id, role, place, result, coloured }: { id: string; role: s
   );
 }
 
-type Props = { acNo: number; acName: string; pcNo: number; pcName: string; coloursOn: boolean };
+// With acNo: an assembly constituency (MLA and MP). Without: a Lok Sabha seat (MP only).
+type Props = { acNo?: number; acName?: string; pcNo: number; pcName: string; coloursOn: boolean };
 
 export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: Props) {
   const [data, setData] = useState<SeatResults | null>(null);
@@ -127,15 +133,15 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
     );
   }
 
-  const mla = data.mla[acNo];
+  const mla = acNo !== undefined ? data.mla[acNo] : undefined;
   const mp = data.mp[pcNo];
   // A pre-filled GitHub issue, so a report says which seat and what was shown.
   const report = new URL(`${REPO_URL}/issues/new`);
-  report.searchParams.set("title", `Data error: ${acNo} ${acName}`);
+  report.searchParams.set("title", acNo !== undefined ? `Data error: ${acNo} ${acName}` : `Data error: Lok Sabha ${pcNo} ${pcName}`);
   report.searchParams.set(
     "body",
     [
-      `Assembly constituency: ${acNo} ${acName}`,
+      acNo !== undefined ? `Assembly constituency: ${acNo} ${acName}` : undefined,
       `Lok Sabha constituency: ${pcNo} ${pcName}`,
       "",
       "What is wrong, and what should it say? Please include a link to an official source if you can.",
@@ -152,7 +158,15 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
   return (
     <div className="mt-3 space-y-3 sm:mt-5">
       {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} coloured={coloursOn} />}
-      {mp && <ResultCard id="seat-results-mp" role="Your MP" place={`Lok Sabha ${pcNo}. ${pcName}`} result={mp} coloured={coloursOn} />}
+      {mp && (
+        <ResultCard
+          id="seat-results-mp"
+          role="Your MP"
+          place={acNo !== undefined ? `Lok Sabha ${pcNo}. ${pcName}` : undefined}
+          result={mp}
+          coloured={coloursOn}
+        />
+      )}
       <p className="text-xs text-ink/70">
         Spotted a mistake?{" "}
         <a href={report.toString()} target="_blank" rel="noopener noreferrer" className={linkClass}>

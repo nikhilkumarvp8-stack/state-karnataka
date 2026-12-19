@@ -16,6 +16,7 @@ Democracy works better when you know who represents you.
 - 🗺️ **Interactive map of all 224 assembly constituencies** (2008 delimitation): zoom, drag, pinch, and Reset view
 - 👆 **Click or tap a constituency** to see its number, district, Lok Sabha seat and reserved category (General / SC / ST)
 - 🗳️ **Your MLA and MP** in the panel: name, party, margin, runner-up and when they were elected (including by-elections), from the **Election Commission of India**, with the source link and date on every result
+- 🏛️ **Assembly | Lok Sabha switch**: a second map of the **28 Lok Sabha constituencies**, coloured by each MP's party, with the MP's result and clickable lists of the assembly constituencies inside each seat; every seat has its own link, e.g. [`/explore/lok-sabha/bangalore-central`](https://state-karnataka.vercel.app/explore/lok-sabha/bangalore-central)
 - 🎨 **Party colours** on the map for each seat's current MLA, with a legend of seats held (counted from the data), tested for colour blindness, and a **Colours off** switch
 - 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
 - 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
@@ -29,7 +30,6 @@ Democracy works better when you know who represents you.
 
 - [ ] Search by **PIN code**
 - [ ] **Kannada and English** versions of the whole site
-- [ ] Show the **28 Lok Sabha constituencies** on the map
 - [ ] Check the boundaries against the official ECI delimitation maps
 
 ---

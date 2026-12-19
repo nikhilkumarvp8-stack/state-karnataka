@@ -490,6 +490,44 @@ It caught one problem: the lightest grey was too close to the map's background f
 | **Contrast ratio** | How much lighter one colour is than another; 4.5 to 1 or more keeps text readable. |
 | **Paint property** | A MapLibre setting for how a layer is drawn, such as its fill colour. It can change without reloading the map. |
 
+## 19 December 2026: Assembly and Lok Sabha maps
+
+A switch above the map changes between **Assembly (224 MLAs)** and **Lok Sabha (28 MPs)**. Each of the 28 Lok Sabha seats has its own link, such as `/explore/lok-sabha/mysore`. Its panel shows the MP and the 8 assembly constituencies inside it; clicking one opens it on the assembly map.
+
+### The address decides everything
+
+The view and what's selected both come from the web address, so links, Back and Forward all just work:
+
+| Address | Shows |
+|---|---|
+| `/explore` | Assembly map |
+| `/explore/ron` | Assembly map, Ron open |
+| `/explore/lok-sabha` | Lok Sabha map |
+| `/explore/lok-sabha/mysore` | Lok Sabha map, Mysore open |
+
+**Folder names decide addresses.** `app/explore/lok-sabha/[slug]/page.tsx` makes the Lok Sabha addresses. A fixed folder name like `lok-sabha` wins over a fill-in-the-blank one like `[slug]`, so `/explore/lok-sabha` never gets mistaken for an assembly constituency. To make sure it never happens, the data script stops if any constituency would get the slug `lok-sabha`.
+
+### A switch that works for everyone: the radio group
+
+The switch is a **radio group**, the standard pattern for "choose one of these":
+- **Tab** reaches the chosen option.
+- **Arrow keys**, Home and End move between options.
+- **Screen readers** announce "Map view, radio group, Lok Sabha, selected, 2 of 2".
+
+A hidden message also says what changed, e.g. "Showing the Lok Sabha map: 28 constituencies, coloured by each MP's party."
+
+**Problem I solved:** at first, pressing an arrow key opened a panel that **took the keyboard focus away** from the switch. Now focus stays on the switch when the switch caused the change.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **Radio group** | A set of options where exactly one is chosen, like old radio station buttons. |
+| **ARIA** | Extra labels in the HTML (like `role="radio"` and `aria-checked`) that tell screen readers what something is. |
+| **Focus** | Which part of the page the keyboard is "on" right now. |
+| **Live region** | A part of the page whose changes screen readers read out automatically. |
+| **Layer visibility** | Showing or hiding one MapLibre layer without removing it. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |

@@ -261,6 +261,24 @@ const legendWrong = [...new Set([...heldNow.keys(), ...(panel.legend ?? []).map(
   (party) => heldNow.get(party) !== (panel.legend ?? []).find((p) => p.party === party)?.seats,
 );
 check(legendWrong.length === 0, `Legend counts match a fresh count from the results (${[...heldNow].map(([p, n]) => `${p} ${n}`).join(", ")})${listOf(legendWrong)}`);
+const lsHeld = new Map();
+for (const r of lsRows) lsHeld.set(r.winner_party, (lsHeld.get(r.winner_party) ?? 0) + 1);
+const lsLegend = panel.legend_lok_sabha ?? [];
+const lsLegendTotal = lsLegend.reduce((t, p) => t + p.seats, 0);
+const lsLegendWrong = [...new Set([...lsHeld.keys(), ...lsLegend.map((p) => p.party)])].filter(
+  (party) => lsHeld.get(party) !== lsLegend.find((p) => p.party === party)?.seats,
+);
+check(lsLegendTotal === 28 && lsLegendWrong.length === 0, `Lok Sabha legend counts add up to 28 and match a fresh count (${[...lsHeld].map(([p, n]) => `${p} ${n}`).join(", ")})${listOf(lsLegendWrong)}`);
+let lsIndex = [];
+try {
+  lsIndex = JSON.parse(readFileSync("lib/loksabha.json", "utf8"));
+} catch (error) {
+  check(false, `lib/loksabha.json could not be read: ${error.message}`);
+}
+const lsSlugs = lsIndex.map((s) => s.slug);
+const acsInSeats = lsIndex.flatMap((s) => s.ac_nos).sort((a, b) => a - b);
+check(lsIndex.length === 28 && new Set(lsSlugs).size === 28 && lsSlugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)), "Every Lok Sabha constituency has its own web address (a–z, 0–9, hyphens)");
+check(acsInSeats.length === 224 && acsInSeats.every((n, i) => n === i + 1) && lsIndex.every((s) => s.ac_nos.every((n) => indexByNo.get(n)?.pc_no === s.pc_no)), "Every assembly constituency is listed in exactly one Lok Sabha seat, the right one");
 const holders = [...new Set([...heldNow.keys(), ...lsRows.map((r) => r.winner_party)])];
 const uncoloured = holders.filter((p) => !colours[p]);
 check(uncoloured.length === 0, `Every party holding a seat has a colour chosen${listOf(uncoloured)}`);

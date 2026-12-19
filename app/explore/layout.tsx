@@ -16,7 +16,7 @@ export default function ExploreLayout({ children }: LayoutProps<"/explore">) {
         <div aria-hidden="true" className="mb-3 h-1.5 w-16 rounded-full bg-brand-gold sm:mb-4" />
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Explore</h1>
         <p className="mt-1 text-base font-semibold sm:mt-2 sm:text-xl">
-          All 224 assembly constituencies of Karnataka
+          Karnataka&apos;s 224 assembly and 28 Lok Sabha constituencies
         </p>
       </section>
 
@@ -30,7 +30,9 @@ export default function ExploreLayout({ children }: LayoutProps<"/explore">) {
         Press <span className="font-semibold">Open the interactive map</span>, then click or tap a
         constituency, or search for it above the map, to see its details. Using a
         keyboard? Tab to the search, use the arrow keys and Enter to open a constituency, and
-        Escape to close it. Share any constituency&apos;s link from the address bar.
+        Escape to close it. Use the <span className="font-semibold">Assembly | Lok Sabha</span> switch
+        to change maps (arrow keys move between the two). Share any constituency&apos;s link from the
+        address bar.
         Zoom in to see all the names, and press <span className="font-semibold">Reset view</span>{" "}
         to see the whole state again. Boundaries are simplified and for illustration only.
       </p>

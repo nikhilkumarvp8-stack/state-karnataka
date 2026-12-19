@@ -8,12 +8,14 @@ import type {
   Map as MapLibreMap,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
+import ConstituencyPanel, { type PanelItem } from "./ConstituencyPanel";
+import MapViewSwitch, { type MapView } from "./MapViewSwitch";
 import ConstituencySearch from "./ConstituencySearch";
 import PartyLegend from "./PartyLegend";
 import { loadSeatResults, type SeatResultsData } from "./SeatResults";
 import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
 import { constituencies, constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
+import { LOK_SABHA_PATH, findLokSabhaByNumber, findLokSabhaBySlug, lokSabhaPath, lokSabhaSeats } from "@/lib/loksabha";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
 // No API key, no cookies. Its credit ("OpenFreeMap © OpenMapTiles Data from
@@ -22,6 +24,9 @@ const BASE_MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
 // Our own data, served from public/data
 const ASSEMBLY_DATA = "/data/karnataka-assembly.geojson";
+const LOK_SABHA_DATA = "/data/karnataka-loksabha.geojson";
+// Lok Sabha seats are big, so their names show from a lower zoom
+const LS_NAMES_MIN_ZOOM = 5.8;
 
 // Karnataka's edges: [west, south] and [east, north], in longitude/latitude
 const KARNATAKA: [[number, number], [number, number]] = [
@@ -65,8 +70,12 @@ const INK = "#1c1917";
 // colour of its current MLA's party, with white borders and a dark border when
 // hovered or selected (so the highlight never looks like a party colour).
 // Off (or while the results load): the plain yellow map with red borders.
-function mapPaint(results: SeatResultsData | null, coloursOn: boolean) {
-  if (!coloursOn || !results) {
+function mapPaint(
+  holders: Record<string, { party: string }> | null, // seat number -> its MLA or MP
+  coloursOn: boolean,
+  numberProperty: "ac_no" | "pc_no" = "ac_no",
+) {
+  if (!coloursOn || !holders) {
     return {
       fill: ["case", IS_HIGHLIGHTED, GOLD, LIGHT_YELLOW] as ExpressionSpecification,
       fillOpacity: ["case", IS_HIGHLIGHTED, 0.55, 0.5] as ExpressionSpecification,
@@ -76,10 +85,10 @@ function mapPaint(results: SeatResultsData | null, coloursOn: boolean) {
   }
   // ["match", constituency number, [numbers of party A], colour A, ..., otherwise]
   const byParty = new Map<string, number[]>();
-  for (const [acNo, mla] of Object.entries(results.mla)) {
-    byParty.set(mla.party, [...(byParty.get(mla.party) ?? []), Number(acNo)]);
+  for (const [seatNo, holder] of Object.entries(holders)) {
+    byParty.set(holder.party, [...(byParty.get(holder.party) ?? []), Number(seatNo)]);
   }
-  const match: unknown[] = ["match", ["to-number", ["get", "ac_no"]]];
+  const match: unknown[] = ["match", ["to-number", ["get", numberProperty]]];
   for (const [party, numbers] of byParty) match.push(numbers, partyColour(party).fill);
   match.push(NEUTRAL_COLOUR.fill);
   return {
@@ -94,7 +103,7 @@ export default function ConstituencyMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const highlightedRef = useRef<number | null>(null); // which one has "selected" on the map
+  const highlightedRef = useRef<string | null>(null); // which one has "selected" on the map, e.g. "ac67" or "pc21"
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -104,28 +113,41 @@ export default function ConstituencyMap() {
   const [coloursOn, setColoursOn] = useState(true);
   const resultsRef = useRef<SeatResultsData | null>(null);
 
-  // ---- What is selected right now comes from the web address ---------------
-  // /explore      -> nothing selected
-  // /explore/ron  -> Ron (67) selected, panel open
-  // Unknown addresses (e.g. /explore/abcxyz) select nothing.
+  // ---- The view and what is selected come from the web address ------------
+  // /explore                              Assembly view, nothing selected
+  // /explore/ron                          Assembly view, Ron (67) selected
+  // /explore/lok-sabha                    Lok Sabha view, nothing selected
+  // /explore/lok-sabha/bangalore-central  Lok Sabha view, Bangalore Central selected
+  // Unknown addresses select nothing (only slugs in the two lists are accepted).
   const pathname = usePathname();
   const router = useRouter();
-  const slug = pathname.startsWith("/explore/") ? pathname.slice("/explore/".length) : null;
+  const view: MapView = pathname === LOK_SABHA_PATH || pathname.startsWith(`${LOK_SABHA_PATH}/`) ? "loksabha" : "assembly";
+  const slug = view === "assembly" && pathname.startsWith("/explore/") ? pathname.slice("/explore/".length) : null;
+  const pcSlug = pathname.startsWith(`${LOK_SABHA_PATH}/`) ? pathname.slice(LOK_SABHA_PATH.length + 1) : null;
   const selectedId = (slug && findBySlug(slug)?.ac_no) || null;
-  const current: Constituency | null = selectedId !== null ? (findByNumber(selectedId) ?? null) : null;
+  const selectedPc = (pcSlug && findLokSabhaBySlug(pcSlug)?.pc_no) || null;
+  const currentAc = selectedId !== null ? findByNumber(selectedId) : undefined;
+  const currentPc = selectedPc !== null ? findLokSabhaByNumber(selectedPc) : undefined;
+  const current: PanelItem | null = currentAc
+    ? { kind: "assembly", constituency: currentAc }
+    : currentPc
+      ? { kind: "loksabha", seat: currentPc }
+      : null;
+  const currentKey = current ? (current.kind === "assembly" ? `ac${current.constituency.ac_no}` : `pc${current.seat.pc_no}`) : null;
   const isOpen = current !== null;
 
-  // Keep showing the last constituency while the panel slides away
-  const [lastShown, setLastShown] = useState<Constituency | null>(null);
-  if (current && current !== lastShown) setLastShown(current);
+  // Keep showing the last one while the panel slides away
+  const [lastShown, setLastShown] = useState<PanelItem | null>(null);
+  const lastKey = lastShown ? (lastShown.kind === "assembly" ? `ac${lastShown.constituency.ac_no}` : `pc${lastShown.seat.pc_no}`) : null;
+  if (current && currentKey !== lastKey) setLastShown(current);
 
   // ---- Tap to open ------------------------------------------------------------
   // The interactive map is a big download and a lot of work for a phone, so on
   // /explore it only starts when someone presses "Open the interactive map".
   // A constituency link (e.g. /explore/ron), or choosing one in the search,
   // opens it straight away, because then the person clearly wants the map.
-  const [mapRequested, setMapRequested] = useState(selectedId !== null);
-  if (selectedId !== null && !mapRequested) setMapRequested(true);
+  const [mapRequested, setMapRequested] = useState(selectedId !== null || selectedPc !== null);
+  if ((selectedId !== null || selectedPc !== null) && !mapRequested) setMapRequested(true);
   const openedByButtonRef = useRef(false);
 
   // Start downloading the map code as soon as someone points at or focuses the
@@ -143,13 +165,46 @@ export default function ConstituencyMap() {
     },
     [router],
   );
+  const goToPc = useCallback(
+    (pcNo: number | null) => {
+      const s = pcNo === null ? undefined : findLokSabhaByNumber(pcNo);
+      router.push(s ? lokSabhaPath(s) : LOK_SABHA_PATH, { scroll: false });
+    },
+    [router],
+  );
+
+  // The view switch. Going to the Lok Sabha view while an assembly constituency
+  // is open opens the Lok Sabha seat it belongs to. Keyboard focus stays on the
+  // switch (the panel doesn't take it), so the arrow keys keep working there.
+  const fromSwitchRef = useRef(false);
+  const takeFocus = useCallback(() => {
+    const fromSwitch = fromSwitchRef.current;
+    fromSwitchRef.current = false;
+    return !fromSwitch;
+  }, []);
+  const changeView = useCallback(
+    (next: MapView) => {
+      setMapRequested(true); // choosing a view means they want to see the map
+      if (next === view) return;
+      fromSwitchRef.current = true;
+      if (next === "loksabha") goToPc(currentAc ? currentAc.pc_no : null);
+      else goTo(null);
+    },
+    [view, currentAc, goTo, goToPc],
+  );
 
   // The map's click handler is set up once, so it reads these through refs
   const goToRef = useRef(goTo);
+  const goToPcRef = useRef(goToPc);
   const selectedRef = useRef(selectedId);
+  const selectedPcRef = useRef(selectedPc);
+  const viewRef = useRef(view);
   useEffect(() => {
     goToRef.current = goTo;
+    goToPcRef.current = goToPc;
     selectedRef.current = selectedId;
+    selectedPcRef.current = selectedPc;
+    viewRef.current = view;
     resultsRef.current = results;
   });
 
@@ -175,17 +230,19 @@ export default function ConstituencyMap() {
   const chooseFromSearch = useCallback(
     (acNo: number) => {
       cameFromSearchRef.current = true;
+      fromSwitchRef.current = false;
       goTo(acNo);
     },
     [goTo],
   );
 
   const closePanel = useCallback(() => {
-    goTo(null);
+    if (view === "loksabha") goToPc(null);
+    else goTo(null);
     const target = cameFromSearchRef.current ? searchRef.current : mapRef.current?.getCanvas();
     cameFromSearchRef.current = false;
     target?.focus({ preventScroll: true });
-  }, [goTo]);
+  }, [view, goTo, goToPc]);
 
   // ---- 1. Create the map once it's wanted -------------------------------------
   useEffect(() => {
@@ -354,6 +411,77 @@ export default function ConstituencyMap() {
           },
         });
 
+        // Layers 6–9: the 28 Lok Sabha constituencies, the same way. Hidden until
+        // the Lok Sabha view is chosen (step 5 below switches between the two).
+        const hidden = { visibility: "none" as const };
+        m.addSource("loksabha", {
+          type: "geojson",
+          data: LOK_SABHA_DATA,
+          promoteId: "pc_no",
+          attribution:
+            'Lok Sabha seats: built from <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
+        });
+        m.addLayer(
+          {
+            id: "loksabha-fill",
+            type: "fill",
+            source: "loksabha",
+            layout: hidden,
+            paint: { "fill-color": mapPaint(null, false).fill, "fill-opacity": mapPaint(null, false).fillOpacity },
+          },
+          firstLabelLayer,
+        );
+        m.addLayer(
+          {
+            id: "loksabha-outline",
+            type: "line",
+            source: "loksabha",
+            layout: hidden,
+            paint: { "line-color": RED, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 1.5, 11, 2.5] },
+          },
+          firstLabelLayer,
+        );
+        m.addLayer(
+          {
+            id: "loksabha-highlight",
+            type: "line",
+            source: "loksabha",
+            layout: hidden,
+            paint: {
+              "line-color": RED,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2.5, 8, 3.5, 11, 4.5],
+              "line-opacity": ["case", IS_HIGHLIGHTED, 1, 0],
+            },
+          },
+          firstLabelLayer,
+        );
+        m.addSource("loksabha-names", {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection",
+            features: lokSabhaSeats.map((ls) => ({
+              type: "Feature",
+              geometry: { type: "Point", coordinates: ls.label },
+              properties: { name: ls.name },
+            })),
+          },
+        });
+        m.addLayer({
+          id: "loksabha-names",
+          type: "symbol",
+          source: "loksabha-names",
+          minzoom: LS_NAMES_MIN_ZOOM,
+          layout: {
+            ...hidden,
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Bold"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], LS_NAMES_MIN_ZOOM, 11, 9, 14],
+            "text-max-width": 8,
+            "text-padding": 4,
+          },
+          paint: { "text-color": DARK_RED, "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+        });
+
         // ---- Hover (computers with a mouse) ---------------------------------
         // The little label box that follows the mouse. setText (not HTML) keeps names safe.
         const label = new maplibregl.Popup({
@@ -392,16 +520,46 @@ export default function ConstituencyMap() {
           label.remove();
         });
 
+        let hoverPc: number | null = null;
+        m.on("mousemove", "loksabha-fill", (event) => {
+          const feature = event.features?.[0];
+          if (!canHover || !feature) return;
+          m.getCanvas().style.cursor = "pointer";
+          const id = Number(feature.id);
+          if (id !== hoverPc) {
+            if (hoverPc !== null) m.setFeatureState({ source: "loksabha", id: hoverPc }, { hover: false });
+            m.setFeatureState({ source: "loksabha", id }, { hover: true });
+            hoverPc = id;
+            const { name, pc_no } = feature.properties;
+            // The party is always written in text, so colour is never the only clue
+            const mp = resultsRef.current?.mp[pc_no];
+            label.setText(`${name} Lok Sabha (${pc_no})${mp ? ` · ${mp.party_short ?? mp.party}` : ""}`);
+          }
+          label.setLngLat(event.lngLat).addTo(m);
+          label.getElement()?.setAttribute("aria-hidden", "true");
+        });
+        m.on("mouseleave", "loksabha-fill", () => {
+          if (!canHover) return;
+          m.getCanvas().style.cursor = "";
+          if (hoverPc !== null) m.setFeatureState({ source: "loksabha", id: hoverPc }, { hover: false });
+          hoverPc = null;
+          label.remove();
+        });
+
         // ---- Click or tap: select a constituency and open its panel ---------
         m.on("click", (event) => {
-          const [feature] = m.queryRenderedFeatures(event.point, { layers: ["assembly-fill"] });
+          const lokSabha = viewRef.current === "loksabha";
+          const [feature] = m.queryRenderedFeatures(event.point, { layers: [lokSabha ? "loksabha-fill" : "assembly-fill"] });
+          const selected = lokSabha ? selectedPcRef.current : selectedRef.current;
+          const go = lokSabha ? goToPcRef.current : goToRef.current;
           if (feature) {
             label.remove(); // the panel shows the details now
             const id = Number(feature.id);
             cameFromSearchRef.current = false;
-            if (id !== selectedRef.current) goToRef.current(id); // e.g. go to /explore/ron
-          } else if (selectedRef.current !== null) {
-            goToRef.current(null); // clicked outside Karnataka: back to /explore
+            fromSwitchRef.current = false;
+            if (id !== selected) go(id); // e.g. go to /explore/ron or /explore/lok-sabha/mysore
+          } else if (selected !== null) {
+            go(null); // clicked outside Karnataka: close the panel
           }
         });
 
@@ -426,21 +584,27 @@ export default function ConstituencyMap() {
   }, [mapRequested]);
 
   // ---- 2. When the selection changes: update the highlight and zoom --------
+  // (one highlighted shape at a time, in either the assembly or Lok Sabha layer)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.getSource("assembly")) return;
+    if (!map || !map.getSource("assembly") || !map.getSource("loksabha")) return;
 
+    const key = selectedId !== null ? `ac${selectedId}` : selectedPc !== null ? `pc${selectedPc}` : null;
     const previous = highlightedRef.current;
-    if (previous === selectedId) return;
-    if (previous !== null) map.setFeatureState({ source: "assembly", id: previous }, { selected: false });
-    highlightedRef.current = selectedId;
-    if (selectedId === null) return;
+    if (previous === key) return;
+    if (previous !== null) {
+      const source = previous.startsWith("ac") ? "assembly" : "loksabha";
+      map.setFeatureState({ source, id: Number(previous.slice(2)) }, { selected: false });
+    }
+    highlightedRef.current = key;
+    if (key === null) return;
 
-    map.setFeatureState({ source: "assembly", id: selectedId }, { selected: true });
+    const source = key.startsWith("ac") ? "assembly" : "loksabha";
+    map.setFeatureState({ source, id: Number(key.slice(2)) }, { selected: true });
 
-    // Smoothly zoom to fit the constituency, leaving room for the panel:
+    // Smoothly zoom to fit it, leaving room for the panel:
     // on the right on computers, at the bottom on phones.
-    const c = findByNumber(selectedId);
+    const c = selectedId !== null ? findByNumber(selectedId) : selectedPc !== null ? findLokSabhaByNumber(selectedPc) : undefined;
     if (!c) return;
     const wide = window.matchMedia("(min-width: 768px)").matches;
     const panelSize = wide
@@ -455,18 +619,33 @@ export default function ConstituencyMap() {
       duration: 900,
       essential: false, // skipped for people who ask their device for less motion
     });
-  }, [selectedId, status]); // also runs once the map is ready, for links opened directly
+  }, [selectedId, selectedPc, status]); // also runs once the map is ready, for links opened directly
 
   // ---- 4. Party colours: drawn when the results arrive, or the toggle changes ---
   useEffect(() => {
     const map = mapRef.current;
     if (status !== "ready" || !map || !map.getLayer("assembly-fill")) return;
-    const paint = mapPaint(results, coloursOn);
+    const paint = mapPaint(results?.mla ?? null, coloursOn, "ac_no");
     map.setPaintProperty("assembly-fill", "fill-color", paint.fill);
     map.setPaintProperty("assembly-fill", "fill-opacity", paint.fillOpacity);
     map.setPaintProperty("assembly-outline", "line-color", paint.outline);
     map.setPaintProperty("assembly-highlight", "line-color", paint.highlight);
+    const lsPaint = mapPaint(results?.mp ?? null, coloursOn, "pc_no");
+    map.setPaintProperty("loksabha-fill", "fill-color", lsPaint.fill);
+    map.setPaintProperty("loksabha-fill", "fill-opacity", lsPaint.fillOpacity);
+    map.setPaintProperty("loksabha-outline", "line-color", lsPaint.outline);
+    map.setPaintProperty("loksabha-highlight", "line-color", lsPaint.highlight);
   }, [status, results, coloursOn]);
+
+  // ---- 5. Assembly or Lok Sabha view: show one set of layers, hide the other ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (status !== "ready" || !map || !map.getLayer("loksabha-fill")) return;
+    const show = (ids: string[], visible: boolean) =>
+      ids.forEach((id) => map.setLayoutProperty(id, "visibility", visible ? "visible" : "none"));
+    show(["assembly-fill", "assembly-outline", "assembly-highlight", "assembly-names"], view === "assembly");
+    show(["loksabha-fill", "loksabha-outline", "loksabha-highlight", "loksabha-names"], view === "loksabha");
+  }, [status, view]);
 
   // ---- 3. The Escape key closes the panel ----------------------------------
   useEffect(() => {
@@ -478,15 +657,32 @@ export default function ConstituencyMap() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closePanel]);
 
-  // A short message for screen readers when the panel closes
-  const announcement = !isOpen && lastShown ? `Details for ${lastShown.name} closed.` : "";
+  // Short messages for screen readers: which map is showing after the view
+  // changes, or "Details for … closed." when the panel closes (in the same view)
+  const [announcement, setAnnouncement] = useState("");
+  const [previous, setPrevious] = useState({ view, isOpen });
+  if (previous.view !== view || previous.isOpen !== isOpen) {
+    if (previous.view !== view) {
+      setAnnouncement(
+        view === "loksabha"
+          ? "Showing the Lok Sabha map: 28 constituencies, coloured by each MP's party."
+          : "Showing the assembly map: 224 constituencies, coloured by each MLA's party.",
+      );
+    } else if (previous.isOpen && !isOpen && lastShown) {
+      const lastName = lastShown.kind === "assembly" ? lastShown.constituency.name : `${lastShown.seat.name} Lok Sabha`;
+      setAnnouncement(`Details for ${lastName} closed.`);
+    }
+    setPrevious({ view, isOpen });
+  }
 
   return (
     <>
     <ConstituencySearch selectedId={selectedId} onChoose={chooseFromSearch} inputRef={searchRef} />
+    <MapViewSwitch view={view} onChange={changeView} />
     {mapRequested && (
       <PartyLegend
-        legend={results?.legend ?? null}
+        legend={results ? (view === "loksabha" ? results.legend_lok_sabha : results.legend) : null}
+        seatWord={view === "loksabha" ? "MPs" : "MLAs"}
         coloursOn={coloursOn}
         onToggle={() => setColoursOn((on) => !on)}
       />
@@ -548,10 +744,11 @@ export default function ConstituencyMap() {
       )}
       <ConstituencyPanel
         ref={panelRef}
-        constituency={current ?? lastShown}
+        item={current ?? lastShown}
         open={isOpen}
         onClose={closePanel}
         coloursOn={coloursOn}
+        takeFocus={takeFocus}
       />
     </div>
     </>

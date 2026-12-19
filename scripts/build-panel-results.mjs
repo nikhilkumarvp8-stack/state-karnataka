@@ -94,10 +94,20 @@ const legend = [...seats]
   .map(([party, count]) => ({ party, short: shortNames[party] ?? null, seats: count }));
 const total = legend.reduce((t, p) => t + p.seats, 0);
 if (total !== 224) throw new Error(`legend seats add up to ${total}, not 224`);
+
+// The same for the Lok Sabha map: seats held by each party's MPs
+const lsSeats = new Map();
+for (const r of Object.values(mp)) lsSeats.set(r.party, (lsSeats.get(r.party) ?? 0) + 1);
+const legendLokSabha = [...lsSeats]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([party, count]) => ({ party, short: shortNames[party] ?? null, seats: count }));
+const lsTotal = legendLokSabha.reduce((t, p) => t + p.seats, 0);
+if (lsTotal !== 28) throw new Error(`Lok Sabha legend seats add up to ${lsTotal}, not 28`);
 // Every party that holds a seat must have a colour chosen on purpose
 const noColour = [...new Set([...legend.map((p) => p.party), ...Object.values(mp).map((r) => r.party)])].filter((p) => !colours[p]);
 if (noColour.length) throw new Error(`no colour chosen in ${COLOURS} for: ${noColour.join(", ")}`);
 
-writeFileSync(OUTPUT, JSON.stringify({ legend, mla, mp }) + "\n");
+writeFileSync(OUTPUT, JSON.stringify({ legend, legend_lok_sabha: legendLokSabha, mla, mp }) + "\n");
 console.log(`Wrote ${OUTPUT}: ${Object.keys(mla).length} MLAs, ${Object.keys(mp).length} MPs.`);
 console.log(`Seats held now: ${legend.map((p) => `${p.short ?? p.party} ${p.seats}`).join(", ")} (total ${total})`);
+console.log(`Lok Sabha seats: ${legendLokSabha.map((p) => `${p.short ?? p.party} ${p.seats}`).join(", ")} (total ${lsTotal})`);

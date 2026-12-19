@@ -5,6 +5,7 @@ import type { LegendEntry } from "./SeatResults";
 
 type Props = {
   legend: LegendEntry[] | null; // null while the results are still loading
+  seatWord: "MLAs" | "MPs"; // who holds the seats in the current map view
   coloursOn: boolean;
   onToggle: () => void;
 };
@@ -12,14 +13,14 @@ type Props = {
 // The key for the coloured map: each party's colour and how many seats its MLAs
 // hold now. The numbers come from the election data (scripts/build-panel-results.mjs
 // counts them), never typed in.
-export default function PartyLegend({ legend, coloursOn, onToggle }: Props) {
+export default function PartyLegend({ legend, seatWord, coloursOn, onToggle }: Props) {
   const total = legend?.reduce((sum, p) => sum + p.seats, 0) ?? 0;
 
   return (
     <section aria-labelledby="party-legend-title" className="mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h2 id="party-legend-title" className="text-sm font-semibold">
-          Seats held now{legend && <span className="font-normal text-ink/70"> · {total} MLAs</span>}
+          Seats held now{legend && <span className="font-normal text-ink/70"> · {total} {seatWord}</span>}
         </h2>
         <button
           type="button"

@@ -1,14 +1,21 @@
-// Makes lib/constituencies.json: a small list of all 224 assembly constituencies
-// with their web-address "slug" (e.g. "Ron" -> "ron", "K.R.Pura" -> "k-r-pura").
+// Makes two small lists with web-address "slugs":
+//   lib/constituencies.json  all 224 assembly constituencies
+//                            ("Ron" -> "ron", "K.R.Pura" -> "k-r-pura")
+//   lib/loksabha.json        all 28 Lok Sabha constituencies
+//                            ("Bangalore Central" -> "bangalore-central"), with the
+//                            assembly constituencies inside each one
 //
-// The website uses this list to know which addresses like /explore/ron exist.
-// Run it again only if public/data/karnataka-assembly.geojson changes:
+// The website uses these lists to know which addresses like /explore/ron and
+// /explore/lok-sabha/bangalore-central exist. Run it again only if the boundary
+// files in public/data change:
 //   npm run data:index
 
 import { readFileSync, writeFileSync } from "node:fs";
 
 const INPUT = "public/data/karnataka-assembly.geojson";
 const OUTPUT = "lib/constituencies.json";
+const LS_INPUT = "public/data/karnataka-loksabha.geojson";
+const LS_OUTPUT = "lib/loksabha.json";
 
 // "C.V. Raman Nagar" -> "c-v-raman-nagar": lower case, and every run of
 // characters that isn't a letter or number becomes a single hyphen.
@@ -55,6 +62,8 @@ const list = features
 const seen = new Map();
 for (const c of list) {
   if (!c.slug) throw new Error(`Constituency ${c.ac_no} has an empty slug`);
+  // /explore/lok-sabha is the Lok Sabha map, so no assembly constituency may use that slug
+  if (c.slug === "lok-sabha") throw new Error(`Constituency ${c.ac_no} would clash with /explore/lok-sabha`);
   if (seen.has(c.slug)) {
     throw new Error(`Slug "${c.slug}" is used by both ${seen.get(c.slug)} and ${c.ac_no}`);
   }
@@ -63,3 +72,33 @@ for (const c of list) {
 
 writeFileSync(OUTPUT, JSON.stringify(list) + "\n");
 console.log(`Wrote ${list.length} constituencies with unique slugs to ${OUTPUT}`);
+
+// ---- Lok Sabha constituencies ------------------------------------------------
+const lsFeatures = JSON.parse(readFileSync(LS_INPUT, "utf8")).features;
+const lsList = lsFeatures
+  .map(({ properties: p, geometry }) => ({
+    pc_no: p.pc_no,
+    slug: slugify(p.name),
+    name: p.name,
+    reserved: p.reserved,
+    label: [p.label_lon, p.label_lat],
+    bbox: boundingBox(geometry),
+    // The assembly constituencies that make up this seat, by number
+    ac_nos: list.filter((c) => c.pc_no === p.pc_no).map((c) => c.ac_no),
+  }))
+  .sort((a, b) => a.pc_no - b.pc_no);
+
+const lsSeen = new Map();
+for (const s of lsList) {
+  if (!s.slug) throw new Error(`Lok Sabha seat ${s.pc_no} has an empty slug`);
+  if (lsSeen.has(s.slug)) throw new Error(`Lok Sabha slug "${s.slug}" is used by both ${lsSeen.get(s.slug)} and ${s.pc_no}`);
+  lsSeen.set(s.slug, s.pc_no);
+  if (s.ac_nos.length === 0) throw new Error(`Lok Sabha seat ${s.pc_no} has no assembly constituencies`);
+}
+const covered = lsList.reduce((t, s) => t + s.ac_nos.length, 0);
+if (lsList.length !== 28 || covered !== list.length) {
+  throw new Error(`expected 28 Lok Sabha seats covering all ${list.length} assembly constituencies, found ${lsList.length} covering ${covered}`);
+}
+
+writeFileSync(LS_OUTPUT, JSON.stringify(lsList) + "\n");
+console.log(`Wrote ${lsList.length} Lok Sabha constituencies with unique slugs to ${LS_OUTPUT}`);
