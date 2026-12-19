@@ -1,17 +1,22 @@
-// Checks the constituency data files in public/data.
+// Checks the constituency data files and the election results in public/data.
 // Run it anytime with:   npm run check:data
 //
-// It prints a ✅ or ❌ for each check, the file sizes, and 10 random
-// constituencies to spot-check. If any check fails, it ends with an error
+// It prints a ✅ or ❌ for each check, the file sizes, every party name used in
+// the election results (to check spelling), and 10 random seats with their full
+// results (at least 2 of them by-election seats) to check by hand. If any check fails, it ends with an error
 // code, so it can also be used automatically later (for example before a push).
 
 import { readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 // Other files can be checked by passing their paths:
-//   node scripts/check-data.mjs <assembly file> <lok sabha file>
+//   node scripts/check-data.mjs <assembly file> <lok sabha file> <results file>
 const ASSEMBLY = process.argv[2] ?? "public/data/karnataka-assembly.geojson";
 const LOK_SABHA = process.argv[3] ?? "public/data/karnataka-loksabha.geojson";
+const RESULTS = process.argv[4] ?? "public/data/karnataka-assembly-2023-results.json";
+// The by-election seats are found from the saved ECI pages themselves (one
+// candidateswise-S10<number>.htm page per seat), not from the build script.
+const BYELECTION_MANIFEST = "data/sources/eci-wayback-byelections/manifest.json";
 
 let failures = 0;
 function check(ok, message) {
@@ -80,6 +85,120 @@ check(index.length === assembly.length && mismatched.length === 0,
 check(new Set(slugs).size === slugs.length, "No two constituencies share a web address");
 check(slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)), "Every web address uses only a–z, 0–9 and hyphens");
 
+console.log("\nElection results 2023 (" + RESULTS + ")");
+let election = { results: [] };
+try {
+  election = JSON.parse(readFileSync(RESULTS, "utf8"));
+} catch (error) {
+  check(false, `${RESULTS} could not be read: ${error.message}`);
+}
+const rows = election.results ?? [];
+checkNumbers("Election results", rows.map((r) => r.ac_no), 224);
+
+const mapNumbers = new Set(assembly.map((p) => p.ac_no));
+const notOnMap = rows.filter((r) => !mapNumbers.has(r.ac_no)).map((r) => r.ac_no);
+const noResult = [...mapNumbers].filter((n) => !rows.some((r) => r.ac_no === n));
+check(notOnMap.length === 0 && noResult.length === 0,
+  `Every result's constituency number is on the map, and every map constituency has a result${notOnMap.length ? ` — not on map: ${notOnMap.join(", ")}` : ""}${noResult.length ? ` — no result: ${noResult.join(", ")}` : ""}`);
+const mapName = new Map(assembly.map((p) => [p.ac_no, p.name]));
+const simple = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
+const spelledDifferently = rows.filter((r) => mapName.has(r.ac_no) && simple(mapName.get(r.ac_no)) !== simple(r.name));
+if (spelledDifferently.length) {
+  console.log(`ℹ️  ${spelledDifferently.length} names are spelled differently on the map and in ECI's results (same numbers, so same seats):`);
+  for (const r of spelledDifferently) console.log(`      ${r.ac_no}: map "${mapName.get(r.ac_no)}", ECI "${r.name}"`);
+}
+
+// A source address must be a Wayback Machine copy of ECI's results site, and its
+// snapshot date must be a real date that matches the timestamp in the address.
+const WAYBACK = /^https:\/\/web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})\d{6}\/https:\/\/results\.eci\.gov\.in\//;
+const isRealDate = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(d + "T00:00:00Z").toISOString().startsWith(d);
+function sourceProblem(url, date) {
+  const m = typeof url === "string" && url.match(WAYBACK);
+  if (!m) return "source URL is missing or not an ECI results page on the Wayback Machine";
+  if (!isRealDate(date)) return "snapshot date is missing or not a real date";
+  if (`${m[1]}-${m[2]}-${m[3]}` !== date) return `snapshot date ${date} does not match the address (${m[1]}-${m[2]}-${m[3]})`;
+  return null;
+}
+const listOf = (bad) => (bad.length ? ` — ${bad.slice(0, 10).join("; ")}${bad.length > 10 ? ` and ${bad.length - 10} more` : ""}` : "");
+
+const missingWinner = rows.filter((r) => !isFilled(r.winner) || !isFilled(r.winner_party)).map((r) => r.ac_no);
+check(missingWinner.length === 0, `Every row has a winner and a party${listOf(missingWinner)}`);
+const missingRunnerUp = rows.filter((r) => !isFilled(r.runner_up) || !isFilled(r.runner_up_party)).map((r) => r.ac_no);
+check(missingRunnerUp.length === 0, `Every row has a runner-up and a party${listOf(missingRunnerUp)}`);
+const badSource = rows.map((r) => [r.ac_no, sourceProblem(r.source_url, r.snapshot_date)]).filter(([, p]) => p).map(([n, p]) => `${n}: ${p}`);
+check(badSource.length === 0, `Every row has a source URL and a snapshot date that agree${listOf(badSource)}`);
+check(isRealDate(election.data_as_of), `The file has a data_as_of date (${election.data_as_of ?? "missing"})`);
+
+const badMargin = rows.filter((r) => !Number.isInteger(r.margin) || r.margin <= 0).map((r) => `${r.ac_no}: ${r.margin}`);
+check(badMargin.length === 0, `Every margin is a whole number above 0${listOf(badMargin)}`);
+// The 2023 pages give ECI's margin (winner minus runner-up) rather than each
+// candidate's votes, so a positive margin is what shows the winner got more votes.
+const sameWinnerAndRunnerUp = rows.filter((r) => simple(r.winner) === simple(r.runner_up)).map((r) => r.ac_no);
+check(sameWinnerAndRunnerUp.length === 0, `Winner has more votes than runner-up in every 2023 row (margin above 0, and they are different people)${listOf(sameWinnerAndRunnerUp)}`);
+
+console.log("\nBy-election seats (current_mla)");
+let byelectionSeats = [];
+try {
+  byelectionSeats = [...new Set(JSON.parse(readFileSync(BYELECTION_MANIFEST, "utf8")).files
+    .map((f) => f.file.match(/candidateswise-S10(\d+)\.htm$/)?.[1])
+    .filter(Boolean)
+    .map(Number))].sort((a, b) => a - b);
+} catch (error) {
+  check(false, `${BYELECTION_MANIFEST} could not be read: ${error.message}`);
+}
+const withCurrent = rows.filter((r) => r.current_mla).map((r) => r.ac_no).sort((a, b) => a - b);
+check(byelectionSeats.length > 0 && withCurrent.join(",") === byelectionSeats.join(","),
+  `Every by-election seat has a current_mla, and no other seat does (by-election seats: ${byelectionSeats.join(", ") || "none found"}; with current_mla: ${withCurrent.join(", ") || "none"})`);
+const currentProblems = [];
+for (const r of rows.filter((x) => x.current_mla)) {
+  const m = r.current_mla;
+  const add = (msg) => currentProblems.push(`${r.ac_no}: ${msg}`);
+  if (!isFilled(m.name) || !isFilled(m.party)) add("no winner or party");
+  if (!isFilled(m.runner_up) || !isFilled(m.runner_up_party)) add("no runner-up or party");
+  if (!isFilled(m.by_election)) add("no by-election name");
+  const sp = sourceProblem(m.source_url, m.snapshot_date);
+  if (sp) add(sp);
+  if (m.source_url === r.source_url) add("uses the 2023 source instead of its own");
+  if (!Number.isInteger(m.margin) || m.margin <= 0) add(`margin ${m.margin}`);
+  if (!(m.votes > m.runner_up_votes)) add(`winner votes ${m.votes} not higher than runner-up ${m.runner_up_votes}`);
+  else if (m.votes - m.runner_up_votes !== m.margin) add(`margin ${m.margin} is not ${m.votes} - ${m.runner_up_votes}`);
+  for (const k of ["poll_date", "result_declared_on"]) if (m[k] !== null && !isRealDate(m[k])) add(`${k} "${m[k]}" is not a real date`);
+}
+check(currentProblems.length === 0, `Every current_mla has a winner, party, runner-up, by-election, its own source URL and snapshot date, and a margin equal to winner minus runner-up votes${listOf(currentProblems)}`);
+const noDates = rows.filter((r) => r.current_mla && (!r.current_mla.poll_date || !r.current_mla.result_declared_on)).map((r) => r.ac_no);
+if (noDates.length) console.log(`ℹ️  Poll and declaration dates not in the saved sources (left empty, not guessed) for: ${noDates.join(", ")}`);
+
+console.log("\nEvery party name used in the results (check the spelling is consistent)");
+const partyCount = new Map();
+const countParty = (name, role) => {
+  const entry = partyCount.get(name) ?? { winner: 0, runnerUp: 0, byeWinner: 0, byeRunnerUp: 0 };
+  entry[role]++;
+  partyCount.set(name, entry);
+};
+for (const r of rows) {
+  countParty(r.winner_party, "winner");
+  countParty(r.runner_up_party, "runnerUp");
+  if (r.current_mla) {
+    countParty(r.current_mla.party, "byeWinner");
+    countParty(r.current_mla.runner_up_party, "byeRunnerUp");
+  }
+}
+console.table([...partyCount].sort((a, b) => a[0].localeCompare(b[0])).map(([party, c]) => ({
+  Party: party,
+  "Won 2023": c.winner,
+  "Runner-up 2023": c.runnerUp,
+  "Won by-election": c.byeWinner,
+  "Runner-up by-election": c.byeRunnerUp,
+})));
+// Two names that only differ in capitals, spaces or punctuation are probably the
+// same party spelled two ways.
+const bySimple = new Map();
+for (const name of partyCount.keys()) bySimple.set(simple(name), [...(bySimple.get(simple(name)) ?? []), name]);
+const clashes = [...bySimple.values()].filter((names) => names.length > 1);
+check(clashes.length === 0, `No party is spelled two different ways${clashes.length ? ` — ${clashes.map((n) => n.join(" / ")).join("; ")}` : ""}`);
+const oddSpacing = [...partyCount.keys()].filter((n) => n !== n.trim() || /\s{2,}/.test(n));
+check(oddSpacing.length === 0, `No party name has extra spaces${oddSpacing.length ? ` — ${oddSpacing.map((n) => JSON.stringify(n)).join(", ")}` : ""}`);
+
 console.log("\nFile sizes (download size is what a phone actually fetches, compressed)");
 for (const path of [ASSEMBLY, LOK_SABHA]) {
   try {
@@ -92,22 +211,40 @@ for (const path of [ASSEMBLY, LOK_SABHA]) {
   }
 }
 
-console.log("\n10 random assembly constituencies to spot-check");
-// Shuffle a copy fairly (Fisher–Yates), take the first 10, then sort them by number
-const shuffled = [...assembly];
-for (let i = shuffled.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+// Shuffle a copy fairly (Fisher–Yates)
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
-const sample = shuffled.slice(0, 10).sort((a, b) => a.ac_no - b.ac_no);
-console.table(
-  sample.map((p) => ({
-    No: p.ac_no,
-    Name: p.name + (p.reserved ? ` (${p.reserved})` : ""),
-    District: p.district,
-    "Lok Sabha seat": `${p.pc_no} ${pcName.get(p.pc_no) ?? "?"}`,
-  })),
-);
+
+console.log("\n10 random seats to check by hand (at least 2 by-election seats)");
+console.log("Open each source link and compare. Margins are in votes.");
+const byeRows = shuffle(rows.filter((r) => r.current_mla)).slice(0, 2);
+const otherRows = shuffle(rows.filter((r) => !byeRows.includes(r))).slice(0, 10 - byeRows.length);
+const sample = [...byeRows, ...otherRows].sort((a, b) => a.ac_no - b.ac_no);
+for (const r of sample) {
+  const place = assembly.find((p) => p.ac_no === r.ac_no);
+  console.log(`\n── ${r.ac_no} ${r.name}${place ? ` · ${place.district} district · Lok Sabha ${place.pc_no} ${pcName.get(place.pc_no) ?? "?"}` : ""}`);
+  console.log(`   2023 winner:    ${r.winner} (${r.winner_party})`);
+  console.log(`   2023 runner-up: ${r.runner_up} (${r.runner_up_party})`);
+  console.log(`   2023 margin:    ${r.margin.toLocaleString("en-IN")} · ${r.status}`);
+  console.log(`   Source:         ${r.source_url}`);
+  console.log(`   Snapshot date:  ${r.snapshot_date} (ECI data as of ${election.data_as_of})`);
+  if (r.current_mla) {
+    const m = r.current_mla;
+    console.log(`   ★ By-election (${m.by_election}) · current MLA`);
+    console.log(`   Winner:         ${m.name} (${m.party}) · ${m.votes.toLocaleString("en-IN")} votes`);
+    console.log(`   Runner-up:      ${m.runner_up} (${m.runner_up_party}) · ${m.runner_up_votes.toLocaleString("en-IN")} votes`);
+    console.log(`   Margin:         ${m.margin.toLocaleString("en-IN")}`);
+    console.log(`   Poll / result:  ${m.poll_date ?? "not in sources"} / ${m.result_declared_on ?? "not in sources"} (ECI page updated ${m.results_page_last_updated})`);
+    console.log(`   Source:         ${m.source_url}`);
+    console.log(`   Snapshot date:  ${m.snapshot_date}`);
+  }
+}
 
 if (failures) {
   console.log(`\n❌ ${failures} check(s) failed.`);
