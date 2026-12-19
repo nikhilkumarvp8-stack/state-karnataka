@@ -1,0 +1,38 @@
+{
+  "description": "Official India Post PIN code directory, downloaded unchanged from the Open Government Data Platform India (data.gov.in). Kept only on the maintainer's computer (large national file); scripts/build-pincodes.mjs extracts Karnataka.",
+  "source": "Department of Posts, All India Pincode Directory till last month, Open Government Data Platform India",
+  "dataset_page": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+  "catalog_page": "https://www.data.gov.in/catalog/all-india-pincode-directory-through-webservice",
+  "resource_id": "5c2f62fe-5afa-4119-a499-fec9d604d5bd",
+  "download_method": "data.gov.in \"Download File\" button (Download purpose form), by the site maintainer. The download address contained data.gov.in's access key, which is deliberately not recorded here.",
+  "publisher": "Department of Posts, Government of India",
+  "published_on": "04/12/2020",
+  "updated_on": "10/08/2026",
+  "updated_on_note": "\"Updated On\" shown on the dataset page when this file was downloaded.",
+  "licence": "Government Open Data License - India (GODL), under the National Data Sharing and Accessibility Policy (NDSAP)",
+  "licence_url": "https://www.data.gov.in/Godl",
+  "attribution": "Department of Posts, 2020, All India Pincode Directory till last month, Open Government Data Platform India, updated 10/08/2026, https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month. Published under Government Open Data License - India: https://www.data.gov.in/Godl.",
+  "downloaded_on": "2026-12-19",
+  "files": [
+    {
+      "file": "PIN CODE.csv",
+      "original_file_name": "5c2f62fe-5afa-4119-a499-fec9d604d5bd.csv",
+      "bytes": 23066077,
+      "rows": 165627,
+      "columns": [
+        "circlename",
+        "regionname",
+        "divisionname",
+        "officename",
+        "pincode",
+        "officetype",
+        "delivery",
+        "district",
+        "statename",
+        "latitude",
+        "longitude"
+      ],
+      "sha256": "701ee84ba125a914e7ffc979c0308b3a041b8adffa85ec9d5f4e0579ecf062e5"
+    }
+  ]
+}

@@ -52,7 +52,17 @@ const principles: { title: string; text: string; icon: ReactNode }[] = [
 ];
 
 // Every dataset the site uses, with its licence. Add new sources here.
-const dataSources = [
+type DataSource = {
+  title: string;
+  what: string;
+  source: string;
+  sourceUrl: string;
+  licence: string;
+  licenceUrl: string | null;
+  changes: string;
+  credit?: string; // the exact attribution statement a licence asks for
+};
+const dataSources: DataSource[] = [
   {
     title: "District boundaries",
     what: "Karnataka's 31 districts",
@@ -90,6 +100,17 @@ const dataSources = [
     licenceUrl: "https://openfreemap.org/tos/",
     changes:
       "Nothing. Map tiles load from OpenFreeMap's servers, which say they keep no IP addresses in their access logs.",
+  },
+  {
+    title: "PIN codes and post offices",
+    what: "Karnataka's post offices and their PIN codes, for the PIN code search",
+    source: "India Post (Department of Posts), All India Pincode Directory, on data.gov.in",
+    sourceUrl: "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    licence: "Government Open Data License – India (GODL)",
+    licenceUrl: "https://www.data.gov.in/Godl",
+    changes:
+      "Kept only Karnataka's post offices, exactly as India Post lists them. Matched each office's location to a constituency, using it only if it lies in (or within 10 km of) the district India Post gives for that office; nothing is guessed.",
+    credit: "Department of Posts, 2020, All India Pincode Directory till last month, Open Government Data Platform India, updated 10/08/2026, https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month. Published under Government Open Data License - India: https://www.data.gov.in/Godl.",
   },
   {
     title: "Election results",
@@ -217,6 +238,12 @@ export default function AboutPage() {
                       <dt className="inline font-semibold">What we changed: </dt>
                       <dd className="inline text-ink/75">{source.changes}</dd>
                     </div>
+                    {source.credit && (
+                      <div>
+                        <dt className="inline font-semibold">Credit: </dt>
+                        <dd className="inline text-ink/75">{source.credit}</dd>
+                      </div>
+                    )}
                   </dl>
                 </Card>
               </li>

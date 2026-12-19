@@ -1,0 +1,2500 @@
+{
+  "rule": "A location is used only if it is inside India Post's district for the office, or within 10 km of it.",
+  "location_checks": {
+    "in its district": 8008,
+    "outside Karnataka": 125,
+    "no location": 1280,
+    "far from its district": 159,
+    "near its district": 86
+  },
+  "locations_not_used_far_from_district": [
+    {
+      "pincode": "560007",
+      "office": "Agram S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 75.9,
+      "lat": 12.16680556,
+      "lon": 77.10655556
+    },
+    {
+      "pincode": "560008",
+      "office": "Cambridge Layout S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 76,
+      "lat": 12.1655833,
+      "lon": 77.1067778
+    },
+    {
+      "pincode": "560017",
+      "office": "N A L S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 75.5,
+      "lat": 12.1666389,
+      "lon": 77.1139444
+    },
+    {
+      "pincode": "560033",
+      "office": "Maruthi Sevanagar S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Bengaluru South",
+      "km": 24,
+      "lat": 13.0079444,
+      "lon": 77.1098333
+    },
+    {
+      "pincode": "560060",
+      "office": "Sulikere B.O",
+      "district": "BENGALURU RURAL",
+      "at": "Bengaluru Urban",
+      "km": 10.1,
+      "lat": 12.9403266,
+      "lon": 77.448119
+    },
+    {
+      "pincode": "560063",
+      "office": "A F Station Yelahanka S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Kolar",
+      "km": 29.2,
+      "lat": 13.2187778,
+      "lon": 78.0090278
+    },
+    {
+      "pincode": "560067",
+      "office": "Kadugodi S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 75.3,
+      "lat": 12.1518333,
+      "lon": 77.1334444
+    },
+    {
+      "pincode": "560071",
+      "office": "Domlur S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 75.7,
+      "lat": 12.1669167,
+      "lon": 77.1099722
+    },
+    {
+      "pincode": "560073",
+      "office": "Nelakadiranahalli B.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chikkaballapura",
+      "km": 24.5,
+      "lat": 13.443093,
+      "lon": 77.62927
+    },
+    {
+      "pincode": "560075",
+      "office": "New Thippasandra S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 76.4,
+      "lat": 12.1560556,
+      "lon": 77.1145278
+    },
+    {
+      "pincode": "560087",
+      "office": "Muthsandra B.O",
+      "district": "BENGALURU RURAL",
+      "at": "Bengaluru Urban",
+      "km": 18.7,
+      "lat": 12.977,
+      "lon": 77.568
+    },
+    {
+      "pincode": "560094",
+      "office": "ISRO Anthariksha Bhavan S.O",
+      "district": "BENGALURU URBAN",
+      "at": "Chamarajanagar",
+      "km": 68.9,
+      "lat": 12.0352778,
+      "lon": 77.5710833
+    },
+    {
+      "pincode": "561209",
+      "office": "Gudibanda S.O (Kolar)",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 17.8,
+      "lat": 13.1268056,
+      "lon": 78.1295833
+    },
+    {
+      "pincode": "561228",
+      "office": "Vatadahosahalli S.O",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 16.8,
+      "lat": 13.1356389,
+      "lon": 78.1342222
+    },
+    {
+      "pincode": "562102",
+      "office": "Melur S.O (Kolar)",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 17.8,
+      "lat": 13.1268056,
+      "lon": 78.1295833
+    },
+    {
+      "pincode": "562103",
+      "office": "Nandi S.O (Kolar)",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 17.8,
+      "lat": 13.1268056,
+      "lon": 78.1295833
+    },
+    {
+      "pincode": "562130",
+      "office": "Chikkanahalli B.O",
+      "district": "BENGALURU RURAL",
+      "at": "Bengaluru Urban",
+      "km": 16.9,
+      "lat": 12.85,
+      "lon": 77.44
+    },
+    {
+      "pincode": "562164",
+      "office": "Avathi S.O",
+      "district": "BENGALURU RURAL",
+      "at": "Bengaluru South",
+      "km": 42.4,
+      "lat": 12.63085,
+      "lon": 77.160147
+    },
+    {
+      "pincode": "562166",
+      "office": "Marasur SO",
+      "district": "RAMANAGARA",
+      "at": "Bengaluru Urban",
+      "km": 12.1,
+      "lat": 12.76208,
+      "lon": 77.71342
+    },
+    {
+      "pincode": "563101",
+      "office": "Kolar Hospital Circle S.O",
+      "district": "KOLAR",
+      "at": "Bengaluru Urban",
+      "km": 26.9,
+      "lat": 12.99475,
+      "lon": 77.6036944
+    },
+    {
+      "pincode": "563123",
+      "office": "Batlahalli S.O",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 16.8,
+      "lat": 13.1356389,
+      "lon": 78.1342222
+    },
+    {
+      "pincode": "563124",
+      "office": "Chelur S.O (Kolar)",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 17.8,
+      "lat": 13.1268056,
+      "lon": 78.1295833
+    },
+    {
+      "pincode": "563146",
+      "office": "Murugamale S.O",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 16.8,
+      "lat": 13.1356389,
+      "lon": 78.1342222
+    },
+    {
+      "pincode": "563159",
+      "office": "Burudugunte S.O",
+      "district": "CHIKKABALLAPURA",
+      "at": "Kolar",
+      "km": 16.8,
+      "lat": 13.1356389,
+      "lon": 78.1342222
+    },
+    {
+      "pincode": "570008",
+      "office": "Jayapura B.O",
+      "district": "MYSURU",
+      "at": "Chikkamagaluru",
+      "km": 115.5,
+      "lat": 13.401994,
+      "lon": 75.372552
+    },
+    {
+      "pincode": "571320",
+      "office": "Cowdalli S.O",
+      "district": "CHAMARAJANAGARA",
+      "at": "Mysuru",
+      "km": 12.9,
+      "lat": 12.1223333,
+      "lon": 76.6800833
+    },
+    {
+      "pincode": "572112",
+      "office": "Thimmalapura B.O",
+      "district": "TUMAKURU",
+      "at": "Chikkaballapura",
+      "km": 11.6,
+      "lat": 13.6247243,
+      "lon": 77.5451219
+    },
+    {
+      "pincode": "572113",
+      "office": "Hulikunte B.O",
+      "district": "TUMAKURU",
+      "at": "Chikkaballapura",
+      "km": 29.6,
+      "lat": 13.4526322,
+      "lon": 77.6556464
+    },
+    {
+      "pincode": "572116",
+      "office": "Arsikere B.O",
+      "district": "TUMAKURU",
+      "at": "Chitradurga",
+      "km": 41.2,
+      "lat": 13.9321452,
+      "lon": 76.2148415
+    },
+    {
+      "pincode": "572117",
+      "office": "Kodiyala B.O",
+      "district": "TUMAKURU",
+      "at": "Hassan",
+      "km": 13.3,
+      "lat": 13.4441555,
+      "lon": 76.2589129
+    },
+    {
+      "pincode": "572119",
+      "office": "Soralamavu B.O",
+      "district": "TUMAKURU",
+      "at": "Hassan",
+      "km": 13.5,
+      "lat": 13.4870579,
+      "lon": 76.2555152
+    },
+    {
+      "pincode": "572122",
+      "office": "Honsigere B.O",
+      "district": "TUMAKURU",
+      "at": "Bengaluru Urban",
+      "km": 26.1,
+      "lat": 13.1221455,
+      "lon": 77.4545656
+    },
+    {
+      "pincode": "572126",
+      "office": "Huthri B.O",
+      "district": "TUMAKURU",
+      "at": "Chamarajanagar",
+      "km": 66.5,
+      "lat": 12.1485262,
+      "lon": 77.1456564
+    },
+    {
+      "pincode": "572126",
+      "office": "Sondalagere B.O",
+      "district": "TUMAKURU",
+      "at": "Mandya",
+      "km": 31.9,
+      "lat": 12.4585696,
+      "lon": 77.1045214
+    },
+    {
+      "pincode": "572214",
+      "office": "Chikkanayakanahalli S.O",
+      "district": "TUMAKURU",
+      "at": "Bengaluru Urban",
+      "km": 21.5,
+      "lat": 12.9605833,
+      "lon": 77.3605
+    },
+    {
+      "pincode": "572217",
+      "office": "Gudigondanahalli B.O",
+      "district": "TUMAKURU",
+      "at": "Chitradurga",
+      "km": 11.6,
+      "lat": 13.8745789,
+      "lon": 76.6169162
+    },
+    {
+      "pincode": "572221",
+      "office": "Doddasettikere B.O",
+      "district": "TUMAKURU",
+      "at": "Bengaluru South",
+      "km": 13.1,
+      "lat": 13.0266788,
+      "lon": 77.2557564
+    },
+    {
+      "pincode": "572224",
+      "office": "Masavanaghatta B.O",
+      "district": "TUMAKURU",
+      "at": "Hassan",
+      "km": 26.4,
+      "lat": 13.3552617,
+      "lon": 76.1022865
+    },
+    {
+      "pincode": "573201",
+      "office": "K R Puram Ext(Hassan) S.O",
+      "district": "HASSAN",
+      "at": "Bengaluru Urban",
+      "km": 114.3,
+      "lat": 13.004,
+      "lon": 77.687
+    },
+    {
+      "pincode": "577001",
+      "office": "Krishnarajendra Road DVG S.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 196.3,
+      "lat": 12.943656,
+      "lon": 77.571134
+    },
+    {
+      "pincode": "577001",
+      "office": "Mini Vidhanasoudha S.O",
+      "district": "DAVANGERE",
+      "at": "Bidar",
+      "km": 354.6,
+      "lat": 17.844063,
+      "lon": 76.939009
+    },
+    {
+      "pincode": "577002",
+      "office": "Basavanahal B.O",
+      "district": "DAVANGERE",
+      "at": "Chikkamagaluru",
+      "km": 54.3,
+      "lat": 13.329575,
+      "lon": 75.775666
+    },
+    {
+      "pincode": "577002",
+      "office": "Kasturaba Extension S.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 196.4,
+      "lat": 12.943708,
+      "lon": 77.571526
+    },
+    {
+      "pincode": "577005",
+      "office": "Siramagondanahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 211.6,
+      "lat": 12.955817,
+      "lon": 77.740916
+    },
+    {
+      "pincode": "577006",
+      "office": "Vinobhanagara Extn DVG S.O",
+      "district": "DAVANGERE",
+      "at": "Shivamogga",
+      "km": 12.3,
+      "lat": 13.949046,
+      "lon": 75.56195
+    },
+    {
+      "pincode": "577007",
+      "office": "Davangere University Campus S.O",
+      "district": "DAVANGERE",
+      "at": "Chitradurga",
+      "km": 21.9,
+      "lat": 14.2215833,
+      "lon": 76.3974167
+    },
+    {
+      "pincode": "577115",
+      "office": "Hunasakatte Junction B.O",
+      "district": "SHIVAMOGGA",
+      "at": "Chikkamagaluru",
+      "km": 14.3,
+      "lat": 13.74,
+      "lon": 75.99
+    },
+    {
+      "pincode": "577213",
+      "office": "Haronahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Hassan",
+      "km": 87,
+      "lat": 13.02,
+      "lon": 75.93
+    },
+    {
+      "pincode": "577213",
+      "office": "Joladhall B.O",
+      "district": "DAVANGERE",
+      "at": "Chikkamagaluru",
+      "km": 57.5,
+      "lat": 13.32,
+      "lon": 75.7
+    },
+    {
+      "pincode": "577214",
+      "office": "Hithla S.O",
+      "district": "SHIVAMOGGA",
+      "at": "Chikkamagaluru",
+      "km": 75.2,
+      "lat": 12.92,
+      "lon": 75.56
+    },
+    {
+      "pincode": "577215",
+      "office": "Hodikere S.O",
+      "district": "DAVANGERE",
+      "at": "Mandya",
+      "km": 171.2,
+      "lat": 12.5824167,
+      "lon": 76.9089167
+    },
+    {
+      "pincode": "577217",
+      "office": "Honnali S.O",
+      "district": "DAVANGERE",
+      "at": "Shivamogga",
+      "km": 15,
+      "lat": 13.9223611,
+      "lon": 75.5736944
+    },
+    {
+      "pincode": "577218",
+      "office": "Mallapura B.O",
+      "district": "DAVANGERE",
+      "at": "Shivamogga",
+      "km": 18.2,
+      "lat": 14.23,
+      "lon": 75.27
+    },
+    {
+      "pincode": "577223",
+      "office": "Kenchikoppa B.O",
+      "district": "DAVANGERE",
+      "at": "Shivamogga",
+      "km": 64.4,
+      "lat": 14.54,
+      "lon": 74.97
+    },
+    {
+      "pincode": "577225",
+      "office": "Saualanga S.O",
+      "district": "DAVANGERE",
+      "at": "Shivamogga",
+      "km": 12.1,
+      "lat": 13.9484167,
+      "lon": 75.5807778
+    },
+    {
+      "pincode": "577401",
+      "office": "Khandika B.O",
+      "district": "SHIVAMOGGA",
+      "at": "Davanagere",
+      "km": 16.3,
+      "lat": 14.14,
+      "lon": 75.96
+    },
+    {
+      "pincode": "577416",
+      "office": "Harnahalli S.O",
+      "district": "SHIVAMOGGA",
+      "at": "Vijayanagara",
+      "km": 71.6,
+      "lat": 14.7871944,
+      "lon": 75.9881111
+    },
+    {
+      "pincode": "577453",
+      "office": "Avinahalli S.O",
+      "district": "SHIVAMOGGA",
+      "at": "Bengaluru Urban",
+      "km": 182.8,
+      "lat": 13.14,
+      "lon": 77.42
+    },
+    {
+      "pincode": "577502",
+      "office": "Jayachamarajendra Extn. S.O",
+      "district": "CHITRADURGA",
+      "at": "Davanagere",
+      "km": 24.1,
+      "lat": 14.464968,
+      "lon": 75.915839
+    },
+    {
+      "pincode": "577502",
+      "office": "Madanayakanahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 111.1,
+      "lat": 13.061868,
+      "lon": 77.484087
+    },
+    {
+      "pincode": "577502",
+      "office": "Rayanahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Mysuru",
+      "km": 133.9,
+      "lat": 12.365582,
+      "lon": 76.376751
+    },
+    {
+      "pincode": "577511",
+      "office": "Kodihally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 131.9,
+      "lat": 12.961123,
+      "lon": 77.647247
+    },
+    {
+      "pincode": "577511",
+      "office": "T. Nagenahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 113.5,
+      "lat": 13.130886,
+      "lon": 77.574121
+    },
+    {
+      "pincode": "577513",
+      "office": "Pallaghatta B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 202.8,
+      "lat": 12.950571,
+      "lon": 77.644517
+    },
+    {
+      "pincode": "577513",
+      "office": "Siddainakote B.O",
+      "district": "DAVANGERE",
+      "at": "Chikkamagaluru",
+      "km": 69.2,
+      "lat": 13.48705,
+      "lon": 75.29825
+    },
+    {
+      "pincode": "577514",
+      "office": "Gopanahalu B.O",
+      "district": "DAVANGERE",
+      "at": "Mandya",
+      "km": 186.3,
+      "lat": 12.461107,
+      "lon": 76.972947
+    },
+    {
+      "pincode": "577516",
+      "office": "Kadrinayakanahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Kolar",
+      "km": 223,
+      "lat": 13.090012,
+      "lon": 77.97672
+    },
+    {
+      "pincode": "577517",
+      "office": "Hunsekatte B.O",
+      "district": "CHITRADURGA",
+      "at": "Dakshina Kannada",
+      "km": 126.4,
+      "lat": 12.974031,
+      "lon": 75.277058
+    },
+    {
+      "pincode": "577518",
+      "office": "Bndurga S.O",
+      "district": "CHITRADURGA",
+      "at": "Davanagere",
+      "km": 23.8,
+      "lat": 14.4688889,
+      "lon": 75.9197778
+    },
+    {
+      "pincode": "577518",
+      "office": "Hirekandawadi B.O",
+      "district": "CHITRADURGA",
+      "at": "Davanagere",
+      "km": 30.9,
+      "lat": 14.51475,
+      "lon": 75.86435
+    },
+    {
+      "pincode": "577518",
+      "office": "Taralabalu Circle B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 123,
+      "lat": 13.016906,
+      "lon": 77.587764
+    },
+    {
+      "pincode": "577521",
+      "office": "Bidarakere S.O",
+      "district": "DAVANGERE",
+      "at": "Chitradurga",
+      "km": 21.9,
+      "lat": 14.2215833,
+      "lon": 76.3974167
+    },
+    {
+      "pincode": "577521",
+      "office": "Kattigehally B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 191.5,
+      "lat": 13.121561,
+      "lon": 77.621189
+    },
+    {
+      "pincode": "577522",
+      "office": "Hottappanahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Vijayanagara",
+      "km": 40.7,
+      "lat": 14.780986,
+      "lon": 75.986961
+    },
+    {
+      "pincode": "577522",
+      "office": "Yadalaghatta B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru North",
+      "km": 124.4,
+      "lat": 13.301152,
+      "lon": 77.802362
+    },
+    {
+      "pincode": "577525",
+      "office": "Ballur B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 227.4,
+      "lat": 12.754579,
+      "lon": 77.787016
+    },
+    {
+      "pincode": "577526",
+      "office": "Gilikenahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 129.9,
+      "lat": 12.900435,
+      "lon": 77.571222
+    },
+    {
+      "pincode": "577527",
+      "office": "Gattihosahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 122.7,
+      "lat": 12.999002,
+      "lon": 77.569308
+    },
+    {
+      "pincode": "577528",
+      "office": "Hucchavvanahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Mysuru",
+      "km": 217.9,
+      "lat": 12.035811,
+      "lon": 76.808662
+    },
+    {
+      "pincode": "577528",
+      "office": "Kenchanahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 187.9,
+      "lat": 13.11916,
+      "lon": 77.581923
+    },
+    {
+      "pincode": "577530",
+      "office": "Gulladahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 193.2,
+      "lat": 12.957797,
+      "lon": 77.546178
+    },
+    {
+      "pincode": "577531",
+      "office": "Kalkere B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 128.7,
+      "lat": 13.033493,
+      "lon": 77.673888
+    },
+    {
+      "pincode": "577531",
+      "office": "Kunigali B.O",
+      "district": "CHITRADURGA",
+      "at": "Tumakuru",
+      "km": 83.2,
+      "lat": 13.025913,
+      "lon": 77.044891
+    },
+    {
+      "pincode": "577534",
+      "office": "Huchhavvanahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 208.2,
+      "lat": 12.906684,
+      "lon": 77.675701
+    },
+    {
+      "pincode": "577535",
+      "office": "Byrapura B.O",
+      "district": "CHITRADURGA",
+      "at": "Hassan",
+      "km": 74.5,
+      "lat": 12.903343,
+      "lon": 76.383986
+    },
+    {
+      "pincode": "577535",
+      "office": "Chikkerahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru South",
+      "km": 120.5,
+      "lat": 12.707225,
+      "lon": 77.164337
+    },
+    {
+      "pincode": "577535",
+      "office": "Chikkobanahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 119.2,
+      "lat": 13.183408,
+      "lon": 77.679381
+    },
+    {
+      "pincode": "577535",
+      "office": "Hangal B.O",
+      "district": "CHITRADURGA",
+      "at": "Haveri",
+      "km": 121.2,
+      "lat": 14.762143,
+      "lon": 75.063953
+    },
+    {
+      "pincode": "577535",
+      "office": "Tumakurulahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru North",
+      "km": 91.1,
+      "lat": 13.157947,
+      "lon": 77.326033
+    },
+    {
+      "pincode": "577536",
+      "office": "Abbaiahnahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 130.1,
+      "lat": 12.991262,
+      "lon": 77.652072
+    },
+    {
+      "pincode": "577536",
+      "office": "Nelagathanahatti B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 114.9,
+      "lat": 13.031569,
+      "lon": 77.503673
+    },
+    {
+      "pincode": "577541",
+      "office": "Alagawadi B.O",
+      "district": "CHITRADURGA",
+      "at": "Belagavi",
+      "km": 245.3,
+      "lat": 16.469927,
+      "lon": 74.934244
+    },
+    {
+      "pincode": "577543",
+      "office": "Chikkammanahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Hassan",
+      "km": 21,
+      "lat": 13.408027,
+      "lon": 76.238135
+    },
+    {
+      "pincode": "577543",
+      "office": "Kodihally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 131.9,
+      "lat": 12.961123,
+      "lon": 77.647247
+    },
+    {
+      "pincode": "577546",
+      "office": "Byadarahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 125.6,
+      "lat": 12.997963,
+      "lon": 77.602773
+    },
+    {
+      "pincode": "577553",
+      "office": "Medegenaikere B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 177.3,
+      "lat": 13.062829,
+      "lon": 77.44
+    },
+    {
+      "pincode": "577556",
+      "office": "Hebbal B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 193.7,
+      "lat": 13.03577,
+      "lon": 77.597022
+    },
+    {
+      "pincode": "577556",
+      "office": "Nerligi B.O",
+      "district": "DAVANGERE",
+      "at": "Haveri",
+      "km": 61.4,
+      "lat": 14.878345,
+      "lon": 75.255198
+    },
+    {
+      "pincode": "577556",
+      "office": "Nirthadi B.O",
+      "district": "DAVANGERE",
+      "at": "Haveri",
+      "km": 61.4,
+      "lat": 14.878345,
+      "lon": 75.255198
+    },
+    {
+      "pincode": "577557",
+      "office": "Amruthapura B.O",
+      "district": "CHITRADURGA",
+      "at": "Chikkamagaluru",
+      "km": 23.5,
+      "lat": 13.742798,
+      "lon": 75.88471
+    },
+    {
+      "pincode": "577557",
+      "office": "H.D.Pura S.O",
+      "district": "CHITRADURGA",
+      "at": "Davanagere",
+      "km": 23.8,
+      "lat": 14.4688889,
+      "lon": 75.9197778
+    },
+    {
+      "pincode": "577558",
+      "office": "Talavatti B.O",
+      "district": "CHITRADURGA",
+      "at": "Chamarajanagar",
+      "km": 209.9,
+      "lat": 11.781869,
+      "lon": 77.037857
+    },
+    {
+      "pincode": "577589",
+      "office": "Kenchenahalli B.O",
+      "district": "DAVANGERE",
+      "at": "Bengaluru Urban",
+      "km": 188.2,
+      "lat": 13.11905,
+      "lon": 77.585225
+    },
+    {
+      "pincode": "577596",
+      "office": "Kanajanahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Mandya",
+      "km": 114.5,
+      "lat": 12.558459,
+      "lon": 76.587833
+    },
+    {
+      "pincode": "577597",
+      "office": "Kerehosahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Chikkamagaluru",
+      "km": 29.2,
+      "lat": 13.708126,
+      "lon": 75.84468
+    },
+    {
+      "pincode": "577598",
+      "office": "Halmadenahalli B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 154.7,
+      "lat": 12.717849,
+      "lon": 77.708722
+    },
+    {
+      "pincode": "577598",
+      "office": "Kasavanahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 138.1,
+      "lat": 12.906684,
+      "lon": 77.675701
+    },
+    {
+      "pincode": "577599",
+      "office": "Beeranahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Shivamogga",
+      "km": 38.7,
+      "lat": 13.95421,
+      "lon": 75.672936
+    },
+    {
+      "pincode": "577599",
+      "office": "Ganaikanahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru North",
+      "km": 128.2,
+      "lat": 13.134586,
+      "lon": 77.745566
+    },
+    {
+      "pincode": "577599",
+      "office": "Myaklurahally B.O",
+      "district": "CHITRADURGA",
+      "at": "Bengaluru Urban",
+      "km": 138.5,
+      "lat": 12.96715,
+      "lon": 77.733799
+    },
+    {
+      "pincode": "577601",
+      "office": "Amaravathi B.O",
+      "district": "DAVANGERE",
+      "at": "Gadag",
+      "km": 70.3,
+      "lat": 15.271589,
+      "lon": 75.783276
+    },
+    {
+      "pincode": "577601",
+      "office": "Guttur B.O",
+      "district": "DAVANGERE",
+      "at": "Koppal",
+      "km": 96.6,
+      "lat": 15.579181,
+      "lon": 76.137794
+    },
+    {
+      "pincode": "581346",
+      "office": "Malgi S.O",
+      "district": "UTTARA KANNADA",
+      "at": "Gadag",
+      "km": 70.1,
+      "lat": 15.42,
+      "lon": 75.63
+    },
+    {
+      "pincode": "581363",
+      "office": "Ambikanagar S.O",
+      "district": "UTTARA KANNADA",
+      "at": "Belagavi",
+      "km": 21.8,
+      "lat": 15.71,
+      "lon": 74.39
+    },
+    {
+      "pincode": "581411",
+      "office": "Tibetan Colony S.O",
+      "district": "UTTARA KANNADA",
+      "at": "Gadag",
+      "km": 70.1,
+      "lat": 15.42,
+      "lon": 75.63
+    },
+    {
+      "pincode": "583113",
+      "office": "H Veerapura B.O",
+      "district": "BALLARI",
+      "at": "Raichur",
+      "km": 23.9,
+      "lat": 15.808539,
+      "lon": 76.706342
+    },
+    {
+      "pincode": "583124",
+      "office": "Chikkakeriyaginahalli",
+      "district": "BALLARI",
+      "at": "Tumakuru",
+      "km": 159.3,
+      "lat": 13.41854,
+      "lon": 76.619791
+    },
+    {
+      "pincode": "583129",
+      "office": "Suggenahalli B.O",
+      "district": "BALLARI",
+      "at": "Raichur",
+      "km": 31.2,
+      "lat": 15.725277,
+      "lon": 76.549563
+    },
+    {
+      "pincode": "583131",
+      "office": "Harapanahalli Joshi Street S.O",
+      "district": "BALLARI",
+      "at": "Vijayanagara",
+      "km": 45.2,
+      "lat": 14.7932665,
+      "lon": 75.9902778
+    },
+    {
+      "pincode": "583155",
+      "office": "Kolur S.O",
+      "district": "BALLARI",
+      "at": "Raichur",
+      "km": 30.5,
+      "lat": 15.9723101,
+      "lon": 76.7588981
+    },
+    {
+      "pincode": "583212",
+      "office": "H B Halli Town S.O",
+      "district": "BALLARI",
+      "at": "Vijayanagara",
+      "km": 18.7,
+      "lat": 15.0428259,
+      "lon": 76.1988889
+    },
+    {
+      "pincode": "583284",
+      "office": "Mudhol S.O",
+      "district": "KOPPAL",
+      "at": "Gadag",
+      "km": 19.4,
+      "lat": 15.4328056,
+      "lon": 75.6361389
+    },
+    {
+      "pincode": "583286",
+      "office": "Siddapura SO",
+      "district": "KOPPAL",
+      "at": "Bengaluru Urban",
+      "km": 293.7,
+      "lat": 12.96935,
+      "lon": 77.73555
+    },
+    {
+      "pincode": "584128",
+      "office": "Sindhanur S.O",
+      "district": "RAICHUR",
+      "at": "Chitradurga",
+      "km": 86.3,
+      "lat": 14.7684167,
+      "lon": 76.7557222
+    },
+    {
+      "pincode": "585202",
+      "office": "Babalad B.O",
+      "district": "YADGIR",
+      "at": "Kalaburagi",
+      "km": 64.7,
+      "lat": 17.5,
+      "lon": 76.86
+    },
+    {
+      "pincode": "585210",
+      "office": "Madkol B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 31.7,
+      "lat": 16.59,
+      "lon": 77.42
+    },
+    {
+      "pincode": "585216",
+      "office": "Chincholi B.O",
+      "district": "YADGIR",
+      "at": "Kalaburagi",
+      "km": 93.4,
+      "lat": 17.63,
+      "lon": 76.43
+    },
+    {
+      "pincode": "585216",
+      "office": "Malagatti B.O",
+      "district": "YADGIR",
+      "at": "Kalaburagi",
+      "km": 21.4,
+      "lat": 17.12,
+      "lon": 76.97
+    },
+    {
+      "pincode": "585221",
+      "office": "Belgumpa B.O",
+      "district": "YADGIR",
+      "at": "Kalaburagi",
+      "km": 77.1,
+      "lat": 17.58,
+      "lon": 76.73
+    },
+    {
+      "pincode": "585224",
+      "office": "Jalibenchi B.O",
+      "district": "YADGIR",
+      "at": "Ballari",
+      "km": 125,
+      "lat": 15.243592,
+      "lon": 76.971467
+    },
+    {
+      "pincode": "585224",
+      "office": "Kavadimatti B.O",
+      "district": "YADGIR",
+      "at": "Vijayapura",
+      "km": 12.8,
+      "lat": 16.328086,
+      "lon": 76.172577
+    },
+    {
+      "pincode": "585236",
+      "office": "Arjunagi B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 29.6,
+      "lat": 16.6,
+      "lon": 77.16
+    },
+    {
+      "pincode": "585302",
+      "office": "Padsavalagi B.O",
+      "district": "KALABURAGI",
+      "at": "Bagalkote",
+      "km": 119.5,
+      "lat": 16.51,
+      "lon": 75.28
+    },
+    {
+      "pincode": "585302",
+      "office": "Thirth B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 36.7,
+      "lat": 16.38,
+      "lon": 76.44
+    },
+    {
+      "pincode": "585306",
+      "office": "Ainapur B.O",
+      "district": "KALABURAGI",
+      "at": "Belagavi",
+      "km": 143,
+      "lat": 16.674898,
+      "lon": 74.891646
+    },
+    {
+      "pincode": "585315",
+      "office": "Nandepalli B.O",
+      "district": "YADGIR",
+      "at": "Kalaburagi",
+      "km": 16.1,
+      "lat": 17.04,
+      "lon": 77.45
+    },
+    {
+      "pincode": "585317",
+      "office": "Gundagurthi B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 16.9,
+      "lat": 16.66,
+      "lon": 76.95
+    },
+    {
+      "pincode": "585319",
+      "office": "Chatnalli B.O",
+      "district": "YADGIR",
+      "at": "Bidar",
+      "km": 94.9,
+      "lat": 17.787883,
+      "lon": 77.430036
+    },
+    {
+      "pincode": "585320",
+      "office": "Chintanpalli B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 10.8,
+      "lat": 16.81,
+      "lon": 77.33
+    },
+    {
+      "pincode": "585325",
+      "office": "Hangarga K B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 27,
+      "lat": 16.48,
+      "lon": 76.56
+    },
+    {
+      "pincode": "585325",
+      "office": "Wadgera B.O",
+      "district": "KALABURAGI",
+      "at": "Yadgir",
+      "km": 27.2,
+      "lat": 16.59,
+      "lon": 77.1
+    },
+    {
+      "pincode": "585419",
+      "office": "Matala S.O",
+      "district": "BIDAR",
+      "at": "Ballari",
+      "km": 258.6,
+      "lat": 15.28591667,
+      "lon": 76.64408333
+    },
+    {
+      "pincode": "585444",
+      "office": "Nittur S.O",
+      "district": "BIDAR",
+      "at": "Tumakuru",
+      "km": 473.9,
+      "lat": 13.32188889,
+      "lon": 76.86052778
+    },
+    {
+      "pincode": "586113",
+      "office": "Nagaral B.O",
+      "district": "VIJAYAPURA",
+      "at": "Bagalkote",
+      "km": 28.9,
+      "lat": 16.342177,
+      "lon": 75.178615
+    },
+    {
+      "pincode": "586113",
+      "office": "Yakkundi B.O",
+      "district": "VIJAYAPURA",
+      "at": "Belagavi",
+      "km": 79.3,
+      "lat": 15.813524,
+      "lon": 75.042131
+    },
+    {
+      "pincode": "586170",
+      "office": "Jainapur B.O",
+      "district": "VIJAYAPURA",
+      "at": "Belagavi",
+      "km": 94.7,
+      "lat": 16.375568,
+      "lon": 74.547793
+    },
+    {
+      "pincode": "586170",
+      "office": "Mamadapur SO",
+      "district": "VIJAYAPURA",
+      "at": "Bagalkote",
+      "km": 11.1,
+      "lat": 16.535599,
+      "lon": 75.35566
+    },
+    {
+      "pincode": "586204",
+      "office": "Godihal B.O",
+      "district": "VIJAYAPURA",
+      "at": "Raichur",
+      "km": 109.7,
+      "lat": 16.034834,
+      "lon": 77.372638
+    },
+    {
+      "pincode": "586208",
+      "office": "Hunshyal B.O",
+      "district": "VIJAYAPURA",
+      "at": "Belagavi",
+      "km": 43,
+      "lat": 16.2964148,
+      "lon": 75.0551176
+    },
+    {
+      "pincode": "587111",
+      "office": "Chikhodlur B.O",
+      "district": "BAGALKOT",
+      "at": "Vijayanagara",
+      "km": 99.2,
+      "lat": 14.92,
+      "lon": 75.8165
+    },
+    {
+      "pincode": "587112",
+      "office": "Belgal B.O",
+      "district": "BAGALKOT",
+      "at": "Ballari",
+      "km": 103.9,
+      "lat": 15.1316,
+      "lon": 76.8382
+    },
+    {
+      "pincode": "587120",
+      "office": "Kamatgi S.O",
+      "district": "BAGALKOT",
+      "at": "Vijayapura",
+      "km": 12.7,
+      "lat": 16.6,
+      "lon": 75.61
+    },
+    {
+      "pincode": "587155",
+      "office": "Alur S.K. B.O",
+      "district": "BAGALKOT",
+      "at": "Dharwad",
+      "km": 31,
+      "lat": 15.5561,
+      "lon": 75.4921
+    },
+    {
+      "pincode": "591104",
+      "office": "Belvadi S.O",
+      "district": "BELAGAVI",
+      "at": "Chikkamagaluru",
+      "km": 264.1,
+      "lat": 13.17,
+      "lon": 75.59
+    },
+    {
+      "pincode": "591120",
+      "office": "Nandgad S.O",
+      "district": "BELAGAVI",
+      "at": "Uttara Kannada",
+      "km": 11.3,
+      "lat": 15.34,
+      "lon": 74.34
+    },
+    {
+      "pincode": "591213",
+      "office": "Kerur B.O",
+      "district": "BELAGAVI",
+      "at": "Vijayapura",
+      "km": 41.2,
+      "lat": 16.4656376,
+      "lon": 75.6503866
+    },
+    {
+      "pincode": "591248",
+      "office": "Artal B.O",
+      "district": "BELAGAVI",
+      "at": "Haveri",
+      "km": 59.5,
+      "lat": 15.013655,
+      "lon": 75.1131268
+    },
+    {
+      "pincode": "591301",
+      "office": "Londa S.O",
+      "district": "BELAGAVI",
+      "at": "Uttara Kannada",
+      "km": 18.1,
+      "lat": 15.28,
+      "lon": 74.31
+    },
+    {
+      "pincode": "591304",
+      "office": "Katgeri B.O",
+      "district": "BELAGAVI",
+      "at": "Bagalkote",
+      "km": 21.4,
+      "lat": 16.067477,
+      "lon": 75.6449678
+    }
+  ],
+  "karnataka_circle_offices_with_other_state": [
+    {
+      "office": "Hampi Power House B.O",
+      "pincode": "583221",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Kallahalli Rajapura B.O",
+      "pincode": "583203",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Sundarnagar B.O",
+      "pincode": "571232",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Kallenahalli BO",
+      "pincode": "577549",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Madoor BO",
+      "pincode": "575022",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Kullur BO",
+      "pincode": "571127",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Ubbalagandi B.O",
+      "pincode": "583152",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "SARKARI UTTNAHALLI",
+      "pincode": "570010",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "PERLA BAIPADY B.O",
+      "pincode": "574240",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "Rajarajeshwarinagar Parcel Processing Center",
+      "pincode": "560098",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "KANDANAKOVI",
+      "pincode": "577512",
+      "state": "NA",
+      "district": "NA"
+    },
+    {
+      "office": "PNDC Belagavi HO",
+      "pincode": "590100",
+      "state": "NA",
+      "district": "NA"
+    }
+  ],
+  "located_outside_karnataka_shapes": [
+    {
+      "office": "Kanvi Thimmalapura B.O",
+      "pincode": "583132",
+      "district": "BALLARI",
+      "lat": 15.3487767,
+      "lon": 15.3487767
+    },
+    {
+      "office": "Bijjur B.O",
+      "pincode": "586124",
+      "district": "VIJAYAPURA",
+      "lat": 15.9680086,
+      "lon": 74.1413056
+    },
+    {
+      "office": "Pangire (A) B.O",
+      "pincode": "591211",
+      "district": "BELAGAVI",
+      "lat": 16.4585738,
+      "lon": 74.0401923
+    },
+    {
+      "office": "Hirebaganal B.O",
+      "pincode": "583228",
+      "district": "KOPPAL",
+      "lat": 15.311601,
+      "lon": 15.311601
+    },
+    {
+      "office": "Peelali B.O",
+      "pincode": "577598",
+      "district": "CHITRADURGA",
+      "lat": 38.92109,
+      "lon": 22.425982
+    },
+    {
+      "office": "Vengalapura B.O",
+      "pincode": "577542",
+      "district": "CHITRADURGA",
+      "lat": 12.475247,
+      "lon": 78.578315
+    },
+    {
+      "office": "Mandalur B.O",
+      "pincode": "577556",
+      "district": "DAVANGERE",
+      "lat": 12.891908,
+      "lon": 80.077326
+    },
+    {
+      "office": "Mathi B.O",
+      "pincode": "577525",
+      "district": "DAVANGERE",
+      "lat": 32.220992,
+      "lon": 110.93238
+    },
+    {
+      "office": "Tarapathi BO",
+      "pincode": "576232",
+      "district": "UDUPI",
+      "lat": 13.8436218,
+      "lon": 74.6145352
+    },
+    {
+      "office": "H K P Road S.O",
+      "pincode": "560051",
+      "district": "BENGALURU URBAN",
+      "lat": 12.1553889,
+      "lon": 78.0118056
+    },
+    {
+      "office": "Richmond Town S.O",
+      "pincode": "560025",
+      "district": "BENGALURU URBAN",
+      "lat": 12.16325,
+      "lon": 78.0134167
+    },
+    {
+      "office": "Kamalnagar S.O",
+      "pincode": "585417",
+      "district": "BIDAR",
+      "lat": 24.11,
+      "lon": 91.49
+    },
+    {
+      "office": "Kulgod S.O",
+      "pincode": "591310",
+      "district": "BELAGAVI",
+      "lat": 16.3219172,
+      "lon": 74.0441136
+    },
+    {
+      "office": "Kalgi S.O",
+      "pincode": "585312",
+      "district": "KALABURAGI",
+      "lat": 17.21,
+      "lon": 77.9
+    },
+    {
+      "office": "Bilgi S.O (Uttara Kannada)",
+      "pincode": "581322",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Haliyal S.O",
+      "pincode": "581329",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Jagalbet S.O",
+      "pincode": "581129",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Yekkambi S.O",
+      "pincode": "581358",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Yantrapura Harihara S.O",
+      "pincode": "577601",
+      "district": "DAVANGERE",
+      "lat": 12.949509,
+      "lon": 100.89654
+    },
+    {
+      "office": "Dalasanur S.O",
+      "pincode": "563126",
+      "district": "KOLAR",
+      "lat": 13.16,
+      "lon": 78.9
+    },
+    {
+      "office": "Jog Falls S.O",
+      "pincode": "577435",
+      "district": "SHIVAMOGGA",
+      "lat": 14.13,
+      "lon": 74.48
+    },
+    {
+      "office": "Ammasandra S.O",
+      "pincode": "572211",
+      "district": "TUMAKURU",
+      "lat": 12.5676111,
+      "lon": 74.93975
+    },
+    {
+      "office": "Someswarapuram S.O",
+      "pincode": "572102",
+      "district": "TUMAKURU",
+      "lat": 12.5823333,
+      "lon": 74.3845
+    },
+    {
+      "office": "Kainkatti B.O",
+      "pincode": "587206",
+      "district": "BAGALKOT",
+      "lat": 75.53625,
+      "lon": 75.53625
+    },
+    {
+      "office": "Sankh B.O",
+      "pincode": "586205",
+      "district": "VIJAYAPURA",
+      "lat": 17.0707745,
+      "lon": 75.5011582
+    },
+    {
+      "office": "Balligeri B.O",
+      "pincode": "591212",
+      "district": "BELAGAVI",
+      "lat": 75.1427422,
+      "lon": 75.011198
+    },
+    {
+      "office": "Mewundi B.O",
+      "pincode": "582113",
+      "district": "GADAG",
+      "lat": 15.2686448,
+      "lon": 15.2686448
+    },
+    {
+      "office": "Wagingera B.O",
+      "pincode": "585224",
+      "district": "YADGIR",
+      "lat": 76.693244,
+      "lon": 16.511988
+    },
+    {
+      "office": "Kodani B.O",
+      "pincode": "581423",
+      "district": "UTTARA KANNADA",
+      "lat": 14.2331197,
+      "lon": 14.2331197
+    },
+    {
+      "office": "Bhahadurghatta B.O",
+      "pincode": "577519",
+      "district": "CHITRADURGA",
+      "lat": 26.948827,
+      "lon": 75.805967
+    },
+    {
+      "office": "Chowlihalli B.O",
+      "pincode": "577519",
+      "district": "CHITRADURGA",
+      "lat": 17.357796,
+      "lon": 78.471633
+    },
+    {
+      "office": "Muthugadur B.O",
+      "pincode": "577518",
+      "district": "CHITRADURGA",
+      "lat": 10.088088,
+      "lon": 76.314474
+    },
+    {
+      "office": "Honnur B.O",
+      "pincode": "577556",
+      "district": "DAVANGERE",
+      "lat": 14.908295,
+      "lon": 77.087512
+    },
+    {
+      "office": "Nanditavare B.O",
+      "pincode": "577601",
+      "district": "DAVANGERE",
+      "lat": 19.118797,
+      "lon": 72.845706
+    },
+    {
+      "office": "Anaburu B.O",
+      "pincode": "577528",
+      "district": "DAVANGERE",
+      "lat": 31.43982,
+      "lon": 150.536174
+    },
+    {
+      "office": "Kattepura B.O",
+      "pincode": "573130",
+      "district": "HASSAN",
+      "lat": 12.61,
+      "lon": 7605
+    },
+    {
+      "office": "Heche B.O",
+      "pincode": "577429",
+      "district": "SHIVAMOGGA",
+      "lat": 14.39,
+      "lon": 74.11
+    },
+    {
+      "office": "Sasalu B.O",
+      "pincode": "572122",
+      "district": "TUMAKURU",
+      "lat": 13.9877744,
+      "lon": 77.263547
+    },
+    {
+      "office": "Yelkur B.O",
+      "pincode": "572124",
+      "district": "TUMAKURU",
+      "lat": 13.8185045,
+      "lon": 77.4554412
+    },
+    {
+      "office": "Chikkahalli B.O",
+      "pincode": "572141",
+      "district": "TUMAKURU",
+      "lat": 14.3797371,
+      "lon": 77.1744828
+    },
+    {
+      "office": "Mundgod S.O",
+      "pincode": "581349",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Neggu S.O",
+      "pincode": "581450",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Belvai S.O",
+      "pincode": "574213",
+      "district": "DAKSHINA KANNADA",
+      "lat": 13.7,
+      "lon": 74.59
+    },
+    {
+      "office": "Bhadravathi Railway Stn S.O",
+      "pincode": "577301",
+      "district": "SHIVAMOGGA",
+      "lat": 13.8451944,
+      "lon": 77.6919167
+    },
+    {
+      "office": "Kempanahalli S.O",
+      "pincode": "572126",
+      "district": "TUMAKURU",
+      "lat": 13.9543056,
+      "lon": 77.1019167
+    },
+    {
+      "office": "Northren Extension S.O",
+      "pincode": "572106",
+      "district": "TUMAKURU",
+      "lat": 12.5682222,
+      "lon": 74.3839167
+    },
+    {
+      "office": "Tumakuru City S.O",
+      "pincode": "572101",
+      "district": "TUMAKURU",
+      "lat": 12.5824167,
+      "lon": 74.9339722
+    },
+    {
+      "office": "Shelgi B.O",
+      "pincode": "585224",
+      "district": "YADGIR",
+      "lat": 17.693639,
+      "lon": 75.931808
+    },
+    {
+      "office": "Sugur B.O",
+      "pincode": "585224",
+      "district": "YADGIR",
+      "lat": 76.761052,
+      "lon": 16.521689
+    },
+    {
+      "office": "TOTLOOR BO",
+      "pincode": "585315",
+      "district": "YADGIR",
+      "lat": 54.6,
+      "lon": 52.6
+    },
+    {
+      "office": "Ramapur",
+      "pincode": "581346",
+      "district": "UTTARA KANNADA",
+      "lat": 14.81,
+      "lon": 77.002
+    },
+    {
+      "office": "Hanumanthanahally B.O",
+      "pincode": "577529",
+      "district": "CHITRADURGA",
+      "lat": 25.591017,
+      "lon": 85.160342
+    },
+    {
+      "office": "Durgavara B.O",
+      "pincode": "577537",
+      "district": "CHITRADURGA",
+      "lat": 26.851797,
+      "lon": 75.786223
+    },
+    {
+      "office": "Bharamapuri Extension B.O",
+      "pincode": "577601",
+      "district": "DAVANGERE",
+      "lat": 28.680998,
+      "lon": 77.419096
+    },
+    {
+      "office": "Nalkunda  B.O",
+      "pincode": "577534",
+      "district": "DAVANGERE",
+      "lat": 17.403869,
+      "lon": 78.544803
+    },
+    {
+      "office": "Hodavada B.O",
+      "pincode": "571214",
+      "district": "KODAGU",
+      "lat": 75.7055453,
+      "lon": 75.7604662
+    },
+    {
+      "office": "Gundlapalya BO",
+      "pincode": "563139",
+      "district": "KOLAR",
+      "lat": 12.8871367,
+      "lon": 18.0869699
+    },
+    {
+      "office": "Kodi BO",
+      "pincode": "576217",
+      "district": "UDUPI",
+      "lat": 13.6121984,
+      "lon": 74.6717438
+    },
+    {
+      "office": "Kalaburagi HCB S.O",
+      "pincode": "585107",
+      "district": "KALABURAGI",
+      "lat": 17.6781111,
+      "lon": 83.1925161
+    },
+    {
+      "office": "Shorapur Town S.O",
+      "pincode": "585224",
+      "district": "YADGIR",
+      "lat": 54.2,
+      "lon": 54.1
+    },
+    {
+      "office": "Yadgiri Town S.O",
+      "pincode": "585201",
+      "district": "YADGIR",
+      "lat": 17.4,
+      "lon": 76.21
+    },
+    {
+      "office": "Idgundi S.O",
+      "pincode": "581337",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Ramnagar S.O (Uttara Kannada)",
+      "pincode": "581453",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Chitradurga  Collegeroad S.O",
+      "pincode": "577501",
+      "district": "CHITRADURGA",
+      "lat": 12.345,
+      "lon": 74.67
+    },
+    {
+      "office": "Sks Nagar Davanagere S.O",
+      "pincode": "577005",
+      "district": "DAVANGERE",
+      "lat": 40.465292,
+      "lon": 74.265201
+    },
+    {
+      "office": "Mahadeshwara Malai S.O",
+      "pincode": "571490",
+      "district": "CHAMARAJANAGARA",
+      "lat": 12.06019444,
+      "lon": 77.98725
+    },
+    {
+      "office": "Nitte S.O",
+      "pincode": "574110",
+      "district": "UDUPI",
+      "lat": 13.11,
+      "lon": 74.55
+    },
+    {
+      "office": "Mundaje S.O",
+      "pincode": "574228",
+      "district": "DAKSHINA KANNADA",
+      "lat": 12.46,
+      "lon": 75.13
+    },
+    {
+      "office": "Hebbur S.O",
+      "pincode": "572120",
+      "district": "TUMAKURU",
+      "lat": 12.5961389,
+      "lon": 74.5366944
+    },
+    {
+      "office": "Channapatna B.O",
+      "pincode": "583113",
+      "district": "BALLARI",
+      "lat": 15.424751,
+      "lon": 15.424751
+    },
+    {
+      "office": "Musuvinalli Kalahalli B.O",
+      "pincode": "583220",
+      "district": "VIJAYNAGAR",
+      "lat": 14.90178,
+      "lon": 14.90178
+    },
+    {
+      "office": "Rampura B.O",
+      "pincode": "583134",
+      "district": "VIJAYNAGAR",
+      "lat": 14.9135334,
+      "lon": 14.9135334
+    },
+    {
+      "office": "Tugaon (C) Katti B.O",
+      "pincode": "585414",
+      "district": "BIDAR",
+      "lat": 17.6087,
+      "lon": 76.197
+    },
+    {
+      "office": "Kabbenur B.O",
+      "pincode": "581201",
+      "district": "DHARWAD",
+      "lat": 15.6373679,
+      "lon": 15.6373679
+    },
+    {
+      "office": "Jamaga J B.O",
+      "pincode": "585302",
+      "district": "KALABURAGI",
+      "lat": 17.52,
+      "lon": 76.28
+    },
+    {
+      "office": "Matki B.O",
+      "pincode": "585302",
+      "district": "KALABURAGI",
+      "lat": 17.63,
+      "lon": 77.51
+    },
+    {
+      "office": "Adigon B.O",
+      "pincode": "581319",
+      "district": "UTTARA KANNADA",
+      "lat": 14.58031,
+      "lon": 14.58031
+    },
+    {
+      "office": "Masur B.O",
+      "pincode": "581330",
+      "district": "UTTARA KANNADA",
+      "lat": 14.4751751,
+      "lon": 14.4751751
+    },
+    {
+      "office": "R.H. Colony B.O",
+      "pincode": "584143",
+      "district": "RAICHUR",
+      "lat": 15.82,
+      "lon": 73.8
+    },
+    {
+      "office": "Alkod B.O",
+      "pincode": "584129",
+      "district": "RAICHUR",
+      "lat": 16.221739,
+      "lon": 16.221739
+    },
+    {
+      "office": "Arnakatte B.O",
+      "pincode": "577511",
+      "district": "CHITRADURGA",
+      "lat": 76.616053,
+      "lon": 13.9438289
+    },
+    {
+      "office": "Bharampura B.O",
+      "pincode": "577558",
+      "district": "CHITRADURGA",
+      "lat": 13.045197,
+      "lon": 80.183728
+    },
+    {
+      "office": "Isamudra B.O",
+      "pincode": "577519",
+      "district": "CHITRADURGA",
+      "lat": 12.979424,
+      "lon": 80.26136
+    },
+    {
+      "office": "Kolahalu B.O",
+      "pincode": "577519",
+      "district": "CHITRADURGA",
+      "lat": 14.148264,
+      "lon": 79.843188
+    },
+    {
+      "office": "B.G.Kere B.O",
+      "pincode": "577529",
+      "district": "CHITRADURGA",
+      "lat": 51.154541,
+      "lon": 3.594837
+    },
+    {
+      "office": "Buddanahatty B.O",
+      "pincode": "577543",
+      "district": "CHITRADURGA",
+      "lat": 52.699568,
+      "lon": 8.811923
+    },
+    {
+      "office": "Gonuru B.O",
+      "pincode": "577517",
+      "district": "CHITRADURGA",
+      "lat": 44.972014,
+      "lon": 84.028392
+    },
+    {
+      "office": "Naraganahalli B.O",
+      "pincode": "577534",
+      "district": "DAVANGERE",
+      "lat": 13.781249,
+      "lon": 77.463483
+    },
+    {
+      "office": "Kanur B.O",
+      "pincode": "571216",
+      "district": "KODAGU",
+      "lat": 75.9367624,
+      "lon": 75.9367624
+    },
+    {
+      "office": "Hebbige B.O",
+      "pincode": "577452",
+      "district": "SHIVAMOGGA",
+      "lat": 1395,
+      "lon": 74.86
+    },
+    {
+      "office": "Virupasamudra B.O",
+      "pincode": "561202",
+      "district": "TUMAKURU",
+      "lat": 14.0134301,
+      "lon": 77.0970651
+    },
+    {
+      "office": "Lokapur S.O",
+      "pincode": "587122",
+      "district": "BAGALKOT",
+      "lat": 16.9,
+      "lon": 75.21
+    },
+    {
+      "office": "Aminalli S.O",
+      "pincode": "581315",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Castlerock S.O",
+      "pincode": "581121",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Heggarni S.O",
+      "pincode": "581331",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Kirwatti S.O",
+      "pincode": "581412",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Kumbarwada S.O",
+      "pincode": "581187",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Hemavathinagar S.O",
+      "pincode": "573202",
+      "district": "HASSAN",
+      "lat": 12.5686111,
+      "lon": 64.3836389
+    },
+    {
+      "office": "Gopala Extension S.O",
+      "pincode": "577205",
+      "district": "SHIVAMOGGA",
+      "lat": 13.9302778,
+      "lon": 74.5472222
+    },
+    {
+      "office": "Amruthur S.O",
+      "pincode": "572111",
+      "district": "TUMAKURU",
+      "lat": 12.56825,
+      "lon": 74.3836389
+    },
+    {
+      "office": "Kuvempunagara S.O",
+      "pincode": "572103",
+      "district": "TUMAKURU",
+      "lat": 12.9009444,
+      "lon": 74.0173056
+    },
+    {
+      "office": "Kyathasandra S.O",
+      "pincode": "572104",
+      "district": "TUMAKURU",
+      "lat": 12.5731111,
+      "lon": 74.88975
+    },
+    {
+      "office": "Kalingere B.O",
+      "pincode": "583128",
+      "district": "BALLARI",
+      "lat": 14.9452818,
+      "lon": 14.9427067
+    },
+    {
+      "office": "Aliabad B.O",
+      "pincode": "585404",
+      "district": "BIDAR",
+      "lat": 17.6258,
+      "lon": 78.5955
+    },
+    {
+      "office": "Balaganur B.O",
+      "pincode": "582102",
+      "district": "GADAG",
+      "lat": 15.5877311,
+      "lon": 15.5877311
+    },
+    {
+      "office": "Bhartesh Gurukul B.O",
+      "pincode": "591305",
+      "district": "BELAGAVI",
+      "lat": 16.3034929,
+      "lon": 74.1093676
+    },
+    {
+      "office": "Munyal B.O",
+      "pincode": "591312",
+      "district": "BELAGAVI",
+      "lat": 16.3233589,
+      "lon": 74.0313276
+    },
+    {
+      "office": "Bichal B.O",
+      "pincode": "584140",
+      "district": "RAICHUR",
+      "lat": 15.95,
+      "lon": 77.32
+    },
+    {
+      "office": "Konguvalli B.O",
+      "pincode": "577515",
+      "district": "CHITRADURGA",
+      "lat": 11.460038,
+      "lon": 78.5683
+    },
+    {
+      "office": "Dummi B.O",
+      "pincode": "577531",
+      "district": "CHITRADURGA",
+      "lat": 36.157169,
+      "lon": 90.289984
+    },
+    {
+      "office": "Gudahal B.O",
+      "pincode": "577512",
+      "district": "DAVANGERE",
+      "lat": 26.031887,
+      "lon": 80.191448
+    },
+    {
+      "office": "Tumbigre B.O",
+      "pincode": "577512",
+      "district": "DAVANGERE",
+      "lat": 40.739599,
+      "lon": 73.988365
+    },
+    {
+      "office": "Helekallu B.O",
+      "pincode": "577553",
+      "district": "DAVANGERE",
+      "lat": 20.242068,
+      "lon": 155.88505
+    },
+    {
+      "office": "Hlebathi B.O",
+      "pincode": "577566",
+      "district": "DAVANGERE",
+      "lat": 26.315007,
+      "lon": 28.418465
+    },
+    {
+      "office": "Sarathi B.O",
+      "pincode": "577601",
+      "district": "DAVANGERE",
+      "lat": 17.478015,
+      "lon": 78.567216
+    },
+    {
+      "office": "Sasaravalli B.O",
+      "pincode": "577401",
+      "district": "SHIVAMOGGA",
+      "lat": 14.16,
+      "lon": 74.34
+    },
+    {
+      "office": "Mulkunte B.O",
+      "pincode": "572122",
+      "district": "TUMAKURU",
+      "lat": 13.9779889,
+      "lon": 77.5445656
+    },
+    {
+      "office": "Brahamasandra B.O",
+      "pincode": "572125",
+      "district": "TUMAKURU",
+      "lat": 13.8464654,
+      "lon": 77.6445445
+    },
+    {
+      "office": "Mahatma Gandhi Road S.O",
+      "pincode": "560001",
+      "district": "BENGALURU URBAN",
+      "lat": 12.1610278,
+      "lon": 78.0002222
+    },
+    {
+      "office": "Joida S.O",
+      "pincode": "581186",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Siddapur S.O",
+      "pincode": "581355",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Tergaon S.O",
+      "pincode": "581356",
+      "district": "UTTARA KANNADA",
+      "lat": 12.6155,
+      "lon": 74.8345
+    },
+    {
+      "office": "Rajaramnagar Colony  S.O",
+      "pincode": "577601",
+      "district": "DAVANGERE",
+      "lat": 17.068412,
+      "lon": 74.28762
+    },
+    {
+      "office": "Bhadravathi Old Town S.O",
+      "pincode": "577301",
+      "district": "SHIVAMOGGA",
+      "lat": 13.8421667,
+      "lon": 77.7028611
+    },
+    {
+      "office": "Gubbi S.O",
+      "pincode": "572216",
+      "district": "TUMAKURU",
+      "lat": 12.5823333,
+      "lon": 74.93975
+    }
+  ],
+  "india_post_districts_not_on_map": [],
+  "pins_with_no_placed_office": [
+    "560033",
+    "560051",
+    "560071",
+    "562166",
+    "571202",
+    "577009",
+    "581121",
+    "581129",
+    "581186",
+    "581187",
+    "581315",
+    "581322",
+    "581329",
+    "581331",
+    "581337",
+    "581346",
+    "581355",
+    "581356",
+    "581358",
+    "581363",
+    "581411",
+    "581412",
+    "581450",
+    "581453",
+    "583286",
+    "585107",
+    "585417",
+    "585419",
+    "585444"
+  ],
+  "district_name_pairs": {
+    "BENGALURU URBAN → Bengaluru Urban": 258,
+    "BENGALURU RURAL → Bengaluru Urban": 4,
+    "BENGALURU RURAL → Bengaluru North": 123,
+    "BENGALURU URBAN → Bengaluru North": 4,
+    "RAMANAGARA → Bengaluru South": 179,
+    "RAMANAGARA → Mandya": 2,
+    "TUMAKURU → Tumakuru": 524,
+    "CHIKKABALLAPURA → Chikkaballapura": 188,
+    "KOLAR → Kolar": 220,
+    "CHIKKABALLAPURA → Kolar": 1,
+    "MYSURU → Mysuru": 87,
+    "CHAMARAJANAGARA → Chamarajanagar": 22,
+    "KODAGU → Kodagu": 210,
+    "MANDYA → Mandya": 53,
+    "MANDYA → Mysuru": 3,
+    "TUMAKURU → Bengaluru North": 2,
+    "TUMAKURU → Hassan": 5,
+    "TUMAKURU → Chikkaballapura": 5,
+    "TUMAKURU → Bengaluru South": 1,
+    "TUMAKURU → Chikkamagaluru": 1,
+    "HASSAN → Hassan": 408,
+    "HASSAN → Chikkamagaluru": 2,
+    "HASSAN → Kodagu": 1,
+    "HASSAN → Mandya": 1,
+    "UDUPI → Udupi": 325,
+    "DAKSHINA KANNADA → Dakshina Kannada": 464,
+    "KODAGU → Dakshina Kannada": 3,
+    "UDUPI → Uttara Kannada": 1,
+    "DAVANGERE → Davanagere": 209,
+    "CHIKKAMAGALURU → Chikkamagaluru": 300,
+    "SHIVAMOGGA → Shivamogga": 339,
+    "CHIKKAMAGALURU → Shivamogga": 1,
+    "DAVANGERE → Chikkamagaluru": 1,
+    "SHIVAMOGGA → Chikkamagaluru": 2,
+    "SHIVAMOGGA → Davanagere": 2,
+    "SHIVAMOGGA → Haveri": 2,
+    "SHIVAMOGGA → Uttara Kannada": 1,
+    "CHITRADURGA → Chitradurga": 266,
+    "DAVANGERE → Chitradurga": 1,
+    "CHITRADURGA → Tumakuru": 1,
+    "DHARWAD → Dharwad": 205,
+    "DHARWAD → Haveri": 1,
+    "HAVERI → Haveri": 256,
+    "DHARWAD → Belagavi": 1,
+    "UTTARA KANNADA → Uttara Kannada": 260,
+    "GADAG → Gadag": 165,
+    "BALLARI → Ballari": 190,
+    "BALLARI → Koppal": 1,
+    "VIJAYNAGAR → Vijayanagara": 229,
+    "VIJAYNAGAR → Ballari": 9,
+    "BALLARI → Vijayanagara": 4,
+    "KOPPAL → Koppal": 217,
+    "RAICHUR → Raichur": 286,
+    "KALABURAGI → Kalaburagi": 404,
+    "YADGIR → Yadgir": 183,
+    "KALABURAGI → Vijayapura": 3,
+    "YADGIR → Kalaburagi": 3,
+    "YADGIR → Vijayapura": 1,
+    "KALABURAGI → null": 1,
+    "KALABURAGI → Yadgir": 5,
+    "BIDAR → Bidar": 34,
+    "KALABURAGI → Bidar": 2,
+    "BIDAR → Kalaburagi": 1,
+    "VIJAYAPURA → Vijayapura": 379,
+    "VIJAYAPURA → Kalaburagi": 1,
+    "BAGALKOT → Bagalkote": 323,
+    "VIJAYAPURA → Bagalkote": 2,
+    "BAGALKOT → Koppal": 1,
+    "BELAGAVI → Belagavi": 702,
+    "BELAGAVI → Dharwad": 1,
+    "BELAGAVI → null": 1,
+    "BELAGAVI → Bagalkote": 1
+  }
+}

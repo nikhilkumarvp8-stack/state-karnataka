@@ -18,6 +18,7 @@ Democracy works better when you know who represents you.
 - 🗳️ **Your MLA and MP** in the panel: name, party, margin, runner-up and when they were elected (including by-elections), from the **Election Commission of India**, with the source link and date on every result
 - 🏛️ **Assembly | Lok Sabha switch**: a second map of the **28 Lok Sabha constituencies**, coloured by each MP's party, with the MP's result and clickable lists of the assembly constituencies inside each seat; every seat has its own link, e.g. [`/explore/lok-sabha/bangalore-central`](https://state-karnataka.vercel.app/explore/lok-sabha/bangalore-central)
 - 🎨 **Party colours** on the map for each seat's current MLA, with a legend of seats held (counted from the data), tested for colour blindness, and a **Colours off** switch
+- 📮 **Search by PIN code**: type a 6-digit PIN to see its likely constituencies, from India Post's official directory (a PIN can cover more than one)
 - 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
 - 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
 - ⌨️ **Works with a keyboard and screen readers** (see [Accessibility](#accessibility))
@@ -28,7 +29,6 @@ Democracy works better when you know who represents you.
 
 **Roadmap — coming next**
 
-- [ ] Search by **PIN code**
 - [ ] **Kannada and English** versions of the whole site
 - [ ] Check the boundaries against the official ECI delimitation maps
 
@@ -56,6 +56,7 @@ Democracy works better when you know who represents you.
 | District boundaries (31) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Base map tiles | [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), data © OpenStreetMap contributors | [OpenFreeMap terms](https://openfreemap.org/tos/); map data ODbL |
 | Election results: current MLAs (2023 and by-elections) and MPs (2024) | [Election Commission of India](https://www.eci.gov.in) | Official public results, credited and linked to the source; see [ECI's terms](https://www.eci.gov.in/terms-and-conditions) |
+| PIN codes and post offices (Karnataka) | [India Post, All India Pincode Directory](https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month) on data.gov.in | [Government Open Data License – India](https://www.data.gov.in/Godl) |
 | Fonts | [Geist](https://github.com/vercel/geist-font), [Noto Sans Kannada](https://github.com/notofonts/kannada) | [SIL Open Font License 1.1](https://openfontlicense.org) |
 
 Exactly how each data file was made — what was changed, and the checks it passed — is written down in [`public/data/README.md`](public/data/README.md).

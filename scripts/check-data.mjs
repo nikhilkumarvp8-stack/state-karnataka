@@ -329,6 +329,30 @@ const badByElectionLine = Object.entries(panel.mla ?? {}).filter(([, m]) =>
 ).map(([n, m]) => `${n}: "${m.elected}"`);
 check(badByElectionLine.length === 0, `By-election seats read "Won by-election, <month year>" and others "Elected <month year>" (${Object.values(panel.mla ?? {}).filter((m) => m.by_election).length} by-election seats)${listOf(badByElectionLine)}`);
 
+console.log("\nPIN codes (lib/pincode-index.json, public/data/karnataka-post-offices.json)");
+let pinIndex = { pins: {} };
+let postOffices = [];
+try {
+  pinIndex = JSON.parse(readFileSync("lib/pincode-index.json", "utf8"));
+  postOffices = JSON.parse(readFileSync("public/data/karnataka-post-offices.json", "utf8")).offices;
+} catch (error) {
+  check(false, `PIN code files could not be read: ${error.message}`);
+}
+const pinKeys = Object.keys(pinIndex.pins);
+const badPins = pinKeys.filter((p) => !/^5\d{5}$/.test(p));
+check(pinKeys.length > 0 && badPins.length === 0, `Every PIN code has 6 digits and starts with 5 (${pinKeys.length} PIN codes)${listOf(badPins)}`);
+const indexOffices = Object.values(pinIndex.pins).reduce((t, rows) => t + rows.length, 0);
+check(indexOffices === postOffices.length, `The search lookup has every post office (${indexOffices} of ${postOffices.length})`);
+const badSeat = postOffices.filter((o) => o.ac_no !== null && !indexByNo.has(o.ac_no)).map((o) => `${o.pincode} ${o.office}`);
+check(badSeat.length === 0, `Every placed post office points to a real constituency${listOf(badSeat)}`);
+const placedWrongly = postOffices.filter((o) => o.ac_no !== null && !["in its district", "near its district"].includes(o.location_check)).map((o) => `${o.pincode} ${o.office}`);
+check(placedWrongly.length === 0, `Only locations in, or within 10 km of, India Post's own district are used (${postOffices.filter((o) => o.ac_no !== null).length} placed)${listOf(placedWrongly)}`);
+const invented = postOffices.filter((o) => o.ac_no !== null && (o.lat === null || o.lon === null)).map((o) => `${o.pincode} ${o.office}`);
+check(invented.length === 0, `No post office is placed without a location from India Post${listOf(invented)}`);
+check(typeof pinIndex.attribution === "string" && pinIndex.attribution.includes("Government Open Data License"), "India Post's credit (attribution statement) is included with the data");
+const unplacedPins = pinKeys.filter((p) => pinIndex.pins[p].every(([, , ac]) => !ac));
+console.log(`ℹ️  ${pinKeys.length - unplacedPins.length} of ${pinKeys.length} PIN codes have at least one likely constituency; ${unplacedPins.length} have none (the site says so)`);
+
 console.log("\nFile sizes (download size is what a phone actually fetches, compressed)");
 for (const path of [ASSEMBLY, LOK_SABHA]) {
   try {

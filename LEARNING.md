@@ -576,6 +576,53 @@ A hidden message also says what changed, e.g. "Showing the Lok Sabha map: 28 con
 | **Live region** | A part of the page whose changes screen readers read out automatically. |
 | **Layer visibility** | Showing or hiding one MapLibre layer without removing it. |
 
+## 19 December 2026: PIN code search
+
+Type a 6-digit PIN code in the search box, e.g. `560001`, to see its **likely** constituencies. Choosing one opens it on the map.
+
+### Where the data comes from
+
+- **Source:** India Post's official **All India Pincode Directory** on **data.gov.in**, the Government of India's open data website. It's updated monthly.
+- **Download:** the website asks a CAPTCHA (a picture code), which only a person may answer, so **I downloaded it myself** into `data/sources/indiapost/`.
+- **Recorded:** like ECI's files, its link, dates and fingerprint are in `manifest.json`. The big file stays on my laptop.
+- **Licence:** the **Government Open Data License – India (GODL)**. It lets anyone use, change and publish the data, even commercially, as long as you:
+  1. **credit it** with the licence's attribution statement (it's on the About page, and next to PIN results);
+  2. **never suggest** the government endorses your site.
+
+### Point in polygon: which constituency is a post office in?
+
+Most post offices have a **latitude and longitude**. To find which constituency a point is in, the script draws an imaginary line from the point to the east and counts how many times it crosses the constituency's border:
+- **odd** = inside;
+- **even** = outside.
+
+This trick is called **ray casting**.
+
+### Real data is messy: check it
+
+India Post's data had problems:
+- 1,280 offices have **no location**.
+- Some have latitude and longitude **swapped** or broken; one Chitradurga office was placed in Belgium (51.15°N, 3.59°E).
+- Some are **hundreds of km** from their own district. One office in Bidar district had a location in Tumakuru, 476 km away.
+
+**The 10 km rule:** a location is only used if it's inside the district India Post names for that office, or within 10 km of it. Anything further away is listed in a report but **never "fixed" by guessing**. 8,094 of 9,658 offices are placed.
+
+**Names differ between sources.** India Post writes "BAGALKOT"; the map says "Bagalkote". The script allows tiny spelling differences, but an exact match always wins. It nearly matched "Bengaluru North" with "Bengaluru South" (only 2 letters apart) before a safety check caught it.
+
+### A PIN code is not a constituency
+
+One PIN code often covers **several** constituencies (617 of them do), and a post office's point is just one spot in the area it serves. So the site says **"likely"**, shows how many post offices fall in each, and explains when it can't tell.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **PIN code** | Postal Index Number: India's 6-digit postcode. Karnataka's start with 56–59. |
+| **Point in polygon** | Working out whether a point lies inside a shape. |
+| **Ray casting** | Counting border crossings along a line to test "inside or outside". |
+| **Data quality** | How correct and complete data is. Always check it before trusting it. |
+| **CAPTCHA** | A small test, like typing letters from a picture, that proves a person is using the website. |
+| **GODL** | Government Open Data License – India, the licence for data.gov.in data. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
