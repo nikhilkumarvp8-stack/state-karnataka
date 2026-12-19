@@ -95,6 +95,13 @@ console.log(`Wrote ${SVG_OUTPUT} (${Math.round(svg.length / 1024)} KB)`);
 // (only the letters these names use, see scripts/assets/README.md) is packed
 // inside the image itself.
 const LABELLED_OUTPUT = "public/images/karnataka-map-labelled.svg";
+// Names that would be too small to read are left out. The three Bengaluru
+// districts are so small on the map that their names come out about 3 pixels
+// tall, and a readable name would spill far outside them.
+const MIN_LABEL_SIZE = 10; // in map units; the other names are 12 to 28
+const labelledDistricts = districts.filter((d) => d.fontSize >= MIN_LABEL_SIZE);
+const hidden = districts.filter((d) => d.fontSize < MIN_LABEL_SIZE).map((d) => d.en);
+if (hidden.length) console.log(`Names too small to read, left off the homepage map: ${hidden.join(", ")}`);
 const font = readFileSync("scripts/assets/noto-sans-kannada-500-map-names.woff2").toString("base64");
 const escapeXml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -109,7 +116,7 @@ const labelled = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} 
 ${districts.map((d) => `<path d="${d.d}" vector-effect="non-scaling-stroke"/>`).join("\n")}
 </g>
 <g font-family="'Map Kannada', 'Noto Sans Kannada', sans-serif" font-weight="500" fill="#fff" stroke="rgba(110,10,25,0.35)" stroke-width="2.5" paint-order="stroke" text-anchor="middle" dominant-baseline="central">
-${districts.map((d) => `<text x="${d.x}" y="${d.y}" font-size="${d.fontSize}">${escapeXml(d.kn)}</text>`).join("\n")}
+${labelledDistricts.map((d) => `<text x="${d.x}" y="${d.y}" font-size="${d.fontSize}">${escapeXml(d.kn)}</text>`).join("\n")}
 </g>
 </svg>
 `;
