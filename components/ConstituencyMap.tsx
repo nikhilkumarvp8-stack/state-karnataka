@@ -10,6 +10,9 @@ import type {
 import "maplibre-gl/dist/maplibre-gl.css";
 import ConstituencyPanel, { type Constituency } from "./ConstituencyPanel";
 import ConstituencySearch from "./ConstituencySearch";
+import PartyLegend from "./PartyLegend";
+import { loadSeatResults, type SeatResultsData } from "./SeatResults";
+import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
 import { constituencies, constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
@@ -53,6 +56,40 @@ const IS_HIGHLIGHTED: ExpressionSpecification = [
   ["boolean", ["feature-state", "selected"], false],
 ];
 
+// How strongly party colours are drawn over the base map. The same for every
+// party (scripts/colour-checks.mjs tests the colours at this strength).
+const PARTY_FILL_OPACITY = 0.7;
+const INK = "#1c1917";
+
+// The map's colours. With party colours on, each constituency is filled with the
+// colour of its current MLA's party, with white borders and a dark border when
+// hovered or selected (so the highlight never looks like a party colour).
+// Off (or while the results load): the plain yellow map with red borders.
+function mapPaint(results: SeatResultsData | null, coloursOn: boolean) {
+  if (!coloursOn || !results) {
+    return {
+      fill: ["case", IS_HIGHLIGHTED, GOLD, LIGHT_YELLOW] as ExpressionSpecification,
+      fillOpacity: ["case", IS_HIGHLIGHTED, 0.55, 0.5] as ExpressionSpecification,
+      outline: RED,
+      highlight: RED,
+    };
+  }
+  // ["match", constituency number, [numbers of party A], colour A, ..., otherwise]
+  const byParty = new Map<string, number[]>();
+  for (const [acNo, mla] of Object.entries(results.mla)) {
+    byParty.set(mla.party, [...(byParty.get(mla.party) ?? []), Number(acNo)]);
+  }
+  const match: unknown[] = ["match", ["to-number", ["get", "ac_no"]]];
+  for (const [party, numbers] of byParty) match.push(numbers, partyColour(party).fill);
+  match.push(NEUTRAL_COLOUR.fill);
+  return {
+    fill: match as ExpressionSpecification,
+    fillOpacity: ["case", IS_HIGHLIGHTED, 0.9, PARTY_FILL_OPACITY] as ExpressionSpecification,
+    outline: "#ffffff",
+    highlight: INK,
+  };
+}
+
 export default function ConstituencyMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -60,6 +97,12 @@ export default function ConstituencyMap() {
   const highlightedRef = useRef<number | null>(null); // which one has "selected" on the map
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+
+  // Election results (for party colours, the legend and the hover label), and
+  // whether party colours are switched on
+  const [results, setResults] = useState<SeatResultsData | null>(null);
+  const [coloursOn, setColoursOn] = useState(true);
+  const resultsRef = useRef<SeatResultsData | null>(null);
 
   // ---- What is selected right now comes from the web address ---------------
   // /explore      -> nothing selected
@@ -107,7 +150,21 @@ export default function ConstituencyMap() {
   useEffect(() => {
     goToRef.current = goTo;
     selectedRef.current = selectedId;
+    resultsRef.current = results;
   });
+
+  // Load the election results once the map is wanted (a small file, shared with
+  // the details panel)
+  useEffect(() => {
+    if (!mapRequested) return;
+    let current = true;
+    loadSeatResults()
+      .then((data) => current && setResults(data))
+      .catch(() => {}); // the map still works; the panel shows its own message
+    return () => {
+      current = false;
+    };
+  }, [mapRequested]);
 
   // ---- Keyboard focus ---------------------------------------------------------
   // When the panel closes, focus goes back to where the person came from: the
@@ -218,15 +275,17 @@ export default function ConstituencyMap() {
             'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
         });
 
-        // Layer 2: a very light yellow fill, stronger yellow when hovered or selected
+        // Layer 2: the fill. Party colours, or a very light yellow (stronger when
+        // hovered or selected) when colours are off
         m.addLayer(
           {
             id: "assembly-fill",
             type: "fill",
             source: "assembly",
             paint: {
-              "fill-color": ["case", IS_HIGHLIGHTED, GOLD, LIGHT_YELLOW],
-              "fill-opacity": ["case", IS_HIGHLIGHTED, 0.55, 0.5],
+              // Plain colours to start with; party colours are added by step 4 below
+              "fill-color": mapPaint(null, false).fill,
+              "fill-opacity": mapPaint(null, false).fillOpacity,
             },
           },
           firstLabelLayer,
@@ -317,7 +376,9 @@ export default function ConstituencyMap() {
             m.setFeatureState({ source: "assembly", id }, { hover: true });
             hoverId = id;
             const { name, ac_no, district } = feature.properties;
-            label.setText(`${name} (${ac_no}) · ${district}`);
+            // The party is always written in text, so colour is never the only clue
+            const mla = resultsRef.current?.mla[ac_no];
+            label.setText(`${name} (${ac_no}) · ${district}${mla ? ` · ${mla.party_short ?? mla.party}` : ""}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
           label.getElement()?.setAttribute("aria-hidden", "true"); // mouse-only hint
@@ -396,6 +457,17 @@ export default function ConstituencyMap() {
     });
   }, [selectedId, status]); // also runs once the map is ready, for links opened directly
 
+  // ---- 4. Party colours: drawn when the results arrive, or the toggle changes ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (status !== "ready" || !map || !map.getLayer("assembly-fill")) return;
+    const paint = mapPaint(results, coloursOn);
+    map.setPaintProperty("assembly-fill", "fill-color", paint.fill);
+    map.setPaintProperty("assembly-fill", "fill-opacity", paint.fillOpacity);
+    map.setPaintProperty("assembly-outline", "line-color", paint.outline);
+    map.setPaintProperty("assembly-highlight", "line-color", paint.highlight);
+  }, [status, results, coloursOn]);
+
   // ---- 3. The Escape key closes the panel ----------------------------------
   useEffect(() => {
     if (!isOpen) return;
@@ -412,6 +484,13 @@ export default function ConstituencyMap() {
   return (
     <>
     <ConstituencySearch selectedId={selectedId} onChoose={chooseFromSearch} inputRef={searchRef} />
+    {mapRequested && (
+      <PartyLegend
+        legend={results?.legend ?? null}
+        coloursOn={coloursOn}
+        onToggle={() => setColoursOn((on) => !on)}
+      />
+    )}
     <p role="status" className="sr-only">
       {announcement}
     </p>
@@ -472,6 +551,7 @@ export default function ConstituencyMap() {
         constituency={current ?? lastShown}
         open={isOpen}
         onClose={closePanel}
+        coloursOn={coloursOn}
       />
     </div>
     </>

@@ -23,12 +23,13 @@ type Props = {
   constituency: Constituency | null; // what to show (kept while the panel slides away)
   open: boolean;
   onClose: () => void;
+  coloursOn: boolean; // party colours on the map and labels
   ref?: Ref<HTMLElement>;
 };
 
 // The details panel: on the right on computers, a sheet that slides up from the
 // bottom on phones. It is always in the page, and slides out of view when closed.
-export default function ConstituencyPanel({ constituency, open, onClose, ref }: Props) {
+export default function ConstituencyPanel({ constituency, open, onClose, coloursOn, ref }: Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   // Start downloading the election results as soon as the map is shown, so they
@@ -124,6 +125,7 @@ export default function ConstituencyPanel({ constituency, open, onClose, ref }: 
             acName={constituency.name}
             pcNo={constituency.pc_no}
             pcName={constituency.pc_name}
+            coloursOn={coloursOn}
           />
         </div>
       )}

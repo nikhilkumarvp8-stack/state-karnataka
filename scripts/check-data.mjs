@@ -8,6 +8,7 @@
 
 import { readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
+import { BASE_MAP_COLOUR, VISION_TYPES, colourGap, contrast, mapFill } from "./colour-checks.mjs";
 
 // Other files can be checked by passing their paths:
 //   node scripts/check-data.mjs <assembly file> <lok sabha file> <results file>
@@ -237,6 +238,58 @@ const clashes = [...bySimple.values()].filter((names) => names.length > 1);
 check(clashes.length === 0, `No party is spelled two different ways${clashes.length ? ` — ${clashes.map((n) => n.join(" / ")).join("; ")}` : ""}`);
 const oddSpacing = [...partyCount.keys()].filter((n) => n !== n.trim() || /\s{2,}/.test(n));
 check(oddSpacing.length === 0, `No party name has extra spaces${oddSpacing.length ? ` — ${oddSpacing.map((n) => JSON.stringify(n)).join(", ")}` : ""}`);
+
+console.log("\nParty colours on the map (lib/party-colours.json, lib/seat-results.json)");
+let colours = {};
+let panel = { legend: [], mla: {} };
+try {
+  colours = JSON.parse(readFileSync("lib/party-colours.json", "utf8"));
+  panel = JSON.parse(readFileSync("lib/seat-results.json", "utf8"));
+} catch (error) {
+  check(false, `party colours or seat results could not be read: ${error.message}`);
+}
+// Seats per party, counted again here from the results file (current MLA where
+// there was a by-election), and compared with the legend the site shows
+const heldNow = new Map();
+for (const r of rows) {
+  const party = r.current_mla ? r.current_mla.party : r.winner_party;
+  heldNow.set(party, (heldNow.get(party) ?? 0) + 1);
+}
+const legendTotal = (panel.legend ?? []).reduce((t, p) => t + p.seats, 0);
+check(legendTotal === 224, `Legend seat counts add up to 224 (${legendTotal})`);
+const legendWrong = [...new Set([...heldNow.keys(), ...(panel.legend ?? []).map((p) => p.party)])].filter(
+  (party) => heldNow.get(party) !== (panel.legend ?? []).find((p) => p.party === party)?.seats,
+);
+check(legendWrong.length === 0, `Legend counts match a fresh count from the results (${[...heldNow].map(([p, n]) => `${p} ${n}`).join(", ")})${listOf(legendWrong)}`);
+const holders = [...new Set([...heldNow.keys(), ...lsRows.map((r) => r.winner_party)])];
+const uncoloured = holders.filter((p) => !colours[p]);
+check(uncoloured.length === 0, `Every party holding a seat has a colour chosen${listOf(uncoloured)}`);
+const lowContrast = Object.entries(colours)
+  .map(([party, c]) => [party, contrast(c.fill, c.text)])
+  .filter(([, ratio]) => ratio < 4.5)
+  .map(([party, ratio]) => `${party} ${ratio.toFixed(1)}`);
+check(lowContrast.length === 0, `Label text on every party colour has contrast of at least 4.5:1${listOf(lowContrast)}`);
+// Every pair of party colours, and every colour against the plain base map, must
+// look clearly different (ΔE of at least 10) for normal vision and the three
+// main kinds of colour blindness, as label swatches and as see-through map fills
+const MIN_GAP = 10;
+let closest = { gap: Infinity };
+const entries = Object.entries(colours);
+for (const vision of VISION_TYPES) {
+  for (let i = 0; i < entries.length; i++) {
+    const others = [...entries.slice(i + 1), ["the base map", { fill: BASE_MAP_COLOUR, base: true }]];
+    for (const [otherParty, other] of others) {
+      const pairs = other.base
+        ? [[mapFill(entries[i][1].fill), other.fill]]
+        : [[entries[i][1].fill, other.fill], [mapFill(entries[i][1].fill), mapFill(other.fill)]];
+      for (const [a, b] of pairs) {
+        const gap = colourGap(a, b, vision);
+        if (gap < closest.gap) closest = { gap, pair: `${entries[i][0]} / ${otherParty}`, vision };
+      }
+    }
+  }
+}
+check(closest.gap >= MIN_GAP, `All party colours look clearly different, also with colour blindness (closest: ${closest.pair}, ${closest.vision}, ΔE ${closest.gap.toFixed(1)}; needs ${MIN_GAP}+)`);
 
 console.log("\nFile sizes (download size is what a phone actually fetches, compressed)");
 for (const path of [ASSEMBLY, LOK_SABHA]) {

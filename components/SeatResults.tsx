@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { REPO_URL } from "@/lib/site";
+import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
 
 // One elected representative, as written by scripts/build-panel-results.mjs
 type Result = {
   name: string;
   party: string;
+  party_short: string | null; // ECI's short name, e.g. "INC", where ECI has one
   margin: number;
   elected: string; // e.g. "Elected May 2023" or "Won by-election, 4 May 2026"
   runner_up: string;
@@ -14,7 +16,9 @@ type Result = {
   source_url: string;
   data_as_of: string; // YYYY-MM-DD
 };
-type SeatResults = { mla: Record<string, Result>; mp: Record<string, Result> };
+export type LegendEntry = { party: string; short: string | null; seats: number };
+export type SeatResultsData = { legend: LegendEntry[]; mla: Record<string, Result>; mp: Record<string, Result> };
+type SeatResults = SeatResultsData;
 
 // The results file is only downloaded when it's first needed (it has its own small
 // file, about 9 KB), and then kept, so opening another constituency is instant.
@@ -37,10 +41,16 @@ const formatVotes = (n: number) => n.toLocaleString("en-IN");
 const linkClass =
   "font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
 
-// Every party gets the same neutral grey label (no party colours).
-function PartyLabel({ party }: { party: string }) {
+// The same label shape for every party, filled with the party's map colour
+// (text colour chosen for a contrast of at least 4.5 to 1), or neutral when
+// colours are switched off. The name is always written out.
+function PartyLabel({ party, coloured }: { party: string; coloured: boolean }) {
+  const colour = coloured ? partyColour(party) : NEUTRAL_COLOUR;
   return (
-    <span className="inline-block rounded-full bg-ink/[0.06] px-2.5 py-0.5 text-xs font-semibold text-ink/80 ring-1 ring-inset ring-ink/10">
+    <span
+      className="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ring-ink/15"
+      style={{ backgroundColor: colour.fill, color: colour.text }}
+    >
       {party}
     </span>
   );
@@ -63,7 +73,7 @@ function SourceLine({ result }: { result: Result }) {
   );
 }
 
-function ResultCard({ id, role, place, result }: { id: string; role: string; place?: string; result: Result }) {
+function ResultCard({ id, role, place, result, coloured }: { id: string; role: string; place?: string; result: Result; coloured: boolean }) {
   return (
     <section aria-labelledby={id} className="rounded-xl border border-ink/10 p-3 sm:p-4">
       <h3 id={id} className="text-xs font-semibold uppercase tracking-wider text-ink/70">
@@ -72,7 +82,7 @@ function ResultCard({ id, role, place, result }: { id: string; role: string; pla
       </h3>
       <p className="mt-2 text-lg font-bold leading-snug">{result.name}</p>
       <div className="mt-1.5">
-        <PartyLabel party={result.party} />
+        <PartyLabel party={result.party} coloured={coloured} />
       </div>
       <p className="mt-2 text-sm font-medium">{result.elected}</p>
       <p className="mt-0.5 text-sm">
@@ -86,9 +96,9 @@ function ResultCard({ id, role, place, result }: { id: string; role: string; pla
   );
 }
 
-type Props = { acNo: number; acName: string; pcNo: number; pcName: string };
+type Props = { acNo: number; acName: string; pcNo: number; pcName: string; coloursOn: boolean };
 
-export default function SeatResults({ acNo, acName, pcNo, pcName }: Props) {
+export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: Props) {
   const [data, setData] = useState<SeatResults | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -141,8 +151,8 @@ export default function SeatResults({ acNo, acName, pcNo, pcName }: Props) {
 
   return (
     <div className="mt-3 space-y-3 sm:mt-5">
-      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} />}
-      {mp && <ResultCard id="seat-results-mp" role="Your MP" place={`Lok Sabha ${pcNo}. ${pcName}`} result={mp} />}
+      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} coloured={coloursOn} />}
+      {mp && <ResultCard id="seat-results-mp" role="Your MP" place={`Lok Sabha ${pcNo}. ${pcName}`} result={mp} coloured={coloursOn} />}
       <p className="text-xs text-ink/70">
         Spotted a mistake?{" "}
         <a href={report.toString()} target="_blank" rel="noopener noreferrer" className={linkClass}>

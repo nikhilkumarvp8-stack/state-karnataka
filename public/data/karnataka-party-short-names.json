@@ -1,0 +1,20 @@
+{
+  "source": "ECI Statistical Report, General Election to Lok Sabha 2024: 3. List of Political Parties Participated, and 1(A). Other Abbreviations and Descriptions",
+  "source_urls": [
+    "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/3-List-Of-Political-Parties-Participated.xlsx",
+    "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/1A-Other-Abbreviations-And-Description.xlsx"
+  ],
+  "note": "Short names ECI uses, for every party in Karnataka's results on this site. Parties ECI gives no short name for are listed in without_short_name and shown by their full name.",
+  "short_names": {
+    "Bahujan Samaj Party": "BSP",
+    "Bharatiya Janata Party": "BJP",
+    "Independent": "IND",
+    "Indian National Congress": "INC",
+    "Janata Dal (Secular)": "JD(S)",
+    "Nationalist Congress Party": "NCP"
+  },
+  "without_short_name": [
+    "Kalyana Rajya Pragathi Paksha",
+    "Sarvodaya Karnataka Paksha"
+  ]
+}

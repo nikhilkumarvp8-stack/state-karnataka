@@ -1,0 +1,72 @@
+"use client";
+
+import { partyColour } from "@/lib/party-colours";
+import type { LegendEntry } from "./SeatResults";
+
+type Props = {
+  legend: LegendEntry[] | null; // null while the results are still loading
+  coloursOn: boolean;
+  onToggle: () => void;
+};
+
+// The key for the coloured map: each party's colour and how many seats its MLAs
+// hold now. The numbers come from the election data (scripts/build-panel-results.mjs
+// counts them), never typed in.
+export default function PartyLegend({ legend, coloursOn, onToggle }: Props) {
+  const total = legend?.reduce((sum, p) => sum + p.seats, 0) ?? 0;
+
+  return (
+    <section aria-labelledby="party-legend-title" className="mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h2 id="party-legend-title" className="text-sm font-semibold">
+          Seats held now{legend && <span className="font-normal text-ink/70"> · {total} MLAs</span>}
+        </h2>
+        <button
+          type="button"
+          onClick={onToggle}
+          className="rounded-full border border-ink/20 bg-white px-3 py-1 text-xs font-semibold text-ink shadow-sm transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+        >
+          {coloursOn ? "Colours off" : "Colours on"}
+          <span className="sr-only"> (party colours on the map and in the details)</span>
+        </button>
+      </div>
+
+      {legend ? (
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+          {legend.map((p) => (
+            <li key={p.party} className="flex items-center gap-1.5">
+              {coloursOn && (
+                <span
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 rounded-sm ring-1 ring-inset ring-ink/25"
+                  style={{ backgroundColor: partyColour(p.party).fill }}
+                />
+              )}
+              {/* A short name only where ECI uses one; otherwise the full name */}
+              {p.short ? (
+                <span>
+                  <abbr title={p.party} className="font-semibold no-underline">
+                    {p.short}
+                  </abbr>
+                  <span className="sr-only"> ({p.party})</span>
+                </span>
+              ) : (
+                <span className="font-semibold">{p.party}</span>
+              )}
+              <span className="tabular-nums text-ink/80">
+                {p.seats}
+                <span className="sr-only"> {p.seats === 1 ? "seat" : "seats"}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-sm text-ink/70">Loading party seats…</p>
+      )}
+
+      <p className="mt-2 text-xs text-ink/70">
+        Colours show the current representative&apos;s party. Source: Election Commission of India.
+      </p>
+    </section>
+  );
+}

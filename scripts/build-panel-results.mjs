@@ -13,10 +13,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const ASSEMBLY = "public/data/karnataka-assembly-2023-results.json";
 const LOK_SABHA = "public/data/karnataka-loksabha-2024-results.json";
+const SHORT_NAMES = "public/data/karnataka-party-short-names.json";
+const COLOURS = "lib/party-colours.json";
 const OUTPUT = "lib/seat-results.json";
 
 const assembly = JSON.parse(readFileSync(ASSEMBLY, "utf8"));
 const lokSabha = JSON.parse(readFileSync(LOK_SABHA, "utf8"));
+const shortNames = JSON.parse(readFileSync(SHORT_NAMES, "utf8")).short_names;
+const colours = JSON.parse(readFileSync(COLOURS, "utf8"));
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
@@ -77,5 +81,23 @@ for (const r of lokSabha.results) {
 if (Object.keys(mla).length !== 224 || Object.keys(mp).length !== 28) {
   throw new Error(`expected 224 MLAs and 28 MPs, found ${Object.keys(mla).length} and ${Object.keys(mp).length}`);
 }
-writeFileSync(OUTPUT, JSON.stringify({ mla, mp }) + "\n");
+
+// ECI's short name for each party, where ECI has one (e.g. "INC")
+for (const r of [...Object.values(mla), ...Object.values(mp)]) r.party_short = shortNames[r.party] ?? null;
+
+// The map legend: seats held by each party's current MLAs, counted from the data.
+// Biggest first; equal counts in alphabetical order.
+const seats = new Map();
+for (const r of Object.values(mla)) seats.set(r.party, (seats.get(r.party) ?? 0) + 1);
+const legend = [...seats]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([party, count]) => ({ party, short: shortNames[party] ?? null, seats: count }));
+const total = legend.reduce((t, p) => t + p.seats, 0);
+if (total !== 224) throw new Error(`legend seats add up to ${total}, not 224`);
+// Every party that holds a seat must have a colour chosen on purpose
+const noColour = [...new Set([...legend.map((p) => p.party), ...Object.values(mp).map((r) => r.party)])].filter((p) => !colours[p]);
+if (noColour.length) throw new Error(`no colour chosen in ${COLOURS} for: ${noColour.join(", ")}`);
+
+writeFileSync(OUTPUT, JSON.stringify({ legend, mla, mp }) + "\n");
 console.log(`Wrote ${OUTPUT}: ${Object.keys(mla).length} MLAs, ${Object.keys(mp).length} MPs.`);
+console.log(`Seats held now: ${legend.map((p) => `${p.short ?? p.party} ${p.seats}`).join(", ")} (total ${total})`);

@@ -458,6 +458,38 @@ ECI's terms say its content is ECI's property under Indian copyright law. The si
 | **Cross-check** | Comparing the same fact in two independent sources. |
 | **Dynamic import** | Loading a piece of code or data only when it's needed, instead of with the page. |
 
+## 19 December 2026: party colours on the map
+
+Each constituency is now coloured by its **current** MLA's party. There's a legend with the seats each party holds, and a **Colours off** switch.
+
+### How the colours were chosen fairly
+
+- **Familiar colours:** INC blue, BJP saffron and JD(S) green, as they're usually shown.
+- **Neutral greys** for independents and small parties. Each grey has a clearly different lightness.
+- **The same treatment for every party:** the same see-through strength on the map and the same label shape. No party gets the site's own red or gold.
+- **Counted from the data:** the legend's numbers come from the data and must add up to 224.
+- **Never colour alone:** the party's name is always written too, in the hover label, the panel and the legend.
+
+### Testing colours for colour blindness
+
+About 1 in 12 men can't tell some colours apart. A script **simulates** the three main kinds of colour blindness and measures how different two colours look, called **ΔE** ("delta E"). Above about 10 is easy to tell apart.
+
+`npm run check:data` checks:
+- every pair of party colours, and each colour against the plain map;
+- text contrast on every label is at least **4.5 to 1**.
+
+It caught one problem: the lightest grey was too close to the map's background for one type of colour blindness, so I made it a little darker.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **Legend** | The key that explains what each colour on a map means. |
+| **Colour blindness simulation** | Changing colours the way a colour-blind eye sees them, to test a design. |
+| **ΔE (delta E)** | A number for how different two colours look to people. |
+| **Contrast ratio** | How much lighter one colour is than another; 4.5 to 1 or more keeps text readable. |
+| **Paint property** | A MapLibre setting for how a layer is drawn, such as its fill colour. It can change without reloading the map. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |

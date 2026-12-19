@@ -287,6 +287,44 @@ writeFileSync(
   ) + "\n",
 );
 
+// --- Party short names (e.g. "INC") for every party in Karnataka's results ------
+// Taken from ECI's party list (file 3) and abbreviations list (1A, for "IND").
+// A party ECI gives no short name for is simply left out, and shown by its
+// full name on the site; no short names are made up.
+{
+  const SHORT_NAMES_OUTPUT = "public/data/karnataka-party-short-names.json";
+  const assembly = JSON.parse(readFileSync("public/data/karnataka-assembly-2023-results.json", "utf8"));
+  const used = new Set();
+  for (const r of assembly.results) {
+    used.add(r.winner_party).add(r.runner_up_party);
+    if (r.current_mla) used.add(r.current_mla.party).add(r.current_mla.runner_up_party);
+  }
+  for (const r of results) used.add(r.winner_party).add(r.runner_up_party);
+  const codeFor = new Map();
+  for (const [code, name] of partyName) {
+    if (!used.has(name)) continue;
+    if (codeFor.has(name) && codeFor.get(name) !== code) throw new Error(`ECI lists two short names for ${name}`);
+    codeFor.set(name, code);
+  }
+  const shortNames = Object.fromEntries([...codeFor].sort((x, y) => x[0].localeCompare(y[0])));
+  const withoutShortName = [...used].filter((n) => !codeFor.has(n)).sort();
+  writeFileSync(
+    SHORT_NAMES_OUTPUT,
+    JSON.stringify(
+      {
+        source: "ECI Statistical Report, General Election to Lok Sabha 2024: 3. List of Political Parties Participated, and 1(A). Other Abbreviations and Descriptions",
+        source_urls: [parties.url, abbreviations.url],
+        note: "Short names ECI uses, for every party in Karnataka's results on this site. Parties ECI gives no short name for are listed in without_short_name and shown by their full name.",
+        short_names: shortNames,
+        without_short_name: withoutShortName,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+  console.log(`Wrote ${SHORT_NAMES_OUTPUT}: ${codeFor.size} short names; none from ECI for: ${withoutShortName.join(", ") || "-"}`);
+}
+
 console.log(`Wrote ${OUTPUT}: ${results.length} seats, data as of ${countingDate}.`);
 console.log("Seats won:", JSON.stringify(seatsWon));
 const tally = crossCheck.reduce((a, c) => ((a[c.result] = (a[c.result] ?? 0) + 1), a), {});
