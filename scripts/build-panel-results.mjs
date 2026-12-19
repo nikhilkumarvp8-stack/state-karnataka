@@ -15,16 +15,18 @@ const ASSEMBLY = "public/data/karnataka-assembly-2023-results.json";
 const LOK_SABHA = "public/data/karnataka-loksabha-2024-results.json";
 const SHORT_NAMES = "public/data/karnataka-party-short-names.json";
 const COLOURS = "lib/party-colours.json";
+const CHECKED = "data/checked.json"; // when the data was last checked against ECI
 const OUTPUT = "lib/seat-results.json";
 
 const assembly = JSON.parse(readFileSync(ASSEMBLY, "utf8"));
 const lokSabha = JSON.parse(readFileSync(LOK_SABHA, "utf8"));
 const shortNames = JSON.parse(readFileSync(SHORT_NAMES, "utf8")).short_names;
 const colours = JSON.parse(readFileSync(COLOURS, "utf8"));
+const checkedOn = JSON.parse(readFileSync(CHECKED, "utf8")).checked_on;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedOn)) throw new Error(`${CHECKED}: checked_on must be a date like 2026-12-19`);
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
-const dayMonthYear = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 // ECI pages write "08:55 am On 05/06/2024"
 const isoFromPageUpdate = (s) => {
   const m = String(s).match(/On (\d{2})\/(\d{2})\/(\d{4})$/);
@@ -46,7 +48,9 @@ for (const r of assembly.results) {
         name: m.name,
         party: m.party,
         margin: m.margin,
-        elected: `Won by-election, ${m.result_declared_on ? dayMonthYear(m.result_declared_on) : byElectionMonth(m.by_election)}`,
+        // Always "month year", e.g. "Won by-election, May 2026"
+        elected: `Won by-election, ${m.result_declared_on ? monthYear(m.result_declared_on) : byElectionMonth(m.by_election)}`,
+        by_election: true,
         runner_up: m.runner_up,
         runner_up_party: m.runner_up_party,
         source_url: m.source_url,
@@ -57,6 +61,7 @@ for (const r of assembly.results) {
         party: r.winner_party,
         margin: r.margin,
         elected: `Elected ${monthYear(assembly.data_as_of)}`,
+        by_election: false,
         runner_up: r.runner_up,
         runner_up_party: r.runner_up_party,
         source_url: r.source_url,
@@ -107,7 +112,7 @@ if (lsTotal !== 28) throw new Error(`Lok Sabha legend seats add up to ${lsTotal}
 const noColour = [...new Set([...legend.map((p) => p.party), ...Object.values(mp).map((r) => r.party)])].filter((p) => !colours[p]);
 if (noColour.length) throw new Error(`no colour chosen in ${COLOURS} for: ${noColour.join(", ")}`);
 
-writeFileSync(OUTPUT, JSON.stringify({ legend, legend_lok_sabha: legendLokSabha, mla, mp }) + "\n");
+writeFileSync(OUTPUT, JSON.stringify({ checked_on: checkedOn, legend, legend_lok_sabha: legendLokSabha, mla, mp }) + "\n");
 console.log(`Wrote ${OUTPUT}: ${Object.keys(mla).length} MLAs, ${Object.keys(mp).length} MPs.`);
 console.log(`Seats held now: ${legend.map((p) => `${p.short ?? p.party} ${p.seats}`).join(", ")} (total ${total})`);
 console.log(`Lok Sabha seats: ${legendLokSabha.map((p) => `${p.short ?? p.party} ${p.seats}`).join(", ")} (total ${lsTotal})`);

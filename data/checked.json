@@ -1,0 +1,9 @@
+{
+  "checked_on": "2026-12-19",
+  "what_was_checked": [
+    "results.eci.gov.in: the current results page is 'Bye Election to Assembly Constituencies: Results October-2026' (last updated 09/10/2026); no Karnataka seat",
+    "eci.gov.in Statistical Reports, Bye-Election Results: the newest report is 'Bye-Elections (Sep-Oct) ... 2026'; no Karnataka seat",
+    "So no Karnataka assembly or Lok Sabha seat has had an election since the by-elections already in the data (latest: May 2026)"
+  ],
+  "how_to_update": "After checking ECI again for new elections (and adding any new results), change checked_on to that day. The panel shows it as 'Checked: <month year>', and npm run check:data fails once it is more than 6 months old."
+}

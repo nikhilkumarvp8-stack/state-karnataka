@@ -2,8 +2,11 @@ import Link from "next/link";
 import NavLinks from "./NavLinks";
 
 export default function SiteHeader() {
+  // Sticky: stays at the top while the page scrolls. Fully opaque, so text
+  // scrolling underneath never shows through, and above the map's panel (z-10)
+  // and the search list (z-20), so they slide under it, not over it.
   return (
-    <header className="sticky top-0 z-10 border-b border-ink/10 bg-cream/95">
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"

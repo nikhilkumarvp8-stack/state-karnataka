@@ -309,6 +309,26 @@ for (const vision of VISION_TYPES) {
 }
 check(closest.gap >= MIN_GAP, `All party colours look clearly different, also with colour blindness (closest: ${closest.pair}, ${closest.vision}, ΔE ${closest.gap.toFixed(1)}; needs ${MIN_GAP}+)`);
 
+console.log("\nWhen the data was last checked against ECI (data/checked.json)");
+let checkedOn = null;
+try {
+  checkedOn = JSON.parse(readFileSync("data/checked.json", "utf8")).checked_on;
+} catch (error) {
+  check(false, `data/checked.json could not be read: ${error.message}`);
+}
+const daysSinceCheck = isRealDate(checkedOn) ? Math.floor((Date.now() - Date.parse(`${checkedOn}T00:00:00Z`)) / 86_400_000) : null;
+check(daysSinceCheck !== null && daysSinceCheck >= 0, `checked_on is a real date, not in the future (${checkedOn})`);
+check(daysSinceCheck !== null && daysSinceCheck <= 183, `Checked against ECI in the last 6 months (${daysSinceCheck} days ago). If not: check ECI for new elections, then update data/checked.json`);
+check(panel.checked_on === checkedOn, `The site shows the same checked date (lib/seat-results.json: ${panel.checked_on}; run npm run data:panel if not)`);
+const missingMp = assembly.filter((p) => !panel.mp?.[p.pc_no]).map((p) => p.ac_no);
+check(missingMp.length === 0, `Every one of the 224 assembly panels has an MP to show (for its Lok Sabha seat)${listOf(missingMp)}`);
+const missingMla = assembly.filter((p) => !panel.mla?.[p.ac_no]).map((p) => p.ac_no);
+check(missingMla.length === 0, `Every one of the 224 assembly panels has an MLA to show${listOf(missingMla)}`);
+const badByElectionLine = Object.entries(panel.mla ?? {}).filter(([, m]) =>
+  m.by_election ? !/^Won by-election, (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/.test(m.elected) : !/^Elected [A-Z][a-z]+ \d{4}$/.test(m.elected),
+).map(([n, m]) => `${n}: "${m.elected}"`);
+check(badByElectionLine.length === 0, `By-election seats read "Won by-election, <month year>" and others "Elected <month year>" (${Object.values(panel.mla ?? {}).filter((m) => m.by_election).length} by-election seats)${listOf(badByElectionLine)}`);
+
 console.log("\nFile sizes (download size is what a phone actually fetches, compressed)");
 for (const path of [ASSEMBLY, LOK_SABHA]) {
   try {

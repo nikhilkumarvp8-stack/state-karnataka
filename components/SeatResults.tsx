@@ -10,7 +10,8 @@ type Result = {
   party: string;
   party_short: string | null; // ECI's short name, e.g. "INC", where ECI has one
   margin: number;
-  elected: string; // e.g. "Elected May 2023" or "Won by-election, 4 May 2026"
+  elected: string; // e.g. "Elected May 2023" or "Won by-election, May 2026"
+  by_election?: boolean; // MLAs only: true if they won a by-election after 2023
   runner_up: string;
   runner_up_party: string;
   source_url: string;
@@ -18,6 +19,7 @@ type Result = {
 };
 export type LegendEntry = { party: string; short: string | null; seats: number };
 export type SeatResultsData = {
+  checked_on: string; // YYYY-MM-DD: when the data was last checked against ECI (data/checked.json)
   legend: LegendEntry[]; // seats held by each party's MLAs (adds up to 224)
   legend_lok_sabha: LegendEntry[]; // seats held by each party's MPs (adds up to 28)
   mla: Record<string, Result>;
@@ -41,6 +43,8 @@ export function loadSeatResults(): Promise<SeatResults> {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // "2024-06-04" -> "4 June 2024" (done by hand, so time zones can't shift the day)
 const formatDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+// "2026-12-19" -> "December 2026"
+const formatMonth = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 const formatVotes = (n: number) => n.toLocaleString("en-IN");
 
 const linkClass =
@@ -61,7 +65,7 @@ function PartyLabel({ party, coloured }: { party: string; coloured: boolean }) {
   );
 }
 
-function SourceLine({ result }: { result: Result }) {
+function SourceLine({ result, checkedOn }: { result: Result; checkedOn: string }) {
   const isArchived = result.source_url.startsWith("https://web.archive.org/");
   const isSpreadsheet = /\.xlsx?$/.test(result.source_url);
   return (
@@ -73,12 +77,26 @@ function SourceLine({ result }: { result: Result }) {
         {isSpreadsheet && " (Excel file)"}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>{" "}
-      · Data as of {formatDate(result.data_as_of)}
+      · Data as of {formatDate(result.data_as_of)} · Checked: {formatMonth(checkedOn)}
     </p>
   );
 }
 
-function ResultCard({ id, role, place, result, coloured }: { id: string; role: string; place?: string; result: Result; coloured: boolean }) {
+function ResultCard({
+  id,
+  role,
+  place,
+  result,
+  coloured,
+  checkedOn,
+}: {
+  id: string;
+  role: string;
+  place?: string;
+  result: Result;
+  coloured: boolean;
+  checkedOn: string;
+}) {
   return (
     <section aria-labelledby={id} className="rounded-xl border border-ink/10 p-3 sm:p-4">
       <h3 id={id} className="text-xs font-semibold uppercase tracking-wider text-ink/70">
@@ -89,14 +107,18 @@ function ResultCard({ id, role, place, result, coloured }: { id: string; role: s
       <div className="mt-1.5">
         <PartyLabel party={result.party} coloured={coloured} />
       </div>
-      <p className="mt-2 text-sm font-medium">{result.elected}</p>
+      {/* By-election winners get a small marker, so it's clear at a glance */}
+      <p className={`mt-2 text-sm ${result.by_election ? "font-semibold text-brand-red" : "font-medium"}`}>
+        {result.by_election && <span aria-hidden="true">● </span>}
+        {result.elected}
+      </p>
       <p className="mt-0.5 text-sm">
         Margin: <span className="font-semibold">{formatVotes(result.margin)}</span> votes
       </p>
       <p className="mt-2 text-sm text-ink/70">
         Runner-up: <span className="font-medium text-ink">{result.runner_up}</span> ({result.runner_up_party})
       </p>
-      <SourceLine result={result} />
+      <SourceLine result={result} checkedOn={checkedOn} />
     </section>
   );
 }
@@ -157,7 +179,7 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
 
   return (
     <div className="mt-3 space-y-3 sm:mt-5">
-      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} coloured={coloursOn} />}
+      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} coloured={coloursOn} checkedOn={data.checked_on} />}
       {mp && (
         <ResultCard
           id="seat-results-mp"
@@ -165,6 +187,7 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
           place={acNo !== undefined ? `Lok Sabha ${pcNo}. ${pcName}` : undefined}
           result={mp}
           coloured={coloursOn}
+          checkedOn={data.checked_on}
         />
       )}
       <p className="text-xs text-ink/70">
