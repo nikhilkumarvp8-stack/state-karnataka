@@ -460,39 +460,87 @@ ECI's terms say its content is ECI's property under Indian copyright law. The si
 
 ## 19 December 2026: party colours on the map
 
-Each constituency is now coloured by its **current** MLA's party. There's a legend with the seats each party holds, and a **Colours off** switch.
+Each constituency is now coloured by its **current** MLA's party. A by-election winner counts as the current MLA. There's a legend with the seats each party holds, and a **Colours off** switch.
 
-### How the colours were chosen fairly
+### What a choropleth map is
 
-- **Familiar colours:** INC blue, BJP saffron and JD(S) green, as they're usually shown.
-- **Neutral greys** for independents and small parties. Each grey has a clearly different lightness.
-- **The same treatment for every party:** the same see-through strength on the map and the same label shape. No party gets the site's own red or gold.
-- **Counted from the data:** the legend's numbers come from the data and must add up to 224.
-- **Never colour alone:** the party's name is always written too, in the hover label, the panel and the legend.
+A **choropleth map** ("area-colour map") fills each area with a colour that stands for something about it, here the party of its representative. One look shows patterns no table can, such as which regions lean which way.
 
-### Testing colours for colour blindness
+But a choropleth map can mislead:
+- **Big areas look important.** A huge rural seat and a tiny city seat each elect **one** MLA, yet the big one covers far more of the map. That's why the legend gives **seat counts**, not areas.
+- **The colours themselves send messages.** A party in bright red can look "alarming", and one in pale grey can look "unimportant". So the colours have to be chosen carefully and fairly, below.
 
-About 1 in 12 men can't tell some colours apart. A script **simulates** the three main kinds of colour blindness and measures how different two colours look, called **ΔE** ("delta E"). Above about 10 is easy to tell apart.
+How it's drawn: MapLibre gives each shape its fill colour with a **match rule** ("if the constituency number is one of these, use blue…"). The rule is built from the election data, never typed in by hand.
 
-`npm run check:data` checks:
-- every pair of party colours, and each colour against the plain map;
-- text contrast on every label is at least **4.5 to 1**.
+### Legends: the map's key
 
-It caught one problem: the lightest grey was too close to the map's background for one type of colour blindness, so I made it a little darker.
+A map without a legend is a puzzle. Mine shows, for each party:
+- a **colour swatch** (a small square of the colour);
+- its name: ECI's short name, like **INC**, where ECI has one, otherwise the full name (no made-up abbreviations);
+- **how many seats** it holds now.
+
+Rules I follow:
+- **Counted from the data, never typed:** the counts must add up to **224** (or **28** on the Lok Sabha map), or the data build stops.
+- **Biggest first:** sorted by seats, so the order comes from the data, not from me.
+- **Source shown under the legend:** "Colours show the current representative's party. Source: Election Commission of India."
+
+### Using colour fairly
+
+- **Familiar colours:** INC blue, BJP saffron and JD(S) green, as they're usually shown, so people don't have to relearn them.
+- **The same treatment for every party:** the same see-through strength on the map, the same label shape and size, and the same thin white borders. No party gets a brighter or bolder style.
+- **No party in the site's own colours:** the site's brand red and gold aren't used for any party. The "selected" border is dark, so it never looks like a party colour.
+- **Neutral greys for independents and small parties,** each a clearly different lightness, so none looks like a big party or an empty area.
+- **No surprises:** if a seat ever goes to a party without a chosen colour, the data build **stops** until one is chosen on purpose.
+
+### Accessibility and colour blindness
+
+About **1 in 12 men** and **1 in 200 women** have some colour blindness. The most common kind makes red and green hard to tell apart. So:
+1. **Never rely on colour alone.** The party's name is always in text: the hover label ("Harapanahalli (104) · Vijayanagara · IND"), the panel, and the legend.
+2. **Test the colours with a simulation.** A script changes each colour the way it looks with **protanopia**, **deuteranopia** and **tritanopia** (the three main kinds), then measures how different each pair looks. That measure is **ΔE**; above about 10 is easy to tell apart. My closest pair scores 10.9.
+3. **Check text contrast.** Text on each coloured label must have a contrast of at least **4.5 to 1**, the standard for readable text. That's why JD(S) green uses white text and INC blue uses dark text.
+4. **Repeat the tests automatically.** `npm run check:data` runs all of these, so a future colour change can't quietly break them.
+
+**The test caught a real problem:** my first light grey looked almost the same as the map background for people with tritanopia (ΔE 3), so a seat in that colour would have looked empty. I darkened it.
+
+### Toggles: letting people turn colours off
+
+Some people find a coloured map too busy, or want to look at the boundaries without party politics. The **Colours off** button switches back to the plain map. The labels in the panel turn neutral too, and the legend keeps its counts.
+
+Two kinds of switch on this page:
+
+| | "Colours off" | "Assembly \| Lok Sabha" |
+|---|---|---|
+| What it is | A **button** that flips something on or off | A **radio group**: choose one of two |
+| Keyboard | Tab to it, then Enter or Space | Tab to it, then the arrow keys |
+| What it changes | Only how things look | The map, and the web address |
+
+Choosing the right pattern matters: screen readers tell people what each one is and how to use it.
 
 ### New words
 
 | Word | Meaning |
 |---|---|
+| **Choropleth map** | A map where each area is filled with a colour that stands for something about it. |
 | **Legend** | The key that explains what each colour on a map means. |
+| **Swatch** | A small square showing one colour. |
 | **Colour blindness simulation** | Changing colours the way a colour-blind eye sees them, to test a design. |
+| **Protanopia, deuteranopia, tritanopia** | The three main kinds of colour blindness: red-weak, green-weak and blue-weak. |
 | **ΔE (delta E)** | A number for how different two colours look to people. |
 | **Contrast ratio** | How much lighter one colour is than another; 4.5 to 1 or more keeps text readable. |
+| **Toggle** | A control that switches something on and off. |
 | **Paint property** | A MapLibre setting for how a layer is drawn, such as its fill colour. It can change without reloading the map. |
 
 ## 19 December 2026: Assembly and Lok Sabha maps
 
 A switch above the map changes between **Assembly (224 MLAs)** and **Lok Sabha (28 MPs)**. Each of the 28 Lok Sabha seats has its own link, such as `/explore/lok-sabha/mysore`. Its panel shows the MP and the 8 assembly constituencies inside it; clicking one opens it on the assembly map.
+
+### How the Lok Sabha map is built
+
+- **Boundaries:** each Lok Sabha seat is made of exactly **8 assembly constituencies**, so its boundary was made by joining those 8 shapes (from DataMeet's data).
+- **Two sets of layers:** the map has one set of layers for assembly seats and one for Lok Sabha seats. The switch shows one set and hides the other (**layer visibility**), so nothing reloads.
+- **Same colour rules:** Lok Sabha seats are coloured by the MP's party, using the same colours and the same fairness and accessibility tests. Their legend must add up to **28**: BJP 17, INC 9, JD(S) 2.
+- **The panel:** a Lok Sabha seat's panel shows its MP, and lists its 8 assembly constituencies as links. That's how the two maps connect: Lok Sabha seat → assembly constituency → its MLA.
+- **Checked by the data check:** `npm run check:data` confirms every assembly constituency belongs to **exactly one** Lok Sabha seat, the right one.
 
 ### The address decides everything
 
