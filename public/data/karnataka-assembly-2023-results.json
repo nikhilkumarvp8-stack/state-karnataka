@@ -325,7 +325,30 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230605164900/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS102.htm",
-      "snapshot_date": "2023-06-05"
+      "snapshot_date": "2023-06-05",
+      "current_mla": {
+        "name": "UMESH HULLAPPA METI",
+        "party": "Indian National Congress",
+        "votes": 98919,
+        "margin": 22332,
+        "runner_up": "CHARANTIMATH VEERABHADRAYYA (VEERANNA)",
+        "runner_up_party": "Bharatiya Janata Party",
+        "runner_up_votes": 76587,
+        "total_votes_including_nota": 178531,
+        "by_election": "Results May-2026",
+        "poll_date": "2026-04-09",
+        "result_declared_on": "2026-05-04",
+        "results_page_last_updated": "06:18 am On 05/05/2026",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20260505005005/https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S1024.htm",
+        "snapshot_date": "2026-05-05",
+        "vote_table_source_url": "https://web.archive.org/web/20260505005437/https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS1024.htm",
+        "vote_table_snapshot_date": "2026-05-05",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20260506221528/https://results.eci.gov.in/ResultAcByeMay2026/index.htm",
+          "ECI statistical report spreadsheet: https://www.eci.gov.in/eci-backend/public//all_files/election_report/Bye_Election_to_8_Assembly_Constituencies_March_to_May_2026_2026/Karnataka-24-Bagalkot_1778142813.xlsx"
+        ]
+      }
     },
     {
       "ac_no": 25,
@@ -481,7 +504,29 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230605171000/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1020.htm",
-      "snapshot_date": "2023-06-05"
+      "snapshot_date": "2023-06-05",
+      "current_mla": {
+        "name": "RAJA VENUGOPAL NAIK",
+        "party": "Indian National Congress",
+        "votes": 114886,
+        "margin": 18320,
+        "runner_up": "NARASIMHA NAYAK",
+        "runner_up_party": "Bharatiya Janata Party",
+        "runner_up_votes": 96566,
+        "total_votes_including_nota": 215299,
+        "by_election": "Results June-2024",
+        "poll_date": null,
+        "result_declared_on": null,
+        "results_page_last_updated": "08:55 am On 05/06/2024",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20251106202041/https://results.eci.gov.in/AcResultByeJune2024/candidateswise-S1036.htm",
+        "snapshot_date": "2025-11-06",
+        "vote_table_source_url": "https://web.archive.org/web/20251106202121/https://results.eci.gov.in/AcResultByeJune2024/ConstituencywiseS1036.htm",
+        "vote_table_snapshot_date": "2025-11-06",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20251106202039/https://results.eci.gov.in/AcResultByeJune2024/index.htm"
+        ]
+      }
     },
     {
       "ac_no": 37,
@@ -1092,7 +1137,29 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230605173221/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1019.htm",
-      "snapshot_date": "2023-06-05"
+      "snapshot_date": "2023-06-05",
+      "current_mla": {
+        "name": "PATHAN YASIRAHMEDKHAN",
+        "party": "Indian National Congress",
+        "votes": 100756,
+        "margin": 13448,
+        "runner_up": "BHARATH BOMMAI",
+        "runner_up_party": "Bharatiya Janata Party",
+        "runner_up_votes": 87308,
+        "total_votes_including_nota": 192254,
+        "by_election": "Results November-2024",
+        "poll_date": null,
+        "result_declared_on": null,
+        "results_page_last_updated": "11:15 pm On 23/11/2024",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20251106201824/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1083.htm",
+        "snapshot_date": "2025-11-06",
+        "vote_table_source_url": "https://web.archive.org/web/20251106202122/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1083.htm",
+        "vote_table_snapshot_date": "2025-11-06",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20251106201823/https://results.eci.gov.in/ResultAcByeNov2024/index.htm"
+        ]
+      }
     },
     {
       "ac_no": 84,
@@ -1248,7 +1315,29 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230605173221/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS1019.htm",
-      "snapshot_date": "2023-06-05"
+      "snapshot_date": "2023-06-05",
+      "current_mla": {
+        "name": "E ANNAPOORNA",
+        "party": "Indian National Congress",
+        "votes": 93616,
+        "margin": 9649,
+        "runner_up": "BANGARA HANUMANTHA",
+        "runner_up_party": "Bharatiya Janata Party",
+        "runner_up_votes": 83967,
+        "total_votes_including_nota": 180205,
+        "by_election": "Results November-2024",
+        "poll_date": null,
+        "result_declared_on": null,
+        "results_page_last_updated": "11:15 pm On 23/11/2024",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20251106201809/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1095.htm",
+        "snapshot_date": "2025-11-06",
+        "vote_table_source_url": "https://web.archive.org/web/20251106201841/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1095.htm",
+        "vote_table_snapshot_date": "2025-11-06",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20251106201823/https://results.eci.gov.in/ResultAcByeNov2024/index.htm"
+        ]
+      }
     },
     {
       "ac_no": 96,
@@ -1404,7 +1493,30 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230605172853/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS106.htm",
-      "snapshot_date": "2023-06-05"
+      "snapshot_date": "2023-06-05",
+      "current_mla": {
+        "name": "SAMARTH SHAMANUR MALLIKARJUNA",
+        "party": "Indian National Congress",
+        "votes": 69578,
+        "margin": 5708,
+        "runner_up": "SHRINIVASA T. DASAKARIYAPPA",
+        "runner_up_party": "Bharatiya Janata Party",
+        "runner_up_votes": 63870,
+        "total_votes_including_nota": 158318,
+        "by_election": "Results May-2026",
+        "poll_date": "2026-04-09",
+        "result_declared_on": "2026-05-04",
+        "results_page_last_updated": "06:18 am On 05/05/2026",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20260505005009/https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S10107.htm",
+        "snapshot_date": "2026-05-05",
+        "vote_table_source_url": "https://web.archive.org/web/20260505005451/https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS10107.htm",
+        "vote_table_snapshot_date": "2026-05-05",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20260506221528/https://results.eci.gov.in/ResultAcByeMay2026/index.htm",
+          "ECI statistical report spreadsheet: https://www.eci.gov.in/eci-backend/public//all_files/election_report/Bye_Election_to_8_Assembly_Constituencies_March_to_May_2026_2026/Karnataka-107-Davanagere_south_1778142813.xlsx"
+        ]
+      }
     },
     {
       "ac_no": 108,
@@ -2418,7 +2530,29 @@
       "status": "Result Declared",
       "source": "ECI results page via Wayback Machine",
       "source_url": "https://web.archive.org/web/20230621184920/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS105.htm",
-      "snapshot_date": "2023-06-21"
+      "snapshot_date": "2023-06-21",
+      "current_mla": {
+        "name": "C P YOGEESHWARA",
+        "party": "Indian National Congress",
+        "votes": 112642,
+        "margin": 25413,
+        "runner_up": "NIKHIL KUMARASWAMY",
+        "runner_up_party": "Janata Dal (Secular)",
+        "runner_up_votes": 87229,
+        "total_votes_including_nota": 207347,
+        "by_election": "Results November-2024",
+        "poll_date": null,
+        "result_declared_on": null,
+        "results_page_last_updated": "11:15 pm On 23/11/2024",
+        "source": "ECI results page via Wayback Machine",
+        "source_url": "https://web.archive.org/web/20251106201817/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S10185.htm",
+        "snapshot_date": "2025-11-06",
+        "vote_table_source_url": "https://web.archive.org/web/20251106202013/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS10185.htm",
+        "vote_table_snapshot_date": "2025-11-06",
+        "cross_checked_with": [
+          "ECI overview page: https://web.archive.org/web/20251106201823/https://results.eci.gov.in/ResultAcByeNov2024/index.htm"
+        ]
+      }
     },
     {
       "ac_no": 186,
@@ -2927,5 +3061,10 @@
       "source_url": "https://web.archive.org/web/20230605174718/https://results.eci.gov.in/ResultAcGenMay2023/statewiseS108.htm",
       "snapshot_date": "2023-06-05"
     }
+  ],
+  "current_mla_note": "For seats that have had a by-election since 2023, current_mla holds the by-election winner (ECI results pages via the Wayback Machine, checked against ECI's overview pages and, for 2026, ECI's statistical report). Built by scripts/build-byelection-results.mjs.",
+  "byelection_sources_manifests": [
+    "data/sources/eci-wayback-byelections/manifest.json",
+    "data/sources/eci-statistical-byelections-2026/manifest.json"
   ]
 }

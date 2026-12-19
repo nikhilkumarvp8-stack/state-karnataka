@@ -1,0 +1,157 @@
+{
+  "description": "Untouched copies of ECI by-election results pages (results.eci.gov.in) for Karnataka assembly seats, as saved by the Internet Archive Wayback Machine. Downloaded with the id_ flag, so the bytes are the original page without the Wayback toolbar.",
+  "source": "ECI results page via Wayback Machine",
+  "downloaded_on": "2026-12-19",
+  "files": [
+    {
+      "file": "AcResultByeJune2024/ConstituencywiseS1036.htm",
+      "original_url": "https://results.eci.gov.in/AcResultByeJune2024/ConstituencywiseS1036.htm",
+      "snapshot_timestamp": "20251106202121",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106202121/https://results.eci.gov.in/AcResultByeJune2024/ConstituencywiseS1036.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 9743,
+      "sha256": "b5c9d96eb1ab379e7a9faea763c9e9380a73b178e3dafb8579b9c07cf7999ba6"
+    },
+    {
+      "file": "AcResultByeJune2024/candidateswise-S1036.htm",
+      "original_url": "https://results.eci.gov.in/AcResultByeJune2024/candidateswise-S1036.htm",
+      "snapshot_timestamp": "20251106202041",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106202041/https://results.eci.gov.in/AcResultByeJune2024/candidateswise-S1036.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 16445,
+      "sha256": "bb89aec8ba19780378823181406a9cad84ddb6c02fcf099b93c52867e26ed79d"
+    },
+    {
+      "file": "ResultAcByeNov2024/ConstituencywiseS1083.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1083.htm",
+      "snapshot_timestamp": "20251106202122",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106202122/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1083.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 10084,
+      "sha256": "a85261866e45bc889bba4e59cbc169a92c7501f3d5aeb7ff9cb0f10cb1b1c7a6"
+    },
+    {
+      "file": "ResultAcByeNov2024/candidateswise-S1083.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1083.htm",
+      "snapshot_timestamp": "20251106201824",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106201824/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1083.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 20588,
+      "sha256": "0b5861a5d87688f80f501ae32308d89e7a9b8970485d0d9d64994a34ff6a5a58"
+    },
+    {
+      "file": "ResultAcByeNov2024/ConstituencywiseS1095.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1095.htm",
+      "snapshot_timestamp": "20251106201841",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106201841/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS1095.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 9751,
+      "sha256": "25bc68eb292cb261c9fbf8fdb88effee54c51f5967de990a4032e7660a5b332d"
+    },
+    {
+      "file": "ResultAcByeNov2024/candidateswise-S1095.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1095.htm",
+      "snapshot_timestamp": "20251106201809",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106201809/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S1095.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 18054,
+      "sha256": "222f7a3c31c9d7c959fdff7ccbe9af8e32455af3516c9f9f7cf92339093f5da1"
+    },
+    {
+      "file": "ResultAcByeNov2024/ConstituencywiseS10185.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS10185.htm",
+      "snapshot_timestamp": "20251106202013",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106202013/https://results.eci.gov.in/ResultAcByeNov2024/ConstituencywiseS10185.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 13331,
+      "sha256": "54c6f33fd1dd0370f988776009217b7dde66b81b0016b4cdc87426bb5b307f7b"
+    },
+    {
+      "file": "ResultAcByeNov2024/candidateswise-S10185.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S10185.htm",
+      "snapshot_timestamp": "20251106201817",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106201817/https://results.eci.gov.in/ResultAcByeNov2024/candidateswise-S10185.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 49132,
+      "sha256": "d5c7033304725856f3e8202ed8bcbd9904b609aa694a0e8994b315879bb3c01d"
+    },
+    {
+      "file": "ResultAcByeMay2026/ConstituencywiseS1024.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS1024.htm",
+      "snapshot_timestamp": "20260505005437",
+      "snapshot_date": "2026-05-05",
+      "snapshot_url": "https://web.archive.org/web/20260505005437/https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS1024.htm",
+      "page_last_updated": "06:24 am On 05/05/2026",
+      "bytes": 10140,
+      "sha256": "bc6c013540947250a9dbe4d42844613279c9d1338eb64c8eea4ed9840101d165"
+    },
+    {
+      "file": "ResultAcByeMay2026/candidateswise-S1024.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S1024.htm",
+      "snapshot_timestamp": "20260505005005",
+      "snapshot_date": "2026-05-05",
+      "snapshot_url": "https://web.archive.org/web/20260505005005/https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S1024.htm",
+      "page_last_updated": "06:18 am On 05/05/2026",
+      "bytes": 21526,
+      "sha256": "cdd8a4d351a595e1d39a263b7093ed54eccbce0c9b663324427d49574e11d2d4"
+    },
+    {
+      "file": "ResultAcByeMay2026/ConstituencywiseS10107.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS10107.htm",
+      "snapshot_timestamp": "20260505005451",
+      "snapshot_date": "2026-05-05",
+      "snapshot_url": "https://web.archive.org/web/20260505005451/https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS10107.htm",
+      "page_last_updated": "06:24 am On 05/05/2026",
+      "bytes": 12392,
+      "sha256": "64de87ee3d24fdd6625a0a407dc0e7475d1bbf9312b6069784d2cc76ab310a8e"
+    },
+    {
+      "file": "ResultAcByeMay2026/candidateswise-S10107.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S10107.htm",
+      "snapshot_timestamp": "20260505005009",
+      "snapshot_date": "2026-05-05",
+      "snapshot_url": "https://web.archive.org/web/20260505005009/https://results.eci.gov.in/ResultAcByeMay2026/candidateswise-S10107.htm",
+      "page_last_updated": "06:18 am On 05/05/2026",
+      "bytes": 41338,
+      "sha256": "efc91e83c34f3474c47a904142ef8a535e89cfa070ab6bcbfa3c691fe7774a8d"
+    },
+    {
+      "file": "AcResultByeJune2024/index.htm",
+      "original_url": "https://results.eci.gov.in/AcResultByeJune2024/index.htm",
+      "snapshot_timestamp": "20251106202039",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106202039/https://results.eci.gov.in/AcResultByeJune2024/index.htm",
+      "page_last_updated": "08:55 am On 05/06/2024",
+      "bytes": 26746,
+      "sha256": "7d6308856380e89c0b1bbf15bb6c140976053163095fcac1ea2db035af2f9e15"
+    },
+    {
+      "file": "ResultAcByeNov2024/index.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeNov2024/index.htm",
+      "snapshot_timestamp": "20251106201823",
+      "snapshot_date": "2025-11-06",
+      "snapshot_url": "https://web.archive.org/web/20251106201823/https://results.eci.gov.in/ResultAcByeNov2024/index.htm",
+      "page_last_updated": "11:15 pm On 23/11/2024",
+      "bytes": 45123,
+      "sha256": "91224e8146f446a6b26a9ac8c89387ece6c7d05a4a9a23a6a1b2d9ae88cdf7d3"
+    },
+    {
+      "file": "ResultAcByeMay2026/index.htm",
+      "original_url": "https://results.eci.gov.in/ResultAcByeMay2026/index.htm",
+      "snapshot_timestamp": "20260506221528",
+      "snapshot_date": "2026-05-06",
+      "snapshot_url": "https://web.archive.org/web/20260506221528/https://results.eci.gov.in/ResultAcByeMay2026/index.htm",
+      "page_last_updated": "04:18 pm On 05/05/2026",
+      "bytes": 13501,
+      "sha256": "3772743a3b0f55ca15672e518ee3ce3bcf5a8af61c1c92e1ce8fa2657c6a4f0a"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "description": "ECI statistical report (index card) spreadsheets for the Karnataka seats in the March-May 2026 bye-elections, downloaded directly from eci.gov.in.",
+  "source": "ECI statistical report (eci.gov.in)",
+  "report_page": "https://www.eci.gov.in/statistical-report/be/2026/17",
+  "report_title": "Bye-elections of 7 (Seven) Assembly Constituencies of Gujarat, Karnataka, Maharashtra, Nagaland and Tripura",
+  "downloaded_on": "2026-12-19",
+  "files": [
+    {
+      "file": "Karnataka-107.xlsx",
+      "file_url": "https://www.eci.gov.in/eci-backend/public//all_files/election_report/Bye_Election_to_8_Assembly_Constituencies_March_to_May_2026_2026/Karnataka-107-Davanagere_south_1778142813.xlsx",
+      "bytes": 11366,
+      "sha256": "e5e64df339cdadf2cfa1f75a6f16e70be49bea3c3b308c7dfbfff6d22f8b5155",
+      "original_file_name": "Karnataka-107-Davanagere_south_1778142813.xlsx"
+    },
+    {
+      "file": "Karnataka-24.xlsx",
+      "file_url": "https://www.eci.gov.in/eci-backend/public//all_files/election_report/Bye_Election_to_8_Assembly_Constituencies_March_to_May_2026_2026/Karnataka-24-Bagalkot_1778142813.xlsx",
+      "bytes": 10252,
+      "sha256": "9e8496f2b257449d8c9680f83378dbc2246229570788d441a76cfa2026ed1b57",
+      "original_file_name": "Karnataka-24-Bagalkot_1778142813.xlsx"
+    }
+  ],
+  "note": "Files are saved under shorter names (file) to fit Windows path limits; original_file_name and file_url give ECI's names. Contents are unchanged (see sha256)."
+}
