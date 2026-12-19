@@ -405,7 +405,7 @@ To try it with a real screen reader on Windows: **Ctrl + Windows + Enter** start
 ### The golden rule: never type election facts by hand
 
 Every name and number was **copied by a script from a downloaded official file**, never typed in or remembered.
-- The original files are kept **untouched** in `data/sources/`, with a **manifest** (where each came from, when, and its fingerprint).
+- The original files are kept **untouched** in `data/sources/` on my laptop. Only their **manifests** (where each came from, when, and its fingerprint) go on GitHub, because ECI's terms say its content is its property. `npm run data:fetch-sources` downloads them again and checks the fingerprints.
 - If a fact isn't in a file, it stays **empty**. For example, the 2024 by-elections have no poll date in our sources, so none is shown.
 
 ### Where the files came from

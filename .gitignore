@@ -42,3 +42,13 @@ next-env.d.ts
 
 # MapLibre worker, copied from node_modules by scripts/copy-maplibre-worker.mjs
 /public/maplibre/
+
+# Copies of the Election Commission of India's own pages and spreadsheets are kept
+# only on this computer, not on GitHub (ECI's terms say its content is its
+# property). Only the manifests (links + fingerprints) are shared; anyone can
+# re-download the originals with: npm run data:fetch-sources
+/data/sources/**
+!/data/sources/**/
+!/data/sources/**/manifest.json
+!/data/sources/**/conversions.json
+!/data/sources/README.md

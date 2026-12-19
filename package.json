@@ -17,7 +17,8 @@
     "data:byelections": "node scripts/build-byelection-results.mjs",
     "data:results": "npm run data:results2023 && npm run data:byelections && npm run data:loksabha2024 && npm run data:panel",
     "data:loksabha2024": "node scripts/build-loksabha-results-2024.mjs",
-    "data:panel": "node scripts/build-panel-results.mjs"
+    "data:panel": "node scripts/build-panel-results.mjs",
+    "data:fetch-sources": "node scripts/fetch-sources.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",
