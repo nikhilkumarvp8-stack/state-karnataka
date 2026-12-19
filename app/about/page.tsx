@@ -254,6 +254,15 @@ export default function AboutPage() {
             </Card>
           </section>
         </div>
+
+        {/* Disclaimer, at the very end of the page (same wording as the README) */}
+        <section aria-labelledby="disclaimer" className="mt-16 max-w-3xl">
+          <SectionHeading id="disclaimer">Disclaimer</SectionHeading>
+          <p className="mt-6 rounded-2xl border border-ink/15 bg-cream px-6 py-5 leading-relaxed text-ink/80">
+            An independent, non-partisan learning project. Not affiliated with the Election
+            Commission of India, any political party, or State (state.com).
+          </p>
+        </section>
       </div>
     </div>
   );
