@@ -1,0 +1,29 @@
+{
+  "source": "Wikidata Query Service (query.wikidata.org)",
+  "licence": "CC0 1.0 (public domain)",
+  "purpose": "Cross-check only; not shown on the site.",
+  "downloaded_on": "2026-12-23",
+  "files": [
+    {
+      "file": "assembly.json",
+      "query": "SELECT ?item ?en ?kn WHERE { ?item wdt:P31 wd:Q54375457 .\n    OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)=\"en\") }\n    OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn)=\"kn\") } }",
+      "rows": 224,
+      "with_kannada": 40,
+      "sha256": "6641605cbf6b799c5b2ced2cd527d810741d5932925e851d771a4ed47738bbc7"
+    },
+    {
+      "file": "lokSabha.json",
+      "query": "SELECT ?item ?en ?kn WHERE { wd:Q3939251 wdt:P31 ?type . ?item wdt:P31 ?type ; wdt:P131 wd:Q1185 .\n    OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)=\"en\") }\n    OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn)=\"kn\") } }",
+      "rows": 28,
+      "with_kannada": 28,
+      "sha256": "aedab2a53d394cac96ceaa5a34928626471c244396fcd709247f0ad302a2084f"
+    },
+    {
+      "file": "districts.json",
+      "query": "SELECT ?item ?en ?kn WHERE { ?item wdt:P31 wd:Q1149652 . { ?item wdt:P131 wd:Q1185 } UNION { ?item wdt:P131 ?division . ?division wdt:P131 wd:Q1185 }\n    OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)=\"en\") }\n    OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn)=\"kn\") } }",
+      "rows": 32,
+      "with_kannada": 32,
+      "sha256": "3008977f7af1632604a7c985294abde8a5d0de8088549c54bda8e4b5045aec9d"
+    }
+  ]
+}

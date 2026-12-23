@@ -52,3 +52,5 @@ next-env.d.ts
 !/data/sources/**/manifest.json
 !/data/sources/**/conversions.json
 !/data/sources/README.md
+# Wikidata is public domain (CC0), so its snapshot is shared
+!/data/sources/wikidata-kannada-labels/*.json

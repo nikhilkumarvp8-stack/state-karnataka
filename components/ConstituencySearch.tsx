@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type Ref } from "react";
-import { constituencies, findByNumber, type ConstituencyLink } from "@/lib/constituencies";
+import { constituencies, findByNumber, placeName, type ConstituencyLink } from "@/lib/constituencies";
 import { loadSeatResults, type SeatResultsData } from "./SeatResults";
 import { useI18n } from "./I18nProvider";
 import { format, rich } from "@/lib/i18n/format";
@@ -84,18 +84,52 @@ function classify(query: string): PinQuery {
 }
 
 // "K.R. Pura" and "kr pura" should both match "K.R.Pura": compare letters and numbers
-// only (Kannada letters are kept, so "ಮೈಸೂರು" finds the Mysuru district)
+// only. Kannada letters are kept, so "ಮೈಸೂರು" works too.
 const simplify = (text: string) => text.toLowerCase().replace(/[^a-z0-9\u0C80-\u0CFF]/g, "");
 
-function matches(c: ConstituencyLink, query: string) {
+// ECI still uses some old English spellings ("Gulbarga Uttar", "Mangalore").
+// These let today's spellings find them too: "Kalaburagi" also searches "Gulbarga".
+const NEW_SPELLINGS: [string, string][] = [
+  ["bengaluru", "bangalore"],
+  ["belagavi", "belgaum"],
+  ["vijayapura", "bijapur"],
+  ["kalaburagi", "gulbarga"],
+  ["ballari", "bellary"],
+  ["shivamogga", "shimoga"],
+  ["tumakuru", "tumkur"],
+  ["mangaluru", "mangalore"],
+  ["chikkamagaluru", "chikmagalur"],
+  ["mysuru", "mysore"],
+  ["hubballi", "hubli"],
+];
+
+// Everything a constituency can be found by, best match first: its own names
+// (English and Kannada), then its district, then its Lok Sabha seat
+const searchText = new Map(
+  constituencies.map((c) => [
+    c.ac_no,
+    [
+      [c.name, c.name_kn],
+      [c.district, c.district_kn],
+      [c.pc_name, c.pc_name_kn],
+    ].map((names) => names.map(simplify)),
+  ]),
+);
+
+// 0 = the name matches, 1 = the district, 2 = the Lok Sabha seat, -1 = no match
+function matchRank(c: ConstituencyLink, query: string): number {
   const q = simplify(query);
-  if (!q) return true; // empty search: show the whole list
-  return (
-    simplify(c.name).includes(q) ||
-    simplify(c.district).includes(q) ||
-    simplify(c.district_kn).includes(q) ||
-    String(c.ac_no) === q
-  );
+  if (!q || String(c.ac_no) === q) return 0; // empty search shows the whole list
+  const queries = [q, ...NEW_SPELLINGS.filter(([now]) => q.includes(now)).map(([now, old]) => q.replace(now, old))];
+  return searchText.get(c.ac_no)!.findIndex((names) => names.some((text) => queries.some((x) => text.includes(x))));
+}
+
+function search(query: string): ConstituencyLink[] {
+  return constituencies
+    .map((c) => ({ c, rank: matchRank(c, query) }))
+    .filter((x) => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.c.ac_no - b.c.ac_no)
+    .map((x) => x.c);
 }
 
 const linkClass =
@@ -143,7 +177,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
   }, [wantsPinData, pinIndex, seatData]);
 
   const { pinResult, results } = useMemo(() => {
-    if (!pinMode) return { pinResult: null, results: constituencies.filter((c) => matches(c, query)) };
+    if (!pinMode) return { pinResult: null, results: search(query) };
     const found = pinQuery.kind === "pin" && pinIndex ? lookUpPin(pinIndex, pinQuery.pin) : null;
     return { pinResult: found, results: [] as ConstituencyLink[] };
   }, [query, pinMode, pinQuery, pinIndex]);
@@ -243,7 +277,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
       pinSentence = format(pinResult.offices === 1 ? t.pin.noLocationOne : t.pin.noLocationMany, { pin, district, n: pinResult.offices });
     } else if (pinResult.seats.length === 1) {
       const c = pinResult.seats[0].c;
-      pinSentence = format(t.pin.one, { pin, name: c.name, number: c.ac_no });
+      pinSentence = format(t.pin.one, { pin, name: placeName(c, locale), number: c.ac_no });
     } else {
       pinSentence = format(t.pin.several, { pin });
     }
@@ -313,8 +347,8 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
                 i === active ? "bg-brand-gold/30" : ""
               }`}
             >
-              <span lang={english} className="font-semibold">
-                {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
+              <span className="font-semibold">
+                {placeName(c, locale)} <span className="font-normal text-ink/70">({c.ac_no})</span>
               </span>
               {c.ac_no === selectedId && <span className="sr-only"> {t.search.currentlyOpen}</span>}
               <span className="ml-auto shrink-0 text-xs text-ink/70">{locale === "kn" ? c.district_kn : c.district}</span>
@@ -355,8 +389,8 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
                       className="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-red"
                     >
                       <span className="min-w-0">
-                        <span lang={english} className="block font-semibold">
-                          {c.name} <span className="font-normal text-ink/70">({c.ac_no})</span>
+                        <span className="block font-semibold">
+                          {placeName(c, locale)} <span className="font-normal text-ink/70">({c.ac_no})</span>
                         </span>
                         {c.ac_no === selectedId && <span className="sr-only"> {t.search.currentlyOpen}</span>}
                         {mla && (

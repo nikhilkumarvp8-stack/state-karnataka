@@ -1,3 +1,4 @@
+import { placeName } from "@/lib/constituencies";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExploreProgress from "@/components/ExploreProgress";
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const { locale, t } = await getDictionary();
   const s = findLokSabhaBySlug(slug);
   if (!s) return { title: t.meta.notFound.pc }; // never repeat the unknown address
-  const values = { name: s.name, number: s.pc_no, count: s.ac_nos.length };
+  const values = { name: placeName(s, locale), number: s.pc_no, count: s.ac_nos.length };
   const description = format(t.meta.pc.description, values);
   const title = format(t.meta.pc.title, values);
   const shareTitle = `${title}${s.reserved ? ` · ${s.reserved}` : ""}`;

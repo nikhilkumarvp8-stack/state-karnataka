@@ -23,6 +23,10 @@ const districtKannada = new Map(
 );
 const LS_OUTPUT = "lib/loksabha.json";
 
+// Kannada constituency names, by number. Not official yet: see the "_about"
+// note in that file and docs/i18n/kannada-place-names.md.
+const KANNADA_NAMES = JSON.parse(readFileSync("data/kannada-names.json", "utf8"));
+
 // "C.V. Raman Nagar" -> "c-v-raman-nagar": lower case, and every run of
 // characters that isn't a letter or number becomes a single hyphen.
 function slugify(name) {
@@ -51,11 +55,13 @@ const list = features
     ac_no: p.ac_no,
     slug: slugify(p.name),
     name: p.name,
+    name_kn: KANNADA_NAMES.assembly[p.ac_no] ?? null,
     reserved: p.reserved,
     district: p.district,
     district_kn: districtKannada.get(p.district) ?? null,
     pc_no: p.pc_no,
     pc_name: p.pc_name,
+    pc_name_kn: KANNADA_NAMES.lokSabha[p.pc_no] ?? null,
     pc_reserved: p.pc_reserved,
     // Where to write the name on the map, and the box around the shape
     // (for zooming to it). With these here, the map never has to read the
@@ -67,6 +73,8 @@ const list = features
 
 const noKannada = [...new Set(list.filter((c) => !c.district_kn).map((c) => c.district))];
 if (noKannada.length) throw new Error(`No Kannada name on the district map for: ${noKannada.join(", ")}`);
+const noKannadaName = list.filter((c) => !c.name_kn || !c.pc_name_kn).map((c) => c.ac_no);
+if (noKannadaName.length) throw new Error(`No Kannada name in data/kannada-names.json for constituencies: ${noKannadaName.join(", ")}`);
 
 // Every slug must be unique and non-empty, or two constituencies would share an address
 const seen = new Map();
@@ -90,6 +98,7 @@ const lsList = lsFeatures
     pc_no: p.pc_no,
     slug: slugify(p.name),
     name: p.name,
+    name_kn: KANNADA_NAMES.lokSabha[p.pc_no] ?? null,
     reserved: p.reserved,
     label: [p.label_lon, p.label_lat],
     bbox: boundingBox(geometry),
@@ -103,6 +112,7 @@ for (const s of lsList) {
   if (!s.slug) throw new Error(`Lok Sabha seat ${s.pc_no} has an empty slug`);
   if (lsSeen.has(s.slug)) throw new Error(`Lok Sabha slug "${s.slug}" is used by both ${lsSeen.get(s.slug)} and ${s.pc_no}`);
   lsSeen.set(s.slug, s.pc_no);
+  if (!s.name_kn) throw new Error(`No Kannada name in data/kannada-names.json for Lok Sabha seat ${s.pc_no}`);
   if (s.ac_nos.length === 0) throw new Error(`Lok Sabha seat ${s.pc_no} has no assembly constituencies`);
 }
 const covered = lsList.reduce((t, s) => t + s.ac_nos.length, 0);

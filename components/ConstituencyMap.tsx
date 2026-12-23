@@ -14,7 +14,7 @@ import ConstituencySearch from "./ConstituencySearch";
 import PartyLegend from "./PartyLegend";
 import { loadSeatResults, type SeatResultsData } from "./SeatResults";
 import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
-import { constituencies, constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
+import { constituencies, constituencyPath, findByNumber, findBySlug, placeName } from "@/lib/constituencies";
 import { LOK_SABHA_PATH, findLokSabhaByNumber, findLokSabhaBySlug, lokSabhaPath, lokSabhaSeats } from "@/lib/loksabha";
 import { localePath, splitLocale } from "@/lib/i18n/config";
 import { format } from "@/lib/i18n/format";
@@ -403,6 +403,9 @@ export default function ConstituencyMap() {
             features: constituencies.map((c) => ({
               type: "Feature",
               geometry: { type: "Point", coordinates: c.label },
+              // Always English: the map drawing library can't join Kannada letters
+              // correctly (it would show ಹುಬ್ಬಳ್ಳಿ as ಹುಬ್‌ಬಳ್‌ಳಿ). Kannada names are in the
+              // hover label, the panel and search instead.
               properties: { name: c.name },
             })),
           },
@@ -477,6 +480,9 @@ export default function ConstituencyMap() {
             features: lokSabhaSeats.map((ls) => ({
               type: "Feature",
               geometry: { type: "Point", coordinates: ls.label },
+              // Always English: the map drawing library can't join Kannada letters
+              // correctly (it would show ಹುಬ್ಬಳ್ಳಿ as ಹುಬ್‌ಬಳ್‌ಳಿ). Kannada names are in the
+              // hover label, the panel and search instead.
               properties: { name: ls.name },
             })),
           },
@@ -521,8 +527,11 @@ export default function ConstituencyMap() {
             const { name, ac_no, district } = feature.properties;
             // The party is always written in text, so colour is never the only clue
             const mla = resultsRef.current?.mla[ac_no];
-            const shownDistrict = wordsRef.current.locale === "kn" ? (findByNumber(Number(ac_no))?.district_kn ?? district) : district;
-            label.setText(`${name} (${ac_no}) · ${shownDistrict}${mla ? ` · ${mla.party_short ?? mla.party}` : ""}`);
+            const known = findByNumber(Number(ac_no));
+            const kannada = wordsRef.current.locale === "kn" && known;
+            const shownName = kannada ? known.name_kn : name;
+            const shownDistrict = kannada ? known.district_kn : district;
+            label.setText(`${shownName} (${ac_no}) · ${shownDistrict}${mla ? ` · ${mla.party_short ?? mla.party}` : ""}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
           label.getElement()?.setAttribute("aria-hidden", "true"); // mouse-only hint
@@ -549,7 +558,9 @@ export default function ConstituencyMap() {
             const { name, pc_no } = feature.properties;
             // The party is always written in text, so colour is never the only clue
             const mp = resultsRef.current?.mp[pc_no];
-            label.setText(`${format(wordsRef.current.t.map.hoverPc, { name, number: pc_no })}${mp ? ` · ${mp.party_short ?? mp.party}` : ""}`);
+            const seat = findLokSabhaByNumber(Number(pc_no));
+            const shownName = seat ? placeName(seat, wordsRef.current.locale) : name;
+            label.setText(`${format(wordsRef.current.t.map.hoverPc, { name: shownName, number: pc_no })}${mp ? ` · ${mp.party_short ?? mp.party}` : ""}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
           label.getElement()?.setAttribute("aria-hidden", "true");
@@ -687,8 +698,8 @@ export default function ConstituencyMap() {
     } else if (previous.isOpen && !isOpen && lastShown) {
       setAnnouncement(
         lastShown.kind === "assembly"
-          ? format(t.map.closed, { name: lastShown.constituency.name })
-          : format(t.map.closedPc, { name: lastShown.seat.name }),
+          ? format(t.map.closed, { name: placeName(lastShown.constituency, locale) })
+          : format(t.map.closedPc, { name: placeName(lastShown.seat, locale) }),
       );
     }
     setPrevious({ view, isOpen });

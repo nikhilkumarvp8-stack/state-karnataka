@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-228 pieces of text.
+234 pieces of text.
 
 ## nav
 
@@ -196,6 +196,7 @@ How to read it:
 | --- | --- | --- |
 | `panel.acEyebrow` | Assembly constituency {number} | ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ {number} |
 | `panel.pcEyebrow` | Lok Sabha constituency {number} | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ {number} |
+| `panel.officialName` | Official name (ECI): {name} | ಅಧಿಕೃತ ಹೆಸರು (ಚುನಾವಣಾ ಆಯೋಗ): {name} |
 | `panel.close` | Close details for {name} | {name} ವಿವರಗಳನ್ನು ಮುಚ್ಚಿ |
 | `panel.closeTitle` | Close (Esc) | ಮುಚ್ಚಿ (Esc) |
 | `panel.hint` | Constituency details. Press Escape or the close button to go back to the map. | ಕ್ಷೇತ್ರದ ವಿವರಗಳು. ನಕ್ಷೆಗೆ ಮರಳಲು Escape ಅಥವಾ ಮುಚ್ಚುವ ಬಟನ್ ಒತ್ತಿ. |
@@ -325,6 +326,11 @@ How to read it:
 | `about.sources.results.source` | Election Commission of India | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ |
 | `about.sources.results.licence` | Official public results, credited to ECI and linked to its source; see ECI's terms | ಅಧಿಕೃತ ಸಾರ್ವಜನಿಕ ಫಲಿತಾಂಶಗಳು, ECI ಗೆ ಮನ್ನಣೆ ನೀಡಿ ಅದರ ಮೂಲಕ್ಕೆ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ; ECI ಯ ನಿಯಮಗಳನ್ನು ನೋಡಿ |
 | `about.sources.results.changes` | Copied only names, parties, votes and margins, and checked them against a second ECI source. Every result shows its source and date. | ಹೆಸರುಗಳು, ಪಕ್ಷಗಳು, ಮತಗಳು ಮತ್ತು ಅಂತರಗಳನ್ನು ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ, ಮತ್ತು ಅವುಗಳನ್ನು ಇನ್ನೊಂದು ECI ಮೂಲದೊಂದಿಗೆ ಹೋಲಿಸಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಪ್ರತಿ ಫಲಿತಾಂಶವೂ ಅದರ ಮೂಲ ಮತ್ತು ದಿನಾಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ. |
+| `about.sources.kannadaNames.title` | Kannada constituency names | ಕ್ಷೇತ್ರಗಳ ಕನ್ನಡ ಹೆಸರುಗಳು |
+| `about.sources.kannadaNames.what` | The Kannada names of the 224 assembly and 28 Lok Sabha constituencies, shown on Kannada pages | 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳ ಕನ್ನಡ ಹೆಸರುಗಳು, ಕನ್ನಡ ಪುಟಗಳಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ |
+| `about.sources.kannadaNames.source` | Written for this site, not official (needs review) | ಈ ತಾಣಕ್ಕಾಗಿ ಬರೆದದ್ದು, ಅಧಿಕೃತವಲ್ಲ (ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ) |
+| `about.sources.kannadaNames.licence` | Part of this site's open data | ಈ ತಾಣದ ಮುಕ್ತ ದತ್ತಾಂಶದ ಭಾಗ |
+| `about.sources.kannadaNames.changes` | No official Kannada list could be downloaded, so these were written for this site and compared with Wikidata (CC0). The official English name (ECI) is always shown next to them. People's names are never translated. | ಯಾವುದೇ ಅಧಿಕೃತ ಕನ್ನಡ ಪಟ್ಟಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಹೆಸರುಗಳನ್ನು ಈ ತಾಣಕ್ಕಾಗಿ ಬರೆದು Wikidata (CC0) ಜೊತೆ ಹೋಲಿಸಲಾಗಿದೆ. ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಹೆಸರನ್ನು (ಚುನಾವಣಾ ಆಯೋಗ) ಯಾವಾಗಲೂ ಜೊತೆಯಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ವ್ಯಕ್ತಿಗಳ ಹೆಸರುಗಳನ್ನು ಎಂದಿಗೂ ಅನುವಾದಿಸುವುದಿಲ್ಲ. |
 | `about.boundariesNote` | Boundaries are simplified and for illustration only. They are not an official or legal map. You can {link} and read exactly how they were made. | ಗಡಿಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಕೇವಲ ಉದಾಹರಣೆಗಾಗಿ ತೋರಿಸಲಾಗಿದೆ. ಇದು ಅಧಿಕೃತ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ನಕ್ಷೆಯಲ್ಲ. ನೀವು {link}, ಮತ್ತು ಅವುಗಳನ್ನು ಹೇಗೆ ಮಾಡಲಾಯಿತು ಎಂಬುದನ್ನು ನಿಖರವಾಗಿ ಓದಬಹುದು. |
 | `about.boundariesLink` | download our data files | ನಮ್ಮ ದತ್ತಾಂಶ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು |
 | `about.whoHeading` | Who built this | ಇದನ್ನು ಯಾರು ನಿರ್ಮಿಸಿದರು |

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExploreProgress from "@/components/ExploreProgress";
-import { constituencies, constituencyPath, findBySlug } from "@/lib/constituencies";
+import { constituencies, constituencyPath, findBySlug, placeName } from "@/lib/constituencies";
 import { OG_LOCALE, localePath } from "@/lib/i18n/config";
 import { format } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
@@ -24,7 +24,7 @@ export async function generateMetadata({
   const c = findBySlug(slug);
   if (!c) return { title: t.meta.notFound.ac }; // never repeat the unknown address
   const district = locale === "kn" ? c.district_kn : c.district;
-  const values = { name: c.name, number: c.ac_no, district, lokSabha: c.pc_name };
+  const values = { name: placeName(c, locale), number: c.ac_no, district, lokSabha: locale === "kn" ? c.pc_name_kn : c.pc_name };
   const description = format(t.meta.ac.description, values);
   // The title people see on a shared link, e.g. "Sira (136) · Tumakuru"
   const shareTitle = format(t.meta.ac.shareTitle, values);

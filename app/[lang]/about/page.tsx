@@ -70,6 +70,7 @@ const dataSources: DataSource[] = [
     credit: pinManifest.attribution,
   },
   { key: "results", sourceUrl: "https://www.eci.gov.in/", licenceUrl: "https://www.eci.gov.in/terms-and-conditions" },
+  { key: "kannadaNames", sourceUrl: `${REPO_URL}/blob/main/docs/i18n/kannada-place-names.md`, licenceUrl: null },
 ];
 
 // A heading with the small gold bar above it, used for every section

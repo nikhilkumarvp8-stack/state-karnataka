@@ -3,24 +3,15 @@
 import Link from "next/link";
 import { useEffect, useRef, type Ref } from "react";
 import SeatResults, { loadSeatResults } from "./SeatResults";
-import { constituencyPath, findByNumber } from "@/lib/constituencies";
+import { constituencyPath, findByNumber, placeName, type ConstituencyLink } from "@/lib/constituencies";
 import type { LokSabhaSeat } from "@/lib/loksabha";
 import { localePath } from "@/lib/i18n/config";
-import { format } from "@/lib/i18n/format";
+import { format, rich } from "@/lib/i18n/format";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import { useI18n } from "./I18nProvider";
 
-// The details of one constituency, as stored in public/data/karnataka-assembly.geojson
-export type Constituency = {
-  ac_no: number;
-  name: string;
-  reserved: "SC" | "ST" | null;
-  district: string;
-  district_kn: string;
-  pc_no: number;
-  pc_name: string;
-  pc_reserved: "SC" | "ST" | null;
-};
+// The details of one assembly constituency, from the small list in lib/constituencies.json
+export type Constituency = Omit<ConstituencyLink, "slug" | "label" | "bbox">;
 
 // What the panel shows: an assembly constituency or a Lok Sabha constituency
 export type PanelItem =
@@ -57,7 +48,6 @@ function ReservedBadge({ reserved, t }: { reserved: "SC" | "ST" | null; t: Dicti
 // bottom on phones. It is always in the page, and slides out of view when closed.
 export default function ConstituencyPanel({ item, open, onClose, coloursOn, takeFocus, ref }: Props) {
   const { locale, t } = useI18n();
-  const english = locale === "en" ? undefined : "en"; // constituency names stay in English
   const titleRef = useRef<HTMLHeadingElement>(null);
   const itemKey = item ? (item.kind === "assembly" ? `ac${item.constituency.ac_no}` : `pc${item.seat.pc_no}`) : null;
 
@@ -72,7 +62,8 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
     if (open && (takeFocus?.() ?? true)) titleRef.current?.focus({ preventScroll: true });
   }, [open, itemKey, takeFocus]);
 
-  const name = item ? (item.kind === "assembly" ? item.constituency.name : item.seat.name) : "";
+  const place = item ? (item.kind === "assembly" ? item.constituency : item.seat) : null;
+  const name = place ? placeName(place, locale) : "";
 
   return (
     <aside
@@ -103,11 +94,16 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
                 id="constituency-panel-title"
                 ref={titleRef}
                 tabIndex={-1}
-                lang={english}
                 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight outline-none sm:text-3xl"
               >
                 {name}
               </h2>
+              {/* On Kannada pages, also show the official English name (ECI) */}
+              {place && locale === "kn" && (
+                <p className="mt-1 text-sm text-ink/70">
+                  {rich(t.panel.officialName, { name: <span lang="en">{place.name}</span> })}
+                </p>
+              )}
             </div>
             <button
               type="button"
@@ -132,8 +128,8 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
               </div>
               <div className={rowClass}>
                 <dt className="text-ink/70">{t.panel.lokSabha}</dt>
-                <dd lang={english} className="text-right font-semibold">
-                  {item.constituency.pc_no}. {item.constituency.pc_name}
+                <dd className="text-right font-semibold">
+                  {item.constituency.pc_no}. {locale === "kn" ? item.constituency.pc_name_kn : item.constituency.pc_name}
                   {item.constituency.pc_reserved && ` (${item.constituency.pc_reserved})`}
                 </dd>
               </div>
@@ -169,16 +165,17 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
               acName={item.constituency.name}
               pcNo={item.constituency.pc_no}
               pcName={item.constituency.pc_name}
+              pcNameShown={item.constituency.pc_name_kn}
               coloursOn={coloursOn}
             />
           ) : (
             <>
-              <SeatResults pcNo={item.seat.pc_no} pcName={item.seat.name} coloursOn={coloursOn} />
+              <SeatResults pcNo={item.seat.pc_no} pcName={item.seat.name} pcNameShown={item.seat.name_kn} coloursOn={coloursOn} />
               {/* The assembly constituencies inside this seat. Each link opens it on
                   the assembly map. */}
               <section aria-labelledby="panel-ac-list-title" className="mt-4">
                 <h3 id="panel-ac-list-title" className="text-xs font-semibold uppercase tracking-wider text-ink/70">
-                  {format(t.panel.acListHeading, { name: item.seat.name })}
+                  {format(t.panel.acListHeading, { name })}
                 </h3>
                 <ul className="mt-2 divide-y divide-ink/10 rounded-xl border border-ink/10 text-sm">
                   {item.seat.ac_nos.map((acNo) => {
@@ -191,8 +188,8 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
                           scroll={false}
                           className="flex items-center justify-between gap-3 px-3 py-2.5 font-medium transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-red"
                         >
-                          <span lang={english}>
-                            <span className="tabular-nums text-ink/60">{c.ac_no}.</span> {c.name}
+                          <span>
+                            <span className="tabular-nums text-ink/60">{c.ac_no}.</span> {placeName(c, locale)}
                             {c.reserved && <span className="text-ink/60"> ({c.reserved})</span>}
                           </span>
                           <span aria-hidden="true" className="text-brand-red">→</span>

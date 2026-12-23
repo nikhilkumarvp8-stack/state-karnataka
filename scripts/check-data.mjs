@@ -87,6 +87,48 @@ check(index.length === assembly.length && mismatched.length === 0,
 check(new Set(slugs).size === slugs.length, "No two constituencies share a web address");
 check(slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)), "Every web address uses only a–z, 0–9 and hyphens");
 
+// " — 1; 2; 3": up to 10 problem items, for a failed check's message
+const listOf = (bad) => (bad.length ? ` — ${bad.slice(0, 10).join("; ")}${bad.length > 10 ? ` and ${bad.length - 10} more` : ""}` : "");
+
+console.log("\nKannada names (data/kannada-names.json, district map)");
+// Kannada letters, plus the spaces, dots and hyphens used in names like "ಕೆ.ಆರ್. ಪುರ"
+const isKannada = (value) => isFilled(value) && /^[\u0C80-\u0CFF .\-]+$/.test(value) && /[\u0C80-\u0CFF]/.test(value);
+let kannadaNames = { assembly: {}, lokSabha: {}, _about: {} };
+try {
+  kannadaNames = JSON.parse(readFileSync("data/kannada-names.json", "utf8"));
+} catch (error) {
+  check(false, `data/kannada-names.json could not be read: ${error.message}`);
+}
+const badAcKannada = assembly.filter((p) => !isKannada(kannadaNames.assembly?.[p.ac_no])).map((p) => p.ac_no);
+check(badAcKannada.length === 0, `Every assembly constituency has a Kannada name, in Kannada letters${listOf(badAcKannada)}`);
+const badPcKannada = lokSabha.filter((p) => !isKannada(kannadaNames.lokSabha?.[p.pc_no])).map((p) => p.pc_no);
+check(badPcKannada.length === 0, `Every Lok Sabha constituency has a Kannada name, in Kannada letters${listOf(badPcKannada)}`);
+const extraNumbers = [
+  ...Object.keys(kannadaNames.assembly ?? {}).filter((n) => !assembly.some((p) => String(p.ac_no) === n)).map((n) => `assembly ${n}`),
+  ...Object.keys(kannadaNames.lokSabha ?? {}).filter((n) => !lokSabha.some((p) => String(p.pc_no) === n)).map((n) => `Lok Sabha ${n}`),
+];
+check(extraNumbers.length === 0, `No Kannada names for constituencies that don't exist${listOf(extraNumbers)}`);
+const districtMap = load("public/data/karnataka-districts.geojson").map((f) => f.properties ?? {});
+const badDistrictKannada = districtMap.filter((d) => !isKannada(d.name_kn)).map((d) => d.name_en);
+check(districtMap.length === 31 && badDistrictKannada.length === 0,
+  `All 31 districts have a Kannada name, in Kannada letters (found ${districtMap.length})${listOf(badDistrictKannada)}`);
+const staleKannada = index
+  .filter((c) => c.name_kn !== kannadaNames.assembly?.[c.ac_no] || c.pc_name_kn !== kannadaNames.lokSabha?.[c.pc_no] || !isKannada(c.district_kn))
+  .map((c) => c.ac_no);
+let lokSabhaIndex = [];
+try {
+  lokSabhaIndex = JSON.parse(readFileSync("lib/loksabha.json", "utf8"));
+} catch (error) {
+  check(false, `lib/loksabha.json could not be read: ${error.message}`);
+}
+const staleLsKannada = lokSabhaIndex.filter((s) => s.name_kn !== kannadaNames.lokSabha?.[s.pc_no]).map((s) => `Lok Sabha ${s.pc_no}`);
+check(staleKannada.length === 0 && staleLsKannada.length === 0,
+  `The site's lists use these Kannada names${listOf([...staleKannada, ...staleLsKannada])}${staleKannada.length + staleLsKannada.length ? " (run npm run data:index)" : ""}`);
+if (kannadaNames._about?.status === "needs review") {
+  console.log("  ⚠️  Kannada constituency names are not official yet and still need review by a Kannada speaker");
+  console.log("     (see docs/i18n/kannada-place-names.md). This is a reminder, not a failure.");
+}
+
 console.log("\nElection results 2023 (" + RESULTS + ")");
 let election = { results: [] };
 try {
@@ -121,7 +163,6 @@ function sourceProblem(url, date) {
   if (`${m[1]}-${m[2]}-${m[3]}` !== date) return `snapshot date ${date} does not match the address (${m[1]}-${m[2]}-${m[3]})`;
   return null;
 }
-const listOf = (bad) => (bad.length ? ` — ${bad.slice(0, 10).join("; ")}${bad.length > 10 ? ` and ${bad.length - 10} more` : ""}` : "");
 
 const missingWinner = rows.filter((r) => !isFilled(r.winner) || !isFilled(r.winner_party)).map((r) => r.ac_no);
 check(missingWinner.length === 0, `Every row has a winner and a party${listOf(missingWinner)}`);

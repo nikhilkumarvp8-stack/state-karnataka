@@ -673,6 +673,82 @@ A PIN code says roughly **where someone lives**, so it's personal. The search is
 | **Input validation** | Checking what someone typed before using it. |
 | **CAPTCHA** | A small test, like typing letters from a picture, that proves a person is using the website. |
 
+## 23 December 2026: English and Kannada (i18n)
+
+The whole site now works in **English and Kannada**. The switch "English | ಕನ್ನಡ" is in the header. English pages keep their old addresses (`/explore/ron`) and Kannada pages start with `/kn` (`/kn/explore/ron`), so a shared link opens in the language it was shared in.
+
+### What "i18n" means
+
+**i18n** is short for **internationalisation**: there are 18 letters between the "i" and the "n". It means building a site so it **can** show more than one language. The text isn't written straight into the pages; each page asks for "the text with this ID, in this language".
+
+Putting a language in is called **localisation** (**l10n**, 10 letters between "l" and "n").
+
+### Translation files: one list per language
+
+All the site's words live in two files:
+- `lib/i18n/dictionaries/en.ts`: English.
+- `lib/i18n/dictionaries/kn.ts`: Kannada, with **the same IDs**.
+
+For example, ID `nav.explore` is "Explore" in English and "ಅನ್ವೇಷಿಸಿ" in Kannada. Things I learned:
+- **TypeScript checks nothing is missing.** If an ID is in English but not in Kannada, the code won't build.
+- **Blanks, not glued sentences.** A sentence like "PIN {pin} is in {district}" keeps the blanks inside it, because word order changes between languages. In Kannada, "in" becomes an ending on the word: "{district} ಜಿಲ್ಲೆಯಲ್ಲಿ". Building a sentence from English pieces would give broken Kannada.
+- **No HTML in translations.** Bold words are written `**like this**` and links are blanks, so a translation can never put code on the page.
+- **`npm run i18n:review`** writes `docs/i18n/review-en-kn.md`, every text side by side. It fails if the two lists don't match, or a blank like `{name}` is missing in one language.
+
+### Remembering the visitor's choice, privately
+
+When someone clicks a language, the choice is saved in **their own browser** (`localStorage`). It is never sent to the server, and there are **no cookies**. On their next visit an English page moves them to the Kannada one. A shared `/kn/...` link always stays Kannada, whatever was saved.
+
+### The lang attribute: telling screen readers the language
+
+Every page starts with `<html lang="en">` or `<html lang="kn">`. A **screen reader** uses this to pick the right voice and pronunciation. Without it, Kannada text might be read out letter by letter with English sounds. Inside Kannada pages, English bits (people's names, party names) are marked `lang="en"`, so they're read in English.
+
+### Fonts for Indian scripts
+
+- **Not every font has Kannada letters.** Geist (the site's main font) only has Latin letters, so Kannada uses **Noto Sans Kannada** (free, SIL Open Font License). The font list says "Geist first, then Noto": each letter uses the first font that has it.
+- **Kannada letters join.** For example, ಕ + ್ + ಷ becomes ಕ್ಷ. Doing this needs **text shaping**. Browsers do it well, but two tools don't:
+  - the **map drawing tool** (MapLibre) showed ಹುಬ್ಬಳ್ಳಿ as ಹುಬ್‌ಬಳ್‌ಳಿ, so names drawn on the map stay in English;
+  - the **share-picture tool** has the same problem, so link previews stay in English.
+
+  Everything else (panel, search, hover labels) shows proper Kannada.
+- **Only download what's needed.** The Kannada font downloads only when a page shows Kannada letters. English pages like Explore download 2 font files (52 KB) instead of 3 (140 KB).
+- **Kannada needs more room.** Kannada letters have parts above and below the line, so Kannada headings get more line height. Kannada has no capital letters, so "UPPERCASE" styling is switched off for it.
+
+### Native-speaker review
+
+I can't fully judge translations or Kannada place names myself, and neither can an AI. So:
+- **Everything is listed for checking:** `docs/i18n/review-en-kn.md` (234 pieces of site text) and `docs/i18n/kannada-place-names.md` (224 + 28 + 31 place names).
+- **Place names are marked "needs review".** No official Kannada list could be downloaded from here; the Karnataka Legislative Assembly's bilingual list doesn't open from outside India. So the names were written for the site and compared with **Wikidata** (a free public database written by volunteers, not official): 88 agree and 11 differ, and every difference is shown for checking.
+- **Honest on the page too:** the About page says the Kannada names aren't official, and every Kannada panel shows the **official English name** from ECI next to the Kannada one.
+- **`npm run check:data`** fails if any constituency or district has no Kannada name or isn't in Kannada letters, and reminds me the names still need review.
+
+### Why people's names are not translated
+
+MLA, MP and candidate names stay **exactly as ECI writes them**, in English, on Kannada pages too:
+- **A name belongs to its person.** Only they know how it's spelled in Kannada; a guess could be wrong or even rude.
+- **It must match the official record.** People check the site against ECI, their voter slip and the news. A different spelling makes that harder.
+- **Same rule as party names and the data:** facts come from the official source, never from guesses.
+
+Place names are different: a place has a commonly used Kannada name (ಮೈಸೂರು), so it's shown, with the official English name next to it.
+
+### Search in both scripts
+
+Search finds a constituency by its English or Kannada name, its district or its Lok Sabha seat. "ಮೈಸೂರು", "Mysuru" and "Mysore" all work. Today's spellings also find ECI's older ones: "Kalaburagi" finds "Gulbarga Uttar" and "Mangaluru" finds "Mangalore". Seats whose own name matches come first.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **i18n (internationalisation)** | Building a site so it can show more than one language. |
+| **l10n (localisation)** | Adding one particular language (words, dates, months). |
+| **Locale** | A language choice, like `en` (English) or `kn` (Kannada). |
+| **Dictionary / translation file** | The list of every text on the site, by ID, for one language. |
+| **lang attribute** | The HTML label that tells browsers and screen readers which language text is in. |
+| **Script** | A writing system: Kannada script (ಕನ್ನಡ), Latin script (ABC). |
+| **Text shaping** | Joining letters into the right shapes, like ಕ್ + ಷ → ಕ್ಷ. |
+| **localStorage** | A small storage space in your own browser. Websites can read it, but it's never sent anywhere by itself. |
+| **Native speaker** | Someone who grew up speaking the language: the best person to check a translation. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -710,22 +786,27 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 
 ## Important files in my project
 
-- `app/page.tsx` → **my homepage**. Edit this to change what the page shows.
-- `app/explore/page.tsx` → the **Explore page** (address `/explore`), with the progress list.
-- `app/about/page.tsx` → the **About page** (address `/about`): why I built this, principles, data sources, who built it.
-- `app/layout.tsx` → **the frame around every page** (header, page, footer; also sets the browser tab title).
+- `app/[lang]/page.tsx` → **my homepage**. Edit this to change what the page shows. (`[lang]` is the language: English or Kannada.)
+- `app/[lang]/explore/page.tsx` → the **Explore page** (address `/explore`, or `/kn/explore` in Kannada), with the progress list.
+- `app/[lang]/about/page.tsx` → the **About page** (address `/about`): why I built this, principles, data sources, who built it.
+- `app/[lang]/layout.tsx` → **the frame around every page** (header, page, footer; also sets the browser tab title and the page language).
 - `app/globals.css` → styles for the whole site, including my **brand colours** (`brand-red`, `brand-gold`, `cream`, `ink`).
 - `components/` → my **reusable pieces**: header, links, footer, map and the "Why this exists" cards.
-- `lib/fonts.ts` → the Kannada font, shared by the map and the homepage.
+- `lib/fonts.ts` → the Kannada font (Noto Sans Kannada), used for every Kannada letter on the site.
+- `lib/i18n/` → the **language set-up**: `dictionaries/en.ts` and `dictionaries/kn.ts` hold every word on the site.
+- `components/LanguageSwitch.tsx` → the "English | ಕನ್ನಡ" switch in the header.
+- `data/kannada-names.json` → the Kannada names of all constituencies (needs review).
+- `docs/i18n/` → the review lists: all site text side by side, and all place names.
+- `proxy.ts` → gives unknown constituency links a real "404 Not Found".
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
 - `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover, click, zoom-to-fit, Reset view.
 - `components/ConstituencyPanel.tsx` → the **details panel** (side panel on computers, bottom sheet on phones).
 - `components/ConstituencySearch.tsx` → the keyboard-friendly **"Find a constituency"** search.
-- `components/ExploreProgress.tsx` → the "Coming soon" progress box.
-- `app/explore/layout.tsx` → the heading and map, shared by all Explore pages.
-- `app/explore/[slug]/page.tsx` → one page per constituency, e.g. `/explore/ron`.
-- `app/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
+- `components/ExploreProgress.tsx` → the "Built so far" progress box.
+- `app/[lang]/explore/layout.tsx` → the heading and map, shared by all Explore pages.
+- `app/[lang]/explore/[slug]/page.tsx` → one page per constituency, e.g. `/explore/ron`.
+- `app/[lang]/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
 - `lib/constituencies.json` + `lib/constituencies.ts` → the list of 224 slugs and the helpers that look them up.
 - `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
 - `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the homepage map has a small Noto Sans Kannada font packed inside, see `scripts/assets/README.md`).
@@ -747,6 +828,9 @@ npm run check:data                  # check the map and election data files
 npm run data:results                # rebuild all election data from the saved ECI files
 npm run maplibre:worker             # copy MapLibre's worker (runs by itself before dev and build)
 npm run data:index                  # rebuild the list of constituency web addresses (slugs)
+npm run i18n:review                 # list all site text in English and Kannada side by side
+npm run i18n:places                 # list all place names for checking (with Wikidata's spellings)
+npm run data:wikidata-kannada       # download a fresh copy of Wikidata's Kannada names
 ```
 
 These commands only work **inside the project folder**, `C:\state-karnataka`:

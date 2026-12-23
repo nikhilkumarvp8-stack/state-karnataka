@@ -146,10 +146,11 @@ function ResultCard({
 }
 
 // With acNo: an assembly constituency (MLA and MP). Without: a Lok Sabha seat (MP only).
-type Props = { acNo?: number; acName?: string; pcNo: number; pcName: string; coloursOn: boolean };
+// pcName is the official (ECI) name; pcNameShown, if given, is the Kannada one for Kannada pages.
+type Props = { acNo?: number; acName?: string; pcNo: number; pcName: string; pcNameShown?: string; coloursOn: boolean };
 
-export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: Props) {
-  const { t } = useI18n();
+export default function SeatResults({ acNo, acName, pcNo, pcName, pcNameShown, coloursOn }: Props) {
+  const { locale, t } = useI18n();
   const [data, setData] = useState<SeatResults | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -208,7 +209,7 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
         <ResultCard
           id="seat-results-mp"
           role={t.results.yourMp}
-          place={acNo !== undefined ? format(t.results.mpPlace, { number: pcNo, name: pcName }) : undefined}
+          place={acNo !== undefined ? format(t.results.mpPlace, { number: pcNo, name: locale === "kn" && pcNameShown ? pcNameShown : pcName }) : undefined}
           result={mp}
           coloured={coloursOn}
           checkedOn={data.checked_on}

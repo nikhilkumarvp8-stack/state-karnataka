@@ -5,7 +5,8 @@ import list from "./loksabha.json";
 export type LokSabhaSeat = {
   pc_no: number;
   slug: string;
-  name: string;
+  name: string; // as the Election Commission of India writes it
+  name_kn: string; // Kannada name, from data/kannada-names.json (needs review)
   reserved: "SC" | "ST" | null;
   label: [number, number]; // [longitude, latitude] where the name goes on the map
   bbox: [number, number, number, number]; // [west, south, east, north] around the shape

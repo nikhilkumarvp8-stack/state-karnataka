@@ -154,6 +154,7 @@ const en = {
   panel: {
     acEyebrow: "Assembly constituency {number}",
     pcEyebrow: "Lok Sabha constituency {number}",
+    officialName: "Official name (ECI): {name}",
     close: "Close details for {name}",
     closeTitle: "Close (Esc)",
     hint: "Constituency details. Press Escape or the close button to go back to the map.",
@@ -293,6 +294,14 @@ const en = {
         licence: "Official public results, credited to ECI and linked to its source; see ECI's terms",
         changes:
           "Copied only names, parties, votes and margins, and checked them against a second ECI source. Every result shows its source and date.",
+      },
+      kannadaNames: {
+        title: "Kannada constituency names",
+        what: "The Kannada names of the 224 assembly and 28 Lok Sabha constituencies, shown on Kannada pages",
+        source: "Written for this site, not official (needs review)",
+        licence: "Part of this site's open data",
+        changes:
+          "No official Kannada list could be downloaded, so these were written for this site and compared with Wikidata (CC0). The official English name (ECI) is always shown next to them. People's names are never translated.",
       },
     },
     boundariesNote:
