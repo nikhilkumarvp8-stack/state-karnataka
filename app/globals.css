@@ -70,3 +70,38 @@ body {
 :lang(kn) .uppercase {
   text-transform: none;
 }
+
+/* Insights page: one small square per constituency (224 of them, so the styles
+   live here once instead of on every square) */
+.seat-square {
+  display: flex;
+  height: 2rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgb(28 25 23 / 0.2);
+  transition: transform 150ms;
+}
+.seat-square:hover {
+  transform: scale(1.1);
+}
+.seat-square:focus-visible {
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seat-square {
+    transition: none;
+  }
+}
+
+/* Insights page: charts further down are only drawn when scrolled near */
+.chart-section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

@@ -26,8 +26,12 @@ export default async function SiteHeader() {
           </span>
           State Karnataka
         </Link>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-2 sm:gap-x-4">
+        {/* Phones: logo and language switch on the first line, the menu on its own
+            line below. Wider screens: everything on one line. */}
+        <div className="order-3 w-full sm:order-none sm:ml-auto sm:w-auto">
           <NavLinks />
+        </div>
+        <div className="ml-auto sm:ml-0">
           <LanguageSwitch />
         </div>
       </div>

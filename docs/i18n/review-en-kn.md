@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-272 pieces of text.
+321 pieces of text.
 
 ## nav
 
@@ -23,6 +23,7 @@ How to read it:
 | `nav.home` | Home | ಮುಖಪುಟ |
 | `nav.explore` | Explore | ಅನ್ವೇಷಿಸಿ |
 | `nav.about` | About | ಕುರಿತು |
+| `nav.insights` | Insights | ಒಳನೋಟಗಳು |
 
 ## lang
 
@@ -262,6 +263,59 @@ How to read it:
 | `progress.lokSabha` | Lok Sabha map | ಲೋಕಸಭಾ ನಕ್ಷೆ |
 | `progress.pin` | Search by PIN code | ಪಿನ್ ಕೋಡ್ ಮೂಲಕ ಹುಡುಕಾಟ |
 | `progress.kannada` | Kannada and English | ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ |
+
+## insights
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `insights.metaTitle` | Insights | ಒಳನೋಟಗಳು |
+| `insights.metaDescription` | Charts about Karnataka's MLAs and MPs: seats held by party, closest contests in 2023, seats by district, reserved seats and by-elections. Counted from official Election Commission of India results. | ಕರ್ನಾಟಕದ ಶಾಸಕರು ಮತ್ತು ಸಂಸದರ ಕುರಿತು ಚಾರ್ಟ್‌ಗಳು: ಪಕ್ಷವಾರು ಸ್ಥಾನಗಳು, 2023 ರ ಅತಿ ಕಡಿಮೆ ಅಂತರದ ಸ್ಪರ್ಧೆಗಳು, ಜಿಲ್ಲಾವಾರು ಸ್ಥಾನಗಳು, ಮೀಸಲು ಸ್ಥಾನಗಳು ಮತ್ತು ಉಪಚುನಾವಣೆಗಳು. ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ಫಲಿತಾಂಶಗಳಿಂದ ಎಣಿಸಲಾಗಿದೆ. |
+| `insights.heading` | Insights | ಒಳನೋಟಗಳು |
+| `insights.subheading` | Facts about Karnataka's 224 assembly and 28 Lok Sabha seats, in charts. | ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಸ್ಥಾನಗಳ ಕುರಿತ ಮಾಹಿತಿ, ಚಾರ್ಟ್‌ಗಳಲ್ಲಿ. |
+| `insights.intro` | Every number here is counted from the same verified Election Commission of India data as the map, never typed by hand. Click or tap a constituency to open it on the map. Each chart also has a table version. | ಇಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಸಂಖ್ಯೆಯನ್ನೂ ನಕ್ಷೆಯಲ್ಲಿರುವ ಅದೇ ಪರಿಶೀಲಿತ ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ದತ್ತಾಂಶದಿಂದ ಎಣಿಸಲಾಗಿದೆ, ಕೈಯಿಂದ ಬರೆದಿಲ್ಲ. ಯಾವುದೇ ಕ್ಷೇತ್ರವನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಲು ಅದರ ಮೇಲೆ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ. ಪ್ರತಿ ಚಾರ್ಟ್‌ಗೂ ಒಂದು ಕೋಷ್ಟಕ ರೂಪವಿದೆ. |
+| `insights.contents` | Charts on this page | ಈ ಪುಟದಲ್ಲಿರುವ ಚಾರ್ಟ್‌ಗಳು |
+| `insights.seatsTitle` | Seats held now, by party | ಈಗಿನ ಸ್ಥಾನಗಳು, ಪಕ್ಷವಾರು |
+| `insights.seatsAssembly` | Assembly: {n} MLAs | ವಿಧಾನಸಭೆ: {n} ಶಾಸಕರು |
+| `insights.seatsLokSabha` | Lok Sabha: {n} MPs | ಲೋಕಸಭೆ: {n} ಸಂಸದರು |
+| `insights.seatsValue` | {n} of {total} | {total} ರಲ್ಲಿ {n} |
+| `insights.seatsSource` | Election Commission of India: 2023 Assembly election and later by-elections | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ: 2023 ರ ವಿಧಾನಸಭಾ ಚುನಾವಣೆ ಮತ್ತು ನಂತರದ ಉಪಚುನಾವಣೆಗಳು |
+| `insights.seatsSourceLs` | Election Commission of India: 2024 Lok Sabha election | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ: 2024 ರ ಲೋಕಸಭಾ ಚುನಾವಣೆ |
+| `insights.marginsTitle` | Winning margins in 2023 | 2023 ರ ಗೆಲುವಿನ ಅಂತರಗಳು |
+| `insights.closestTitle` | Closest contests in 2023 | 2023 ರಲ್ಲಿ ಅತಿ ಕಡಿಮೆ ಅಂತರದ ಸ್ಪರ್ಧೆಗಳು |
+| `insights.largestTitle` | Largest winning margins in 2023 | 2023 ರಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಗೆಲುವಿನ ಅಂತರಗಳು |
+| `insights.marginsIntro` | The winning margin is the winner's votes minus the runner-up's votes, in the 2023 Assembly election. Some of these seats have had a by-election since. | ಗೆಲುವಿನ ಅಂತರ ಎಂದರೆ 2023 ರ ವಿಧಾನಸಭಾ ಚುನಾವಣೆಯಲ್ಲಿ ವಿಜೇತರ ಮತಗಳು ಮತ್ತು ಎರಡನೇ ಸ್ಥಾನ ಪಡೆದವರ ಮತಗಳ ನಡುವಿನ ವ್ಯತ್ಯಾಸ. ಇವುಗಳಲ್ಲಿ ಕೆಲವು ಸ್ಥಾನಗಳಲ್ಲಿ ನಂತರ ಉಪಚುನಾವಣೆ ನಡೆದಿದೆ. |
+| `insights.marginsSource` | Election Commission of India: 2023 Assembly election results | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ: 2023 ರ ವಿಧಾನಸಭಾ ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳು |
+| `insights.votes` | {n} votes | {n} ಮತಗಳು |
+| `insights.districtTitle` | Seats by district, by party | ಜಿಲ್ಲಾವಾರು ಸ್ಥಾನಗಳು, ಪಕ್ಷವಾರು |
+| `insights.districtIntro` | Each square is one assembly constituency, labelled and coloured by its current MLA's party. | ಪ್ರತಿ ಚೌಕವೂ ಒಂದು ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ; ಅದರ ಈಗಿನ ಶಾಸಕರ ಪಕ್ಷದ ಹೆಸರು ಮತ್ತು ಬಣ್ಣದೊಂದಿಗೆ. |
+| `insights.districtSeats` | {n} seats | {n} ಸ್ಥಾನಗಳು |
+| `insights.districtSource` | Election Commission of India (current MLAs); districts from this site's constituency list | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ (ಈಗಿನ ಶಾಸಕರು); ಜಿಲ್ಲೆಗಳು ಈ ತಾಣದ ಕ್ಷೇತ್ರ ಪಟ್ಟಿಯಿಂದ |
+| `insights.reservedTitle` | Reserved seats by party | ಮೀಸಲು ಸ್ಥಾನಗಳು, ಪಕ್ಷವಾರು |
+| `insights.reservedIntro` | Seats reserved for Scheduled Castes (SC) and Scheduled Tribes (ST), and general seats, by the current MLA's party. | ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC) ಮತ್ತು ಪರಿಶಿಷ್ಟ ಪಂಗಡಗಳಿಗೆ (ST) ಮೀಸಲಾದ ಸ್ಥಾನಗಳು ಮತ್ತು ಸಾಮಾನ್ಯ ಸ್ಥಾನಗಳು, ಈಗಿನ ಶಾಸಕರ ಪಕ್ಷವಾರು. |
+| `insights.reservedSource` | Election Commission of India (current MLAs); reserved categories from the 2008 delimitation (DataMeet) | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ (ಈಗಿನ ಶಾಸಕರು); ಮೀಸಲು ವರ್ಗಗಳು 2008 ರ ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆಯಿಂದ (DataMeet) |
+| `insights.byTitle` | By-elections since 2023 | 2023 ರ ನಂತರದ ಉಪಚುನಾವಣೆಗಳು |
+| `insights.byIntro` | Assembly seats that have had a by-election since the 2023 election, with the party that won in 2023 and in the by-election. | 2023 ರ ಚುನಾವಣೆಯ ನಂತರ ಉಪಚುನಾವಣೆ ನಡೆದ ವಿಧಾನಸಭಾ ಸ್ಥಾನಗಳು; 2023 ರಲ್ಲಿ ಮತ್ತು ಉಪಚುನಾವಣೆಯಲ್ಲಿ ಗೆದ್ದ ಪಕ್ಷಗಳೊಂದಿಗೆ. |
+| `insights.bySummary` | {changed} of {total} seats changed party. | {total} ಸ್ಥಾನಗಳಲ್ಲಿ {changed} ಸ್ಥಾನಗಳಲ್ಲಿ ಪಕ್ಷ ಬದಲಾಗಿದೆ. |
+| `insights.byChanged` | Changed party | ಪಕ್ಷ ಬದಲಾಗಿದೆ |
+| `insights.bySame` | Same party | ಅದೇ ಪಕ್ಷ |
+| `insights.by2023` | 2023 | 2023 |
+| `insights.byNow` | By-election | ಉಪಚುನಾವಣೆ |
+| `insights.byWhen` | {month} {year} | {month} {year} |
+| `insights.bySource` | Election Commission of India: 2023 Assembly results and by-election results | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ: 2023 ರ ವಿಧಾನಸಭಾ ಫಲಿತಾಂಶಗಳು ಮತ್ತು ಉಪಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳು |
+| `insights.aboutData` | How this data was collected | ಈ ದತ್ತಾಂಶವನ್ನು ಹೇಗೆ ಸಂಗ್ರಹಿಸಲಾಯಿತು |
+| `insights.tableShow` | Table version | ಕೋಷ್ಟಕ ರೂಪ |
+| `insights.party` | Party | ಪಕ್ಷ |
+| `insights.seats` | Seats | ಸ್ಥಾನಗಳು |
+| `insights.constituency` | Constituency | ಕ್ಷೇತ್ರ |
+| `insights.margin` | Winning margin | ಗೆಲುವಿನ ಅಂತರ |
+| `insights.winner` | Winning party (2023) | ಗೆದ್ದ ಪಕ್ಷ (2023) |
+| `insights.district` | District | ಜಿಲ್ಲೆ |
+| `insights.total` | Total | ಒಟ್ಟು |
+| `insights.category` | Category | ವರ್ಗ |
+| `insights.when` | By-election | ಉಪಚುನಾವಣೆ |
+| `insights.result` | Result | ಫಲಿತಾಂಶ |
+| `insights.keyHeading` | Party labels | ಪಕ್ಷಗಳ ಸಂಕೇತಗಳು |
+| `insights.seatLabel` | {label}: {name} ({number}), {party} | {label}: {name} ({number}), {party} |
 
 ## compare
 

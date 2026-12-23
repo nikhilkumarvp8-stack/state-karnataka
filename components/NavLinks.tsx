@@ -8,6 +8,7 @@ import { localePath, splitLocale } from "@/lib/i18n/config";
 const links = [
   { href: "/", key: "home" },
   { href: "/explore", key: "explore" },
+  { href: "/insights", key: "insights" },
   { href: "/about", key: "about" },
 ] as const;
 
