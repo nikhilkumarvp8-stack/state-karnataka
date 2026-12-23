@@ -139,13 +139,20 @@ type Props = {
   selectedId: number | null;
   onChoose: (acNo: number) => void;
   inputRef?: Ref<HTMLInputElement>;
+  // For other uses, like the two boxes on the Compare page: their own words,
+  // no PIN code search, and no page-wide margins
+  label?: string;
+  hint?: string;
+  placeholder?: string;
+  pinSearch?: boolean;
+  compact?: boolean;
 };
 
 // A search box with a drop-down list, usable with only a keyboard:
 //   Tab to it, type to filter, ↓/↑ to move, Enter to open, Escape to close the list.
 // It follows the standard "combobox" pattern, so screen readers know how to use it.
 // Typing a 6-digit PIN code shows its likely constituencies below the box instead.
-export default function ConstituencySearch({ selectedId, onChoose, inputRef }: Props) {
+export default function ConstituencySearch({ selectedId, onChoose, inputRef, label, hint, placeholder, pinSearch = true, compact = false }: Props) {
   const { locale, t } = useI18n();
   const english = locale === "en" ? undefined : "en"; // names from official data stay in English
   const [query, setQuery] = useState("");
@@ -155,7 +162,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
   const listRef = useRef<HTMLUListElement>(null);
 
   // ---- PIN code search ----
-  const pinQuery = useMemo(() => classify(query), [query]);
+  const pinQuery = useMemo<PinQuery>(() => (pinSearch ? classify(query) : { kind: "none" }), [query, pinSearch]);
   const pinMode = pinQuery.kind !== "none";
   const [pinIndex, setPinIndex] = useState<PincodeIndex | null>(null);
   const [seatData, setSeatData] = useState<SeatResultsData | null>(null);
@@ -284,9 +291,9 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6">
+    <div className={compact ? "relative w-full" : "relative mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6"}>
       <label htmlFor={`${listId}-input`} className="mb-1 block text-sm font-semibold">
-        {t.search.label}
+        {label ?? t.search.label}
       </label>
       <div className="relative max-w-md">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/70" aria-hidden="true">
@@ -307,7 +314,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           spellCheck={false}
           inputMode="search"
           maxLength={80}
-          placeholder={t.search.placeholder}
+          placeholder={placeholder ?? t.search.placeholder}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -320,7 +327,7 @@ export default function ConstituencySearch({ selectedId, onChoose, inputRef }: P
           className="w-full rounded-full border border-ink/20 bg-white py-2.5 pl-10 pr-4 text-base shadow-sm placeholder:text-ink/55 focus:border-brand-red focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/40"
         />
         <p id={`${listId}-hint`} className="sr-only">
-          {t.search.hint}
+          {hint ?? t.search.hint}
         </p>
 
         <ul

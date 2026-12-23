@@ -3,7 +3,7 @@ import constituencyList from "@/lib/constituencies.json";
 import lokSabhaList from "@/lib/loksabha.json";
 
 // Proxy runs on the server before a page is sent. It is used for one job only:
-// giving unknown constituency links a real "404 Not Found" status.
+// giving unknown constituency and comparison links a real "404 Not Found" status.
 //
 // Why here: pages are sent in pieces (streaming), and the first piece fixes the
 // status as "200 OK" before the page itself can say "not found". Checking the
@@ -23,10 +23,15 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname.replace(/^\/kn(?=\/)/, "");
   const lokSabha = path.match(/^\/explore\/lok-sabha\/([^/]+)\/?$/);
   const assembly = !lokSabha && path.match(/^\/explore\/([^/]+)\/?$/);
+  // /compare/sira or /compare/sira/ron: each must be known, and the two different
+  const compare = path.match(/^\/compare\/([^/]+)(?:\/([^/]+))?\/?$/);
 
   const unknown =
     (lokSabha && !lokSabhaSlugs.has(lokSabha[1])) ||
-    (assembly && assembly[1] !== "lok-sabha" && !assemblySlugs.has(assembly[1]));
+    (assembly && assembly[1] !== "lok-sabha" && !assemblySlugs.has(assembly[1])) ||
+    (compare &&
+      (!assemblySlugs.has(compare[1]) ||
+        (compare[2] !== undefined && (!assemblySlugs.has(compare[2]) || compare[2] === compare[1]))));
   if (unknown) {
     // Fetch the normal page (it shows the friendly not-found message in the right
     // language) and send it on with a real 404 status. Only unknown links get here.
@@ -39,8 +44,17 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Only constituency pages; everything else (pictures, data files, other pages)
-// never runs through here.
+// Only constituency and comparison pages; everything else (pictures, data files,
+// other pages) never runs through here.
 export const config = {
-  matcher: ["/explore/:slug", "/explore/lok-sabha/:slug", "/kn/explore/:slug", "/kn/explore/lok-sabha/:slug"],
+  matcher: [
+    "/explore/:slug",
+    "/explore/lok-sabha/:slug",
+    "/kn/explore/:slug",
+    "/kn/explore/lok-sabha/:slug",
+    "/compare/:a",
+    "/compare/:a/:b",
+    "/kn/compare/:a",
+    "/kn/compare/:a/:b",
+  ],
 };

@@ -6,12 +6,13 @@ import SeatResults, { loadSeatResults } from "./SeatResults";
 import { constituencyPath, findByNumber, placeName, type ConstituencyLink } from "@/lib/constituencies";
 import type { LokSabhaSeat } from "@/lib/loksabha";
 import { localePath } from "@/lib/i18n/config";
+import { comparePath } from "@/lib/compare";
 import { format, rich } from "@/lib/i18n/format";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import { useI18n } from "./I18nProvider";
 
 // The details of one assembly constituency, from the small list in lib/constituencies.json
-export type Constituency = Omit<ConstituencyLink, "slug" | "label" | "bbox">;
+export type Constituency = Omit<ConstituencyLink, "label" | "bbox">;
 
 // What the panel shows: an assembly constituency or a Lok Sabha constituency
 export type PanelItem =
@@ -158,6 +159,15 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
           <p id="constituency-panel-hint" className="sr-only">
             {t.panel.hint}
           </p>
+
+          {item.kind === "assembly" && (
+            <Link
+              href={localePath(locale, comparePath(item.constituency))}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-ink/20 px-3.5 py-1.5 text-sm font-semibold transition-colors hover:bg-brand-gold/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+            >
+              <span aria-hidden="true">⇄</span> {t.compare.compareButton}
+            </Link>
+          )}
 
           {item.kind === "assembly" ? (
             <SeatResults

@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-234 pieces of text.
+272 pieces of text.
 
 ## nav
 
@@ -262,6 +262,49 @@ How to read it:
 | `progress.lokSabha` | Lok Sabha map | ಲೋಕಸಭಾ ನಕ್ಷೆ |
 | `progress.pin` | Search by PIN code | ಪಿನ್ ಕೋಡ್ ಮೂಲಕ ಹುಡುಕಾಟ |
 | `progress.kannada` | Kannada and English | ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ |
+
+## compare
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `compare.metaTitle` | Compare constituencies | ಕ್ಷೇತ್ರಗಳ ಹೋಲಿಕೆ |
+| `compare.metaDescription` | Compare two of Karnataka's 224 assembly constituencies side by side: district, Lok Sabha seat, reserved category, current MLA, party, winning margin and runner-up, from official Election Commission of India results. | ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಎರಡನ್ನು ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ ಹೋಲಿಸಿ: ಜಿಲ್ಲೆ, ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ, ಮೀಸಲು ವರ್ಗ, ಈಗಿನ ಶಾಸಕರು, ಪಕ್ಷ, ಗೆಲುವಿನ ಅಂತರ ಮತ್ತು ಎರಡನೇ ಸ್ಥಾನ — ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ಫಲಿತಾಂಶಗಳಿಂದ. |
+| `compare.pairTitle` | Compare {a} and {b} | {a} ಮತ್ತು {b} ಹೋಲಿಕೆ |
+| `compare.pairDescription` | {a} ({aNo}) and {b} ({bNo}) side by side: current MLA, party, winning margin and runner-up, from official Election Commission of India results. | {a} ({aNo}) ಮತ್ತು {b} ({bNo}) ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ: ಈಗಿನ ಶಾಸಕರು, ಪಕ್ಷ, ಗೆಲುವಿನ ಅಂತರ ಮತ್ತು ಎರಡನೇ ಸ್ಥಾನ — ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ಫಲಿತಾಂಶಗಳಿಂದ. |
+| `compare.heading` | Compare constituencies | ಕ್ಷೇತ್ರಗಳ ಹೋಲಿಕೆ |
+| `compare.subheading` | Pick two of Karnataka's 224 assembly constituencies to see them side by side. | ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಎರಡನ್ನು ಆರಿಸಿ, ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ ನೋಡಿ. |
+| `compare.firstLabel` | First constituency | ಮೊದಲ ಕ್ಷೇತ್ರ |
+| `compare.secondLabel` | Second constituency | ಎರಡನೇ ಕ್ಷೇತ್ರ |
+| `compare.pickerHint` | Type a name, number or district, then use the arrow keys and Enter to choose. | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ ಟೈಪ್ ಮಾಡಿ, ನಂತರ ಬಾಣದ ಕೀಗಳು ಮತ್ತು Enter ಬಳಸಿ ಆರಿಸಿ. |
+| `compare.pickerPlaceholder` | Name, number or district, e.g. Sira, 67 | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ, ಉದಾ. ಶಿರಾ, 67 |
+| `compare.chosen` | Chosen: {name} ({number}) | ಆರಿಸಿದ್ದು: {name} ({number}) |
+| `compare.notChosen` | Not chosen yet | ಇನ್ನೂ ಆರಿಸಿಲ್ಲ |
+| `compare.sameTwice` | {name} is already chosen. Please pick a different constituency. | {name} ಈಗಾಗಲೇ ಆರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಬೇರೆ ಕ್ಷೇತ್ರವನ್ನು ಆರಿಸಿ. |
+| `compare.pickTwo` | Choose two constituencies above to compare them. | ಹೋಲಿಸಲು ಮೇಲೆ ಎರಡು ಕ್ಷೇತ್ರಗಳನ್ನು ಆರಿಸಿ. |
+| `compare.pickOneMore` | Now choose a second constituency to compare with {name}. | ಈಗ {name} ಜೊತೆ ಹೋಲಿಸಲು ಎರಡನೇ ಕ್ಷೇತ್ರವನ್ನು ಆರಿಸಿ. |
+| `compare.tableCaption` | {a} and {b}, side by side | {a} ಮತ್ತು {b}, ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ |
+| `compare.district` | District | ಜಿಲ್ಲೆ |
+| `compare.lokSabha` | Lok Sabha seat | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ |
+| `compare.reserved` | Reserved category | ಮೀಸಲು ವರ್ಗ |
+| `compare.mla` | Current MLA | ಈಗಿನ ಶಾಸಕರು |
+| `compare.party` | Party | ಪಕ್ಷ |
+| `compare.elected` | Elected | ಆಯ್ಕೆ |
+| `compare.margin` | Winning margin | ಗೆಲುವಿನ ಅಂತರ |
+| `compare.runnerUp` | Runner-up | ಎರಡನೇ ಸ್ಥಾನ |
+| `compare.source` | Source | ಮೂಲ |
+| `compare.votes` | {n} votes | {n} ಮತಗಳು |
+| `compare.nameAndParty` | {name} ({party}) | {name} ({party}) |
+| `compare.noResult` | Not in our verified data | ನಮ್ಮ ಪರಿಶೀಲಿತ ದತ್ತಾಂಶದಲ್ಲಿ ಇಲ್ಲ |
+| `compare.swap` | Swap sides | ಬದಿ ಬದಲಿಸಿ |
+| `compare.openOnMap` | Open {name} on the map | {name} ಅನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಿರಿ |
+| `compare.onlyVerified` | Only facts from official Election Commission of India results are shown. Turnout and vote share are not included, because this site doesn't have verified figures for them. | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ಫಲಿತಾಂಶಗಳ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ. ಮತದಾನದ ಪ್ರಮಾಣ ಮತ್ತು ಮತಗಳ ಪಾಲು ಇಲ್ಲಿ ಇಲ್ಲ, ಏಕೆಂದರೆ ಅವುಗಳ ಪರಿಶೀಲಿತ ಅಂಕಿಅಂಶಗಳು ಈ ತಾಣದಲ್ಲಿ ಇಲ್ಲ. |
+| `compare.shareHint` | To share this comparison, copy the link from the address bar. | ಈ ಹೋಲಿಕೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಲು, ವಿಳಾಸ ಪಟ್ಟಿಯಿಂದ ಲಿಂಕ್ ನಕಲಿಸಿ. |
+| `compare.compareButton` | Compare with another constituency | ಇನ್ನೊಂದು ಕ್ಷೇತ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ |
+| `compare.exploreLink` | Compare two constituencies | ಎರಡು ಕ್ಷೇತ್ರಗಳನ್ನು ಹೋಲಿಸಿ |
+| `compare.notFoundHeading` | Comparison not found | ಹೋಲಿಕೆ ಸಿಗಲಿಲ್ಲ |
+| `compare.notFoundText` | That link doesn’t match two different constituencies out of Karnataka’s 224. It may have a typo, or the link may be out of date. | ಈ ಲಿಂಕ್ ಕರ್ನಾಟಕದ 224 ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಎರಡು ಬೇರೆ ಬೇರೆ ಕ್ಷೇತ್ರಗಳಿಗೆ ಹೊಂದುತ್ತಿಲ್ಲ. ಅದರಲ್ಲಿ ಅಕ್ಷರ ತಪ್ಪು ಇರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು. |
+| `compare.notFoundBack` | Start a new comparison | ಹೊಸ ಹೋಲಿಕೆ ಆರಂಭಿಸಿ |
+| `compare.loading` | Loading the comparison… | ಹೋಲಿಕೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ… |
 
 ## notFound
 

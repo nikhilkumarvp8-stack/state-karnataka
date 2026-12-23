@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import ConstituencyMap from "@/components/ConstituencyMap";
+import Link from "next/link";
+import { localePath } from "@/lib/i18n/config";
 import { rich } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 
@@ -11,7 +13,7 @@ import { getDictionary } from "@/lib/i18n/server";
 // the right spot: the "not found" message above the map (order-2), and the
 // "Coming soon" section below it (order-5).
 export default async function ExploreLayout({ children }: LayoutProps<"/[lang]/explore">) {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
   return (
     <div className="flex flex-1 flex-col">
       {/* 1. A short heading, so the map is visible straight away, even on small phones */}
@@ -31,6 +33,14 @@ export default async function ExploreLayout({ children }: LayoutProps<"/[lang]/e
       </div>
       <p className="order-4 mx-auto w-full max-w-6xl px-4 py-3 text-sm leading-relaxed text-ink/70 sm:px-6">
         {rich(t.explore.help)}
+      </p>
+      <p className="order-4 mx-auto w-full max-w-6xl px-4 pb-3 text-sm sm:px-6">
+        <Link
+          href={localePath(locale, "/compare")}
+          className="font-semibold text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+        >
+          {t.compare.exploreLink} <span aria-hidden="true">→</span>
+        </Link>
       </p>
 
       {/* 3. The page's own content: "Coming soon" (or "not found") */}
