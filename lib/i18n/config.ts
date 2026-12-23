@@ -24,7 +24,10 @@ export function localePath(locale: Locale, path: string): string {
 
 // "/kn/explore/ron" -> { locale: "kn", path: "/explore/ron" }
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
-  const match = pathname.match(/^\/(kn)(?=\/|$)/);
+  // English pages are built internally as /en/... (visitors never see that), so
+  // "/en" is recognised too; otherwise the menu wouldn't know the current page
+  // until the page's scripts had loaded.
+  const match = pathname.match(/^\/(kn|en)(?=\/|$)/);
   if (!match) return { locale: DEFAULT_LOCALE, path: pathname || "/" };
   const rest = pathname.slice(match[0].length);
   return { locale: match[1] as Locale, path: rest || "/" };
