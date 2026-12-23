@@ -16,6 +16,9 @@ import { loadSeatResults, type SeatResultsData } from "./SeatResults";
 import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
 import { constituencies, constituencyPath, findByNumber, findBySlug } from "@/lib/constituencies";
 import { LOK_SABHA_PATH, findLokSabhaByNumber, findLokSabhaBySlug, lokSabhaPath, lokSabhaSeats } from "@/lib/loksabha";
+import { localePath, splitLocale } from "@/lib/i18n/config";
+import { format } from "@/lib/i18n/format";
+import { useI18n } from "./I18nProvider";
 
 // Layer 1: the base map. A free, light-coloured map from OpenFreeMap.
 // No API key, no cookies. Its credit ("OpenFreeMap © OpenMapTiles Data from
@@ -119,7 +122,9 @@ export default function ConstituencyMap() {
   // /explore/lok-sabha                    Lok Sabha view, nothing selected
   // /explore/lok-sabha/bangalore-central  Lok Sabha view, Bangalore Central selected
   // Unknown addresses select nothing (only slugs in the two lists are accepted).
-  const pathname = usePathname();
+  const { locale, t } = useI18n();
+  // The address without "/kn" in front, so the same rules work in both languages
+  const pathname = splitLocale(usePathname()).path;
   const router = useRouter();
   const view: MapView = pathname === LOK_SABHA_PATH || pathname.startsWith(`${LOK_SABHA_PATH}/`) ? "loksabha" : "assembly";
   const slug = view === "assembly" && pathname.startsWith("/explore/") ? pathname.slice("/explore/".length) : null;
@@ -161,16 +166,16 @@ export default function ConstituencyMap() {
   const goTo = useCallback(
     (acNo: number | null) => {
       const c = acNo === null ? undefined : findByNumber(acNo);
-      router.push(c ? constituencyPath(c) : "/explore", { scroll: false });
+      router.push(localePath(locale, c ? constituencyPath(c) : "/explore"), { scroll: false });
     },
-    [router],
+    [router, locale],
   );
   const goToPc = useCallback(
     (pcNo: number | null) => {
       const s = pcNo === null ? undefined : findLokSabhaByNumber(pcNo);
-      router.push(s ? lokSabhaPath(s) : LOK_SABHA_PATH, { scroll: false });
+      router.push(localePath(locale, s ? lokSabhaPath(s) : LOK_SABHA_PATH), { scroll: false });
     },
-    [router],
+    [router, locale],
   );
 
   // The view switch. Going to the Lok Sabha view while an assembly constituency
@@ -192,6 +197,10 @@ export default function ConstituencyMap() {
     },
     [view, currentAc, goTo, goToPc],
   );
+
+  // The page's words, for the map's one-time setup (the language never changes
+  // without a full page load, but a ref keeps the setup from re-running)
+  const wordsRef = useRef({ locale, t });
 
   // The map's click handler is set up once, so it reads these through refs
   const goToRef = useRef(goTo);
@@ -281,12 +290,18 @@ export default function ConstituencyMap() {
         pitchWithRotate: false,
         touchPitch: false,
         attributionControl: { compact: true },
+        // MapLibre's own button names (zoom, attribution) in the page's language
+        locale: {
+          "NavigationControl.ZoomIn": wordsRef.current.t.map.zoomIn,
+          "NavigationControl.ZoomOut": wordsRef.current.t.map.zoomOut,
+          "AttributionControl.ToggleAttribution": wordsRef.current.t.map.attributionToggle,
+        },
       });
       mapRef.current = map;
       // What screen readers announce when the map itself gets keyboard focus
       map.getCanvas().setAttribute(
         "aria-label",
-        "Map of Karnataka's assembly constituencies. Arrow keys move the map, plus and minus zoom. To choose a constituency with the keyboard, use the Find a constituency search above the map.",
+        wordsRef.current.t.map.canvasLabel,
       );
       map.touchZoomRotate.disableRotation(); // pinch zooms, but doesn't twist the map
       map.keyboard.disableRotation();
@@ -299,8 +314,8 @@ export default function ConstituencyMap() {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "reset-view-button";
-          button.textContent = "Reset view";
-          button.title = "Reset view: show all of Karnataka";
+          button.textContent = wordsRef.current.t.map.reset;
+          button.title = wordsRef.current.t.map.resetTitle;
           button.addEventListener("click", () =>
             m.fitBounds(KARNATAKA, { padding: FIT_PADDING }),
           );
@@ -328,8 +343,8 @@ export default function ConstituencyMap() {
           // worker) downloads and reads the big file, so the page stays responsive.
           data: ASSEMBLY_DATA,
           promoteId: "ac_no", // use the constituency number as each shape's ID
-          attribution:
-            'Constituencies: <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
+          // (Our own fixed words around the links; nothing a visitor typed)
+          attribution: `${wordsRef.current.t.map.attributionAc} <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, ${wordsRef.current.t.map.attributionModified})`,
         });
 
         // Layer 2: the fill. Party colours, or a very light yellow (stronger when
@@ -419,7 +434,7 @@ export default function ConstituencyMap() {
           data: LOK_SABHA_DATA,
           promoteId: "pc_no",
           attribution:
-            'Lok Sabha seats: built from <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, modified)',
+            `${wordsRef.current.t.map.attributionPc} <a href="https://github.com/datameet/maps">DataMeet</a> (<a href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 IN</a>, ${wordsRef.current.t.map.attributionModified})`,
         });
         m.addLayer(
           {
@@ -506,7 +521,8 @@ export default function ConstituencyMap() {
             const { name, ac_no, district } = feature.properties;
             // The party is always written in text, so colour is never the only clue
             const mla = resultsRef.current?.mla[ac_no];
-            label.setText(`${name} (${ac_no}) · ${district}${mla ? ` · ${mla.party_short ?? mla.party}` : ""}`);
+            const shownDistrict = wordsRef.current.locale === "kn" ? (findByNumber(Number(ac_no))?.district_kn ?? district) : district;
+            label.setText(`${name} (${ac_no}) · ${shownDistrict}${mla ? ` · ${mla.party_short ?? mla.party}` : ""}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
           label.getElement()?.setAttribute("aria-hidden", "true"); // mouse-only hint
@@ -533,7 +549,7 @@ export default function ConstituencyMap() {
             const { name, pc_no } = feature.properties;
             // The party is always written in text, so colour is never the only clue
             const mp = resultsRef.current?.mp[pc_no];
-            label.setText(`${name} Lok Sabha (${pc_no})${mp ? ` · ${mp.party_short ?? mp.party}` : ""}`);
+            label.setText(`${format(wordsRef.current.t.map.hoverPc, { name, number: pc_no })}${mp ? ` · ${mp.party_short ?? mp.party}` : ""}`);
           }
           label.setLngLat(event.lngLat).addTo(m);
           label.getElement()?.setAttribute("aria-hidden", "true");
@@ -665,12 +681,15 @@ export default function ConstituencyMap() {
     if (previous.view !== view) {
       setAnnouncement(
         view === "loksabha"
-          ? "Showing the Lok Sabha map: 28 constituencies, coloured by each MP's party."
-          : "Showing the assembly map: 224 constituencies, coloured by each MLA's party.",
+          ? t.view.announceLokSabha
+          : t.view.announceAssembly,
       );
     } else if (previous.isOpen && !isOpen && lastShown) {
-      const lastName = lastShown.kind === "assembly" ? lastShown.constituency.name : `${lastShown.seat.name} Lok Sabha`;
-      setAnnouncement(`Details for ${lastName} closed.`);
+      setAnnouncement(
+        lastShown.kind === "assembly"
+          ? format(t.map.closed, { name: lastShown.constituency.name })
+          : format(t.map.closedPc, { name: lastShown.seat.name }),
+      );
     }
     setPrevious({ view, isOpen });
   }
@@ -693,7 +712,7 @@ export default function ConstituencyMap() {
     <div
       className="relative h-[75vh] min-h-[420px] w-full overflow-hidden bg-[#f2efe9]"
       role="region"
-      aria-label="Constituency map"
+      aria-label={t.map.region}
     >
       <div ref={containerRef} className="h-full w-full" />
 
@@ -722,10 +741,10 @@ export default function ConstituencyMap() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
               <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
             </svg>
-            Open the interactive map
+            {t.map.open}
           </button>
           <p className="relative max-w-xs rounded-xl bg-cream/90 px-3 py-1.5 text-sm text-ink/80">
-            Zoom, drag and tap any of the 224 constituencies. Or use the search above.
+            {t.map.openHint}
           </p>
         </div>
       )}
@@ -737,8 +756,8 @@ export default function ConstituencyMap() {
             className="rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-ink/70 shadow-sm"
           >
             {status === "loading"
-              ? "Loading the map…"
-              : "Sorry, the map could not be loaded. Please try again later."}
+              ? t.map.loading
+              : t.map.error}
           </p>
         </div>
       )}

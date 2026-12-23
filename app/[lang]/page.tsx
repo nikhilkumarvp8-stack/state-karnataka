@@ -1,8 +1,10 @@
 import Link from "next/link";
 import WhyThisExists from "@/components/WhyThisExists";
-import { notoKannada } from "@/lib/fonts";
+import { localePath } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/server";
 
-export default function Home() {
+export default async function Home() {
+  const { locale, t } = await getDictionary();
   return (
     <>
       <section className="relative flex items-center overflow-hidden lg:min-h-[min(680px,calc(100svh-4rem))]">
@@ -23,7 +25,7 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element -- an SVG needs no image optimisation */}
           <img
             src="/images/karnataka-map-labelled.svg"
-            alt="Map of Karnataka's 31 districts, with most of their names in Kannada"
+            alt={t.home.mapAlt}
             width={1000}
             height={1568}
             fetchPriority="high"
@@ -36,32 +38,32 @@ export default function Home() {
           <div className="lg:max-w-[52%]">
             <div aria-hidden="true" className="mb-6 h-1.5 w-16 rounded-full bg-brand-gold" />
             <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
-              Namma <span className="text-brand-red">Karnataka</span>
+              {t.home.headingFirst} <span className="text-brand-red">{t.home.headingSecond}</span>
             </h1>
 
             {/* What the site is for, in one sentence */}
             <p className="mt-6 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
-              Democracy works better when you know who represents you.
+              {t.meta.tagline}
             </p>
 
             {/* The same idea in Kannada: "Our constituency, our representative" */}
             <p
               lang="kn"
-              className={`${notoKannada.className} mt-3 text-lg font-semibold text-brand-red sm:text-xl`}
+              className="mt-3 text-lg font-semibold text-brand-red sm:text-xl"
             >
               ನಮ್ಮ ಕ್ಷೇತ್ರ, ನಮ್ಮ ಪ್ರತಿನಿಧಿ
             </p>
 
             <p className="mt-6 max-w-xl text-lg text-ink/75">
-              Find your MLA and MP — every Karnataka constituency, mapped.
+              {t.meta.siteDescription}
             </p>
 
             {/* inline-flex = only as wide as its text, on every screen size */}
             <Link
-              href="/explore"
+              href={localePath(locale, "/explore")}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-lg font-semibold text-white shadow-lg shadow-brand-red/25 transition-colors hover:bg-brand-red-dark focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
             >
-              Explore the map
+              {t.home.cta}
               <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
+import { useI18n } from "./I18nProvider";
 
 export type MapView = "assembly" | "loksabha";
 
-const OPTIONS: { view: MapView; label: string; count: string }[] = [
-  { view: "assembly", label: "Assembly", count: "224 MLAs" },
-  { view: "loksabha", label: "Lok Sabha", count: "28 MPs" },
+const OPTIONS: { view: MapView; label: "assembly" | "lokSabha"; count: "assemblyCount" | "lokSabhaCount" }[] = [
+  { view: "assembly", label: "assembly", count: "assemblyCount" },
+  { view: "loksabha", label: "lokSabha", count: "lokSabhaCount" },
 ];
 
 type Props = { view: MapView; onChange: (view: MapView) => void };
@@ -17,6 +18,7 @@ type Props = { view: MapView; onChange: (view: MapView) => void };
 // - Arrow keys (and Home / End) move to the other option and choose it
 // - Screen readers announce "Map view, radio group" and which one is chosen
 export default function MapViewSwitch({ view, onChange }: Props) {
+  const { t } = useI18n();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -36,7 +38,7 @@ export default function MapViewSwitch({ view, onChange }: Props) {
     <div className="mx-auto w-full max-w-6xl px-4 pb-3 sm:px-6">
       <div
         role="radiogroup"
-        aria-label="Map view"
+        aria-label={t.view.label}
         onKeyDown={onKeyDown}
         className="inline-flex rounded-full border border-ink/15 bg-white p-1 shadow-sm"
       >
@@ -57,7 +59,7 @@ export default function MapViewSwitch({ view, onChange }: Props) {
                 checked ? "bg-ink text-white" : "text-ink/75 hover:bg-cream hover:text-ink"
               }`}
             >
-              {o.label} <span className={checked ? "font-medium text-white/80" : "font-medium text-ink/60"}>({o.count})</span>
+              {t.view[o.label]} <span className={checked ? "font-medium text-white/80" : "font-medium text-ink/60"}>({t.view[o.count]})</span>
             </button>
           );
         })}

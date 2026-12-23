@@ -15,6 +15,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 const INPUT = "public/data/karnataka-assembly.geojson";
 const OUTPUT = "lib/constituencies.json";
 const LS_INPUT = "public/data/karnataka-loksabha.geojson";
+const DISTRICTS = "public/data/karnataka-districts.geojson";
+
+// Kannada district names, hand-checked in our district map (name_kn)
+const districtKannada = new Map(
+  JSON.parse(readFileSync(DISTRICTS, "utf8")).features.map((f) => [f.properties.name_en, f.properties.name_kn]),
+);
 const LS_OUTPUT = "lib/loksabha.json";
 
 // "C.V. Raman Nagar" -> "c-v-raman-nagar": lower case, and every run of
@@ -47,6 +53,7 @@ const list = features
     name: p.name,
     reserved: p.reserved,
     district: p.district,
+    district_kn: districtKannada.get(p.district) ?? null,
     pc_no: p.pc_no,
     pc_name: p.pc_name,
     pc_reserved: p.pc_reserved,
@@ -57,6 +64,9 @@ const list = features
     bbox: boundingBox(geometry),
   }))
   .sort((a, b) => a.ac_no - b.ac_no);
+
+const noKannada = [...new Set(list.filter((c) => !c.district_kn).map((c) => c.district))];
+if (noKannada.length) throw new Error(`No Kannada name on the district map for: ${noKannada.join(", ")}`);
 
 // Every slug must be unique and non-empty, or two constituencies would share an address
 const seen = new Map();

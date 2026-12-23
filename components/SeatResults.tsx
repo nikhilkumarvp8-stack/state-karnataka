@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { REPO_URL } from "@/lib/site";
 import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
+import { format, rich } from "@/lib/i18n/format";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
+import { useI18n } from "./I18nProvider";
 
 // One elected representative, as written by scripts/build-panel-results.mjs
 type Result = {
@@ -10,7 +13,8 @@ type Result = {
   party: string;
   party_short: string | null; // ECI's short name, e.g. "INC", where ECI has one
   margin: number;
-  elected: string; // e.g. "Elected May 2023" or "Won by-election, May 2026"
+  elected: string; // e.g. "Elected May 2023" or "Won by-election, May 2026" (English; used by the checks)
+  elected_on: string; // YYYY-MM, so the site can write it in either language
   by_election?: boolean; // MLAs only: true if they won a by-election after 2023
   runner_up: string;
   runner_up_party: string;
@@ -40,11 +44,12 @@ export function loadSeatResults(): Promise<SeatResults> {
   return resultsPromise;
 }
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-// "2024-06-04" -> "4 June 2024" (done by hand, so time zones can't shift the day)
-const formatDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
-// "2026-12-19" -> "December 2026"
-const formatMonth = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+// Dates are written by hand from YYYY-MM-DD, so time zones can't shift the day.
+// "2024-06-04" -> "4 June 2024" / "4 ಜೂನ್ 2024"
+const formatDate = (t: Dictionary, iso: string) => `${Number(iso.slice(8, 10))} ${t.results.months[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+// "2026-12" -> { month: "December", year: "2026" }
+const monthYear = (t: Dictionary, iso: string) => ({ month: t.results.months[Number(iso.slice(5, 7)) - 1], year: iso.slice(0, 4) });
+// Indian digit grouping (1,08,232) in both languages, with the usual 0–9 digits
 const formatVotes = (n: number) => n.toLocaleString("en-IN");
 
 const linkClass =
@@ -54,11 +59,14 @@ const linkClass =
 // (text colour chosen for a contrast of at least 4.5 to 1), or neutral when
 // colours are switched off. The name is always written out.
 function PartyLabel({ party, coloured }: { party: string; coloured: boolean }) {
+  // Party names stay in English (as ECI writes them), so screen readers read them in English
+  const { locale } = useI18n();
   const colour = coloured ? partyColour(party) : NEUTRAL_COLOUR;
   return (
     <span
       className="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ring-ink/15"
       style={{ backgroundColor: colour.fill, color: colour.text }}
+      lang={locale === "en" ? undefined : "en"}
     >
       {party}
     </span>
@@ -66,18 +74,20 @@ function PartyLabel({ party, coloured }: { party: string; coloured: boolean }) {
 }
 
 function SourceLine({ result, checkedOn }: { result: Result; checkedOn: string }) {
+  const { t } = useI18n();
   const isArchived = result.source_url.startsWith("https://web.archive.org/");
   const isSpreadsheet = /\.xlsx?$/.test(result.source_url);
   return (
     <p className="mt-3 text-xs leading-relaxed text-ink/70">
-      Source:{" "}
+      {t.results.source}{" "}
       <a href={result.source_url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        Election Commission of India
-        {isArchived && " (archived page)"}
-        {isSpreadsheet && " (Excel file)"}
-        <span className="sr-only"> (opens in a new tab)</span>
+        {t.results.eci}
+        {isArchived && ` ${t.results.archived}`}
+        {isSpreadsheet && ` ${t.results.excel}`}
+        <span className="sr-only"> {t.common.newTab}</span>
       </a>{" "}
-      · Data as of {formatDate(result.data_as_of)} · Checked: {formatMonth(checkedOn)}
+      · {format(t.results.dataAsOf, { date: formatDate(t, result.data_as_of) })} ·{" "}
+      {format(t.results.checked, monthYear(t, checkedOn))}
     </p>
   );
 }
@@ -97,26 +107,38 @@ function ResultCard({
   coloured: boolean;
   checkedOn: string;
 }) {
+  const { locale, t } = useI18n();
+  const english = locale === "en" ? undefined : "en"; // names stay in English
+  const when = monthYear(t, result.elected_on);
   return (
     <section aria-labelledby={id} className="rounded-xl border border-ink/10 p-3 sm:p-4">
       <h3 id={id} className="text-xs font-semibold uppercase tracking-wider text-ink/70">
         {role}
         {place && <span className="font-normal normal-case tracking-normal"> · {place}</span>}
       </h3>
-      <p className="mt-2 text-lg font-bold leading-snug">{result.name}</p>
+      <p lang={english} className="mt-2 text-lg font-bold leading-snug">
+        {result.name}
+      </p>
       <div className="mt-1.5">
         <PartyLabel party={result.party} coloured={coloured} />
       </div>
       {/* By-election winners get a small marker, so it's clear at a glance */}
       <p className={`mt-2 text-sm ${result.by_election ? "font-semibold text-brand-red" : "font-medium"}`}>
         {result.by_election && <span aria-hidden="true">● </span>}
-        {result.elected}
+        {format(result.by_election ? t.results.byElection : t.results.elected, when)}
       </p>
       <p className="mt-0.5 text-sm">
-        Margin: <span className="font-semibold">{formatVotes(result.margin)}</span> votes
+        {rich(t.results.margin, { n: <span className="font-semibold">{formatVotes(result.margin)}</span> })}
       </p>
       <p className="mt-2 text-sm text-ink/70">
-        Runner-up: <span className="font-medium text-ink">{result.runner_up}</span> ({result.runner_up_party})
+        {rich(t.results.runnerUp, {
+          name: (
+            <span lang={english} className="font-medium text-ink">
+              {result.runner_up}
+            </span>
+          ),
+          party: <span lang={english}>{result.runner_up_party}</span>,
+        })}
       </p>
       <SourceLine result={result} checkedOn={checkedOn} />
     </section>
@@ -127,6 +149,7 @@ function ResultCard({
 type Props = { acNo?: number; acName?: string; pcNo: number; pcName: string; coloursOn: boolean };
 
 export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: Props) {
+  const { t } = useI18n();
   const [data, setData] = useState<SeatResults | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -143,14 +166,14 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
   if (failed) {
     return (
       <p role="alert" className="mt-3 rounded-xl bg-brand-red/5 p-3 text-sm sm:mt-5">
-        The election results could not be loaded. Please check your connection and reload the page.
+        {t.results.error}
       </p>
     );
   }
   if (!data) {
     return (
       <p aria-live="polite" className="mt-3 animate-pulse rounded-xl bg-ink/[0.04] p-4 text-sm text-ink/70 motion-reduce:animate-none sm:mt-5">
-        Loading election results…
+        {t.results.loading}
       </p>
     );
   }
@@ -158,6 +181,7 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
   const mla = acNo !== undefined ? data.mla[acNo] : undefined;
   const mp = data.mp[pcNo];
   // A pre-filled GitHub issue, so a report says which seat and what was shown.
+  // (Kept in English: it's read by the site's maintainer on GitHub.)
   const report = new URL(`${REPO_URL}/issues/new`);
   report.searchParams.set("title", acNo !== undefined ? `Data error: ${acNo} ${acName}` : `Data error: Lok Sabha ${pcNo} ${pcName}`);
   report.searchParams.set(
@@ -179,22 +203,22 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, coloursOn }: P
 
   return (
     <div className="mt-3 space-y-3 sm:mt-5">
-      {mla && <ResultCard id="seat-results-mla" role="Your MLA" result={mla} coloured={coloursOn} checkedOn={data.checked_on} />}
+      {mla && <ResultCard id="seat-results-mla" role={t.results.yourMla} result={mla} coloured={coloursOn} checkedOn={data.checked_on} />}
       {mp && (
         <ResultCard
           id="seat-results-mp"
-          role="Your MP"
-          place={acNo !== undefined ? `Lok Sabha ${pcNo}. ${pcName}` : undefined}
+          role={t.results.yourMp}
+          place={acNo !== undefined ? format(t.results.mpPlace, { number: pcNo, name: pcName }) : undefined}
           result={mp}
           coloured={coloursOn}
           checkedOn={data.checked_on}
         />
       )}
       <p className="text-xs text-ink/70">
-        Spotted a mistake?{" "}
+        {t.results.mistake}{" "}
         <a href={report.toString()} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          Report an error
-          <span className="sr-only"> (on GitHub, opens in a new tab)</span>
+          {t.results.report}
+          <span className="sr-only"> {t.results.reportHint}</span>
         </a>
       </p>
     </div>

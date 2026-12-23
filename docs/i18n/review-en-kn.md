@@ -1,0 +1,334 @@
+# English and Kannada, side by side
+
+Every piece of text on the site, in both languages. Made by `npm run i18n:review`
+from `lib/i18n/dictionaries/en.ts` and `kn.ts`, so it always matches the site.
+
+How to read it:
+
+- `{name}` and similar are blanks the site fills in (a name, a number, a link).
+- `**words**` are shown in bold.
+- Names from official data (constituencies, people, parties, post offices) stay in
+  English, as the Election Commission and India Post write them.
+- *(empty)* means that part is left out in this language (for word order).
+- Not in this list: the preview pictures shown when a link is shared stay in English,
+  because the tool that draws them can't join Kannada letters correctly yet.
+
+228 pieces of text.
+
+## nav
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `nav.label` | Main | ಮುಖ್ಯ ಮೆನು |
+| `nav.home` | Home | ಮುಖಪುಟ |
+| `nav.explore` | Explore | ಅನ್ವೇಷಿಸಿ |
+| `nav.about` | About | ಕುರಿತು |
+
+## lang
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `lang.label` | Language | ಭಾಷೆ |
+| `lang.en` | English | English |
+| `lang.kn` | ಕನ್ನಡ | ಕನ್ನಡ |
+| `lang.switchTo.en` | Read this page in English | Read this page in English |
+| `lang.switchTo.kn` | ಈ ಪುಟವನ್ನು ಕನ್ನಡದಲ್ಲಿ ಓದಿ | ಈ ಪುಟವನ್ನು ಕನ್ನಡದಲ್ಲಿ ಓದಿ |
+
+## footer
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `footer.builtBy` | Built by {name} | {name} ಅವರಿಂದ ನಿರ್ಮಿತ |
+| `footer.districts` | District boundaries: | ಜಿಲ್ಲಾ ಗಡಿಗಳು: |
+| `footer.constituencies` | Assembly and Lok Sabha constituency boundaries: | ವಿಧಾನಸಭಾ ಮತ್ತು ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳ ಗಡಿಗಳು: |
+| `footer.modified` | (modified) | (ಬದಲಾಯಿಸಲಾಗಿದೆ) |
+| `footer.baseMap` | Base map: | ಹಿನ್ನೆಲೆ ನಕ್ಷೆ: |
+| `footer.dataFrom` | , data from | , ದತ್ತಾಂಶ: |
+| `footer.pincodes` | PIN codes: | ಪಿನ್ ಕೋಡ್‌ಗಳು: |
+| `footer.allSources` | All data sources and licences | ಎಲ್ಲಾ ದತ್ತಾಂಶ ಮೂಲಗಳು ಮತ್ತು ಪರವಾನಗಿಗಳು |
+
+## meta
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `meta.siteDescription` | Find your MLA and MP — every Karnataka constituency, mapped. | ನಿಮ್ಮ ಶಾಸಕರು ಮತ್ತು ಸಂಸದರನ್ನು ಹುಡುಕಿ — ಕರ್ನಾಟಕದ ಪ್ರತಿಯೊಂದು ಕ್ಷೇತ್ರ, ನಕ್ಷೆಯಲ್ಲಿ. |
+| `meta.tagline` | Democracy works better when you know who represents you. | ನಮ್ಮನ್ನು ಯಾರು ಪ್ರತಿನಿಧಿಸುತ್ತಾರೆ ಎಂದು ತಿಳಿದಾಗ ಪ್ರಜಾಪ್ರಭುತ್ವ ಇನ್ನಷ್ಟು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. |
+| `meta.explore.title` | Explore | ಅನ್ವೇಷಿಸಿ |
+| `meta.explore.description` | An interactive map of all 224 Karnataka assembly constituencies. Click or tap one to see its details. | ಕರ್ನಾಟಕದ ಎಲ್ಲಾ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ. ವಿವರಗಳನ್ನು ನೋಡಲು ಯಾವುದೇ ಕ್ಷೇತ್ರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ. |
+| `meta.lokSabha.title` | Lok Sabha seats | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+| `meta.lokSabha.description` | An interactive map of Karnataka's 28 Lok Sabha constituencies, coloured by each MP's party. Click or tap one to see its MP and the assembly constituencies inside it. | ಕರ್ನಾಟಕದ 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ, ಪ್ರತಿ ಸಂಸದರ ಪಕ್ಷದ ಬಣ್ಣದಲ್ಲಿ. ಅದರ ಸಂಸದರು ಮತ್ತು ಅದರೊಳಗಿನ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳನ್ನು ನೋಡಲು ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ. |
+| `meta.about.title` | About | ಕುರಿತು |
+| `meta.about.description` | Why State Karnataka exists, the principles it follows, where its data comes from and who built it. | State Karnataka ಏಕೆ ಇದೆ, ಅದು ಅನುಸರಿಸುವ ತತ್ವಗಳು, ಅದರ ದತ್ತಾಂಶ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ ಮತ್ತು ಇದನ್ನು ಯಾರು ನಿರ್ಮಿಸಿದರು. |
+| `meta.ac.title` | {name} ({number}) | {name} ({number}) |
+| `meta.ac.shareTitle` | {name} ({number}) · {district} | {name} ({number}) · {district} |
+| `meta.ac.description` | {name} assembly constituency ({number}) in {district} district, part of the {lokSabha} Lok Sabha constituency, on the Karnataka constituency map. | {name} ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ ({number}), {district} ಜಿಲ್ಲೆ, {lokSabha} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಭಾಗ — ಕರ್ನಾಟಕ ಕ್ಷೇತ್ರ ನಕ್ಷೆಯಲ್ಲಿ. |
+| `meta.pc.title` | {name} Lok Sabha ({number}) | {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ ({number}) |
+| `meta.pc.description` | {name} Lok Sabha constituency ({number}) in Karnataka: its MP and the {count} assembly constituencies inside it, on the Karnataka constituency map. | ಕರ್ನಾಟಕದ {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ ({number}): ಅದರ ಸಂಸದರು ಮತ್ತು ಅದರೊಳಗಿನ {count} ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳು, ಕರ್ನಾಟಕ ಕ್ಷೇತ್ರ ನಕ್ಷೆಯಲ್ಲಿ. |
+| `meta.notFound.ac` | Constituency not found | ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
+| `meta.notFound.pc` | Lok Sabha constituency not found | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
+
+## home
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `home.headingFirst` | Namma | ನಮ್ಮ |
+| `home.headingSecond` | Karnataka | ಕರ್ನಾಟಕ |
+| `home.cta` | Explore the map | ನಕ್ಷೆ ನೋಡಿ |
+| `home.mapAlt` | Map of Karnataka's 31 districts, with most of their names in Kannada | ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳ ನಕ್ಷೆ, ಹೆಚ್ಚಿನ ಜಿಲ್ಲೆಗಳ ಹೆಸರುಗಳು ಕನ್ನಡದಲ್ಲಿ |
+
+## why
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `why.heading` | Why this exists | ಈ ತಾಣ ಏಕೆ? |
+| `why.areaTitle` | Find your area | ನಿಮ್ಮ ಪ್ರದೇಶವನ್ನು ಹುಡುಕಿ |
+| `why.areaText` | All 224 assembly constituencies and 28 Lok Sabha seats on one interactive map. | ಎಲ್ಲಾ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳು ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು ಒಂದೇ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಯಲ್ಲಿ. |
+| `why.repsTitle` | Know your representatives | ನಿಮ್ಮ ಪ್ರತಿನಿಧಿಗಳನ್ನು ತಿಳಿಯಿರಿ |
+| `why.repsText` | See your MLA and MP, their party, and how close the election was. | ನಿಮ್ಮ ಶಾಸಕರು ಮತ್ತು ಸಂಸದರು, ಅವರ ಪಕ್ಷ ಮತ್ತು ಚುನಾವಣೆಯಲ್ಲಿ ಗೆಲುವಿನ ಅಂತರ ಎಷ್ಟಿತ್ತು ಎಂಬುದನ್ನು ನೋಡಿ. |
+| `why.factsTitle` | Trust the facts | ನಂಬಲರ್ಹ ಮಾಹಿತಿ |
+| `why.factsText` | Official Election Commission data, with the source and date on every result. No opinions, no party bias. | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ದತ್ತಾಂಶ, ಪ್ರತಿ ಫಲಿತಾಂಶದೊಂದಿಗೆ ಮೂಲ ಮತ್ತು ದಿನಾಂಕ. ಅಭಿಪ್ರಾಯಗಳಿಲ್ಲ, ಯಾವುದೇ ಪಕ್ಷಪಾತವಿಲ್ಲ. |
+
+## explore
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `explore.heading` | Explore | ಅನ್ವೇಷಿಸಿ |
+| `explore.subheading` | Karnataka's 224 assembly and 28 Lok Sabha constituencies | ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+| `explore.help` | Press **Open the interactive map**, then click or tap a constituency, or search for it above the map, to see its details. Using a keyboard? Tab to the search, use the arrow keys and Enter to open a constituency, and Escape to close it. Use the **Assembly \| Lok Sabha** switch to change maps (arrow keys move between the two). Share any constituency's link from the address bar. Zoom in to see all the names, and press **Reset view** to see the whole state again. Boundaries are simplified and for illustration only. | **ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ ತೆರೆಯಿರಿ** ಒತ್ತಿ, ನಂತರ ವಿವರಗಳನ್ನು ನೋಡಲು ಒಂದು ಕ್ಷೇತ್ರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ನಕ್ಷೆಯ ಮೇಲಿರುವ ಹುಡುಕಾಟದಲ್ಲಿ ಹುಡುಕಿ. ಕೀಬೋರ್ಡ್ ಬಳಸುತ್ತಿದ್ದೀರಾ? Tab ಒತ್ತಿ ಹುಡುಕಾಟಕ್ಕೆ ಹೋಗಿ, ಬಾಣದ ಕೀಗಳು ಮತ್ತು Enter ಬಳಸಿ ಕ್ಷೇತ್ರ ತೆರೆಯಿರಿ, Escape ಒತ್ತಿ ಮುಚ್ಚಿ. ನಕ್ಷೆ ಬದಲಾಯಿಸಲು **ವಿಧಾನಸಭೆ \| ಲೋಕಸಭೆ** ಆಯ್ಕೆ ಬಳಸಿ (ಬಾಣದ ಕೀಗಳಿಂದ ಎರಡರ ನಡುವೆ ಬದಲಾಯಿಸಬಹುದು). ಯಾವುದೇ ಕ್ಷೇತ್ರದ ಲಿಂಕ್ ಅನ್ನು ವಿಳಾಸ ಪಟ್ಟಿಯಿಂದ ಹಂಚಿಕೊಳ್ಳಿ. ಎಲ್ಲಾ ಹೆಸರುಗಳನ್ನು ನೋಡಲು ಝೂಮ್ ಮಾಡಿ, ಇಡೀ ರಾಜ್ಯವನ್ನು ಮತ್ತೆ ನೋಡಲು **ಪೂರ್ಣ ನೋಟ** ಒತ್ತಿ. ಗಡಿಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಕೇವಲ ಉದಾಹರಣೆಗಾಗಿ ತೋರಿಸಲಾಗಿದೆ. |
+
+## view
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `view.label` | Map view | ನಕ್ಷೆಯ ನೋಟ |
+| `view.assembly` | Assembly | ವಿಧಾನಸಭೆ |
+| `view.assemblyCount` | 224 MLAs | 224 ಶಾಸಕರು |
+| `view.lokSabha` | Lok Sabha | ಲೋಕಸಭೆ |
+| `view.lokSabhaCount` | 28 MPs | 28 ಸಂಸದರು |
+| `view.announceAssembly` | Showing the assembly map: 224 constituencies, coloured by each MLA's party. | ವಿಧಾನಸಭಾ ನಕ್ಷೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ: 224 ಕ್ಷೇತ್ರಗಳು, ಪ್ರತಿ ಶಾಸಕರ ಪಕ್ಷದ ಬಣ್ಣದಲ್ಲಿ. |
+| `view.announceLokSabha` | Showing the Lok Sabha map: 28 constituencies, coloured by each MP's party. | ಲೋಕಸಭಾ ನಕ್ಷೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ: 28 ಕ್ಷೇತ್ರಗಳು, ಪ್ರತಿ ಸಂಸದರ ಪಕ್ಷದ ಬಣ್ಣದಲ್ಲಿ. |
+
+## legend
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `legend.heading` | Seats held now | ಈಗಿನ ಸ್ಥಾನಗಳು |
+| `legend.mlas` | {n} MLAs | {n} ಶಾಸಕರು |
+| `legend.mps` | {n} MPs | {n} ಸಂಸದರು |
+| `legend.coloursOff` | Colours off | ಬಣ್ಣ ಆಫ್ |
+| `legend.coloursOn` | Colours on | ಬಣ್ಣ ಆನ್ |
+| `legend.toggleHint` | (party colours on the map and in the details) | (ನಕ್ಷೆ ಮತ್ತು ವಿವರಗಳಲ್ಲಿ ಪಕ್ಷಗಳ ಬಣ್ಣಗಳು) |
+| `legend.loading` | Loading party seats… | ಪಕ್ಷಗಳ ಸ್ಥಾನಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ… |
+| `legend.seat` | seat | ಸ್ಥಾನ |
+| `legend.seats` | seats | ಸ್ಥಾನಗಳು |
+| `legend.note` | Colours show the current representative's party. Source: Election Commission of India. | ಬಣ್ಣಗಳು ಈಗಿನ ಪ್ರತಿನಿಧಿಯ ಪಕ್ಷವನ್ನು ತೋರಿಸುತ್ತವೆ. ಮೂಲ: ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ. |
+
+## map
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `map.region` | Constituency map | ಕ್ಷೇತ್ರ ನಕ್ಷೆ |
+| `map.open` | Open the interactive map | ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ ತೆರೆಯಿರಿ |
+| `map.openHint` | Zoom, drag and tap any of the 224 constituencies. Or use the search above. | 224 ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ಝೂಮ್ ಮಾಡಿ, ಸರಿಸಿ ಮತ್ತು ಟ್ಯಾಪ್ ಮಾಡಿ. ಅಥವಾ ಮೇಲಿನ ಹುಡುಕಾಟ ಬಳಸಿ. |
+| `map.loading` | Loading the map… | ನಕ್ಷೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ… |
+| `map.error` | Sorry, the map could not be loaded. Please try again later. | ಕ್ಷಮಿಸಿ, ನಕ್ಷೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| `map.canvasLabel` | Map of Karnataka's assembly constituencies. Arrow keys move the map, plus and minus zoom. To choose a constituency with the keyboard, use the Find a constituency search above the map. | ಕರ್ನಾಟಕದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳ ನಕ್ಷೆ. ಬಾಣದ ಕೀಗಳು ನಕ್ಷೆಯನ್ನು ಸರಿಸುತ್ತವೆ, ಪ್ಲಸ್ ಮತ್ತು ಮೈನಸ್ ಝೂಮ್ ಮಾಡುತ್ತವೆ. ಕೀಬೋರ್ಡ್‌ನಿಂದ ಕ್ಷೇತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ನಕ್ಷೆಯ ಮೇಲಿರುವ 'ಕ್ಷೇತ್ರ ಹುಡುಕಿ' ಹುಡುಕಾಟ ಬಳಸಿ. |
+| `map.reset` | Reset view | ಪೂರ್ಣ ನೋಟ |
+| `map.resetTitle` | Reset view: show all of Karnataka | ಪೂರ್ಣ ನೋಟ: ಇಡೀ ಕರ್ನಾಟಕವನ್ನು ತೋರಿಸಿ |
+| `map.zoomIn` | Zoom in | ಝೂಮ್ ಇನ್ |
+| `map.zoomOut` | Zoom out | ಝೂಮ್ ಔಟ್ |
+| `map.attributionToggle` | Toggle attribution | ಕೃತಜ್ಞತೆ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ |
+| `map.hoverPc` | {name} Lok Sabha ({number}) | {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ ({number}) |
+| `map.closed` | Details for {name} closed. | {name} ಕ್ಷೇತ್ರದ ವಿವರಗಳನ್ನು ಮುಚ್ಚಲಾಗಿದೆ. |
+| `map.closedPc` | Details for {name} Lok Sabha closed. | {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ವಿವರಗಳನ್ನು ಮುಚ್ಚಲಾಗಿದೆ. |
+| `map.attributionAc` | Constituencies: | ಕ್ಷೇತ್ರಗಳು: |
+| `map.attributionPc` | Lok Sabha seats: built from | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು: ಆಧಾರ |
+| `map.attributionModified` | modified | ಬದಲಾಯಿಸಲಾಗಿದೆ |
+
+## search
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `search.label` | Find a constituency | ಕ್ಷೇತ್ರ ಹುಡುಕಿ |
+| `search.placeholder` | Name, number, district or PIN code, e.g. Ron, 162, 560001 | ಹೆಸರು, ಸಂಖ್ಯೆ, ಜಿಲ್ಲೆ ಅಥವಾ ಪಿನ್ ಕೋಡ್, ಉದಾ. Ron, 162, ಮೈಸೂರು, 560001 |
+| `search.hint` | Type a constituency name, number or district, or a 6-digit PIN code. Or press the down arrow to browse all 224 constituencies. Press Enter to open one. | ಕ್ಷೇತ್ರದ ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ, ಅಥವಾ 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ. ಅಥವಾ ಎಲ್ಲಾ 224 ಕ್ಷೇತ್ರಗಳನ್ನು ನೋಡಲು ಕೆಳಗಿನ ಬಾಣದ ಕೀ ಒತ್ತಿ. ಒಂದನ್ನು ತೆರೆಯಲು Enter ಒತ್ತಿ. |
+| `search.listLabel` | Matching constituencies | ಹೊಂದುವ ಕ್ಷೇತ್ರಗಳು |
+| `search.currentlyOpen` | (currently open) | (ಈಗ ತೆರೆದಿದೆ) |
+| `search.foundOne` | {n} constituency found | {n} ಕ್ಷೇತ್ರ ಸಿಕ್ಕಿದೆ |
+| `search.foundMany` | {n} constituencies found | {n} ಕ್ಷೇತ್ರಗಳು ಸಿಕ್ಕಿವೆ |
+| `search.noneFound` | No constituencies found | ಯಾವುದೇ ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
+| `search.noMatch` | No constituency matches that search. | ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಕ್ಷೇತ್ರ ಹೊಂದುತ್ತಿಲ್ಲ. |
+
+## pin
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `pin.box` | PIN code search | ಪಿನ್ ಕೋಡ್ ಹುಡುಕಾಟ |
+| `pin.keepTyping` | PIN codes have 6 digits. Keep typing… | ಪಿನ್ ಕೋಡ್‌ನಲ್ಲಿ 6 ಅಂಕಿಗಳಿವೆ. ಟೈಪ್ ಮಾಡುತ್ತಾ ಇರಿ… |
+| `pin.tooLong` | That's too many digits. A PIN code has exactly 6, for example 560001. | ಅಂಕಿಗಳು ಹೆಚ್ಚಾಗಿವೆ. ಪಿನ್ ಕೋಡ್‌ನಲ್ಲಿ ನಿಖರವಾಗಿ 6 ಅಂಕಿಗಳಿರುತ್ತವೆ, ಉದಾಹರಣೆಗೆ 560001. |
+| `pin.mixed` | A PIN code is 6 digits only, for example 560001. To search by name, type letters only. | ಪಿನ್ ಕೋಡ್ ಕೇವಲ 6 ಅಂಕಿಗಳು, ಉದಾಹರಣೆಗೆ 560001. ಹೆಸರಿನಿಂದ ಹುಡುಕಲು ಅಕ್ಷರಗಳನ್ನು ಮಾತ್ರ ಟೈಪ್ ಮಾಡಿ. |
+| `pin.loadError` | The PIN code list could not be loaded. Please check your connection and try again. | ಪಿನ್ ಕೋಡ್ ಪಟ್ಟಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| `pin.loading` | Looking up the PIN code… | ಪಿನ್ ಕೋಡ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ… |
+| `pin.notKarnataka` | PIN {pin} isn't in India Post's list of Karnataka post offices. | ಪಿನ್ {pin} ಇಂಡಿಯಾ ಪೋಸ್ಟ್‌ನ ಕರ್ನಾಟಕ ಅಂಚೆ ಕಚೇರಿಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. |
+| `pin.range` | Karnataka PIN codes run from {first} to {last}. | ಕರ್ನಾಟಕದ ಪಿನ್ ಕೋಡ್‌ಗಳು {first} ರಿಂದ {last} ರವರೆಗೆ ಇವೆ. |
+| `pin.checkNumber` | Please check the number. | ದಯವಿಟ್ಟು ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ. |
+| `pin.noLocationOne` | PIN {pin} is in {district}, but its 1 post office has no reliable location, so we can't tell its constituency. | ಪಿನ್ {pin} {district} ಜಿಲ್ಲೆಯಲ್ಲಿದೆ, ಆದರೆ ಅದರ ಒಂದೇ ಅಂಚೆ ಕಚೇರಿಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳ ಮಾಹಿತಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ ಕ್ಷೇತ್ರವನ್ನು ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ. |
+| `pin.noLocationMany` | PIN {pin} is in {district}, but none of its {n} post offices have a reliable location, so we can't tell its constituency. | ಪಿನ್ {pin} {district} ಜಿಲ್ಲೆಯಲ್ಲಿದೆ, ಆದರೆ ಅದರ {n} ಅಂಚೆ ಕಚೇರಿಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳ ಮಾಹಿತಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ ಕ್ಷೇತ್ರವನ್ನು ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ. |
+| `pin.one` | PIN {pin} is most likely in {name} ({number}). It's open on the map. | ಪಿನ್ {pin} ಹೆಚ್ಚಾಗಿ {name} ({number}) ಕ್ಷೇತ್ರದಲ್ಲಿದೆ. ಅದನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ತೆರೆಯಲಾಗಿದೆ. |
+| `pin.several` | PIN {pin} covers parts of these constituencies: | ಪಿನ್ {pin} ಈ ಕ್ಷೇತ್ರಗಳ ಭಾಗಗಳನ್ನು ಒಳಗೊಂಡಿದೆ: |
+| `pin.severalCount` | {n} constituencies, listed below the search box. | {n} ಕ್ಷೇತ್ರಗಳು, ಹುಡುಕಾಟದ ಕೆಳಗೆ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ. |
+| `pin.mla` | MLA: {name} ({party}) | ಶಾಸಕರು: {name} ({party}) |
+| `pin.offices` | {n} of {total} post offices | {total} ರಲ್ಲಿ {n} ಅಂಚೆ ಕಚೇರಿಗಳು |
+| `pin.eciNote` | PIN codes don't follow constituency borders exactly. To confirm your constituency, use the Election Commission's {link}. | ಪಿನ್ ಕೋಡ್‌ಗಳು ಕ್ಷೇತ್ರದ ಗಡಿಗಳನ್ನು ನಿಖರವಾಗಿ ಅನುಸರಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಕ್ಷೇತ್ರವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ {link} ಬಳಸಿ. |
+| `pin.eciLink` | official voter search | ಅಧಿಕೃತ ಮತದಾರರ ಹುಡುಕಾಟ |
+| `pin.eciLinkHint` | (electoralsearch.eci.gov.in, opens in a new tab) | (electoralsearch.eci.gov.in, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ) |
+| `pin.credit` | PIN data: {source} on data.gov.in (updated {date}), under the {licence}. Searches stay in your browser and aren't saved. | ಪಿನ್ ದತ್ತಾಂಶ: {source}, data.gov.in ನಲ್ಲಿ ({date} ರಂದು ನವೀಕರಿಸಲಾಗಿದೆ), {licence} ಅಡಿಯಲ್ಲಿ. ಹುಡುಕಾಟಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ, ಎಲ್ಲಿಯೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ. |
+
+## common
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `common.newTab` | (opens in a new tab) | (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ) |
+
+## panel
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `panel.acEyebrow` | Assembly constituency {number} | ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ {number} |
+| `panel.pcEyebrow` | Lok Sabha constituency {number} | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ {number} |
+| `panel.close` | Close details for {name} | {name} ವಿವರಗಳನ್ನು ಮುಚ್ಚಿ |
+| `panel.closeTitle` | Close (Esc) | ಮುಚ್ಚಿ (Esc) |
+| `panel.hint` | Constituency details. Press Escape or the close button to go back to the map. | ಕ್ಷೇತ್ರದ ವಿವರಗಳು. ನಕ್ಷೆಗೆ ಮರಳಲು Escape ಅಥವಾ ಮುಚ್ಚುವ ಬಟನ್ ಒತ್ತಿ. |
+| `panel.district` | District | ಜಿಲ್ಲೆ |
+| `panel.lokSabha` | Lok Sabha constituency | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ |
+| `panel.reserved` | Reserved category | ಮೀಸಲು ವರ್ಗ |
+| `panel.general` | General | ಸಾಮಾನ್ಯ |
+| `panel.sc` | SC (Scheduled Castes) | ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC) |
+| `panel.st` | ST (Scheduled Tribes) | ಪರಿಶಿಷ್ಟ ಪಂಗಡ (ST) |
+| `panel.acCount` | Assembly constituencies | ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+| `panel.acListHeading` | Assembly constituencies in {name} | {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದೊಳಗಿನ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+
+## results
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `results.yourMla` | Your MLA | ನಿಮ್ಮ ಶಾಸಕರು |
+| `results.yourMp` | Your MP | ನಿಮ್ಮ ಸಂಸದರು |
+| `results.mpPlace` | Lok Sabha {number}. {name} | ಲೋಕಸಭೆ {number}. {name} |
+| `results.elected` | Elected {month} {year} | {month} {year} ರಲ್ಲಿ ಆಯ್ಕೆ |
+| `results.byElection` | Won by-election, {month} {year} | ಉಪಚುನಾವಣೆಯಲ್ಲಿ ಗೆಲುವು, {month} {year} |
+| `results.margin` | Margin: {n} votes | ಗೆಲುವಿನ ಅಂತರ: {n} ಮತಗಳು |
+| `results.runnerUp` | Runner-up: {name} ({party}) | ಎರಡನೇ ಸ್ಥಾನ: {name} ({party}) |
+| `results.source` | Source: | ಮೂಲ: |
+| `results.eci` | Election Commission of India | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ |
+| `results.archived` | (archived page) | (ಸಂಗ್ರಹಿಸಿದ ಪುಟ) |
+| `results.excel` | (Excel file) | (Excel ಫೈಲ್) |
+| `results.dataAsOf` | Data as of {date} | {date} ರಂತೆ ದತ್ತಾಂಶ |
+| `results.checked` | Checked: {month} {year} | ಪರಿಶೀಲಿಸಿದ್ದು: {month} {year} |
+| `results.loading` | Loading election results… | ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ… |
+| `results.error` | The election results could not be loaded. Please check your connection and reload the page. | ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ. |
+| `results.mistake` | Spotted a mistake? | ತಪ್ಪು ಕಂಡಿತೇ? |
+| `results.report` | Report an error | ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ |
+| `results.reportHint` | (on GitHub, opens in a new tab) | (GitHub ನಲ್ಲಿ, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ) |
+| `results.months.1` | January | ಜನವರಿ |
+| `results.months.2` | February | ಫೆಬ್ರವರಿ |
+| `results.months.3` | March | ಮಾರ್ಚ್ |
+| `results.months.4` | April | ಏಪ್ರಿಲ್ |
+| `results.months.5` | May | ಮೇ |
+| `results.months.6` | June | ಜೂನ್ |
+| `results.months.7` | July | ಜುಲೈ |
+| `results.months.8` | August | ಆಗಸ್ಟ್ |
+| `results.months.9` | September | ಸೆಪ್ಟೆಂಬರ್ |
+| `results.months.10` | October | ಅಕ್ಟೋಬರ್ |
+| `results.months.11` | November | ನವೆಂಬರ್ |
+| `results.months.12` | December | ಡಿಸೆಂಬರ್ |
+
+## progress
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `progress.badge` | Built so far | ಇಲ್ಲಿಯವರೆಗೆ ನಿರ್ಮಿಸಿದ್ದು |
+| `progress.intro` | The maps, party colours, MLA and MP details, PIN code search and Kannada are all here. | ನಕ್ಷೆಗಳು, ಪಕ್ಷಗಳ ಬಣ್ಣಗಳು, ಶಾಸಕರು ಮತ್ತು ಸಂಸದರ ವಿವರಗಳು, ಪಿನ್ ಕೋಡ್ ಹುಡುಕಾಟ ಮತ್ತು ಕನ್ನಡ — ಎಲ್ಲವೂ ಈಗ ಲಭ್ಯ. |
+| `progress.heading` | Progress · {done} of {total} done | ಪ್ರಗತಿ · {total} ರಲ್ಲಿ {done} ಪೂರ್ಣ |
+| `progress.barLabel` | Build progress | ನಿರ್ಮಾಣದ ಪ್ರಗತಿ |
+| `progress.done` | (done) | (ಪೂರ್ಣ) |
+| `progress.inProgress` | (in progress) | (ಪ್ರಗತಿಯಲ್ಲಿದೆ) |
+| `progress.website` | Website set up and live | ವೆಬ್‌ಸೈಟ್ ಸಿದ್ಧ ಮತ್ತು ಲಭ್ಯ |
+| `progress.districts` | Karnataka district map | ಕರ್ನಾಟಕದ ಜಿಲ್ಲಾ ನಕ್ಷೆ |
+| `progress.boundaries` | Constituency boundaries | ಕ್ಷೇತ್ರಗಳ ಗಡಿಗಳು |
+| `progress.data` | MLA and MP data (Election Commission of India) | ಶಾಸಕರು ಮತ್ತು ಸಂಸದರ ದತ್ತಾಂಶ (ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ) |
+| `progress.colours` | Party colours on the map | ನಕ್ಷೆಯಲ್ಲಿ ಪಕ್ಷಗಳ ಬಣ್ಣಗಳು |
+| `progress.lokSabha` | Lok Sabha map | ಲೋಕಸಭಾ ನಕ್ಷೆ |
+| `progress.pin` | Search by PIN code | ಪಿನ್ ಕೋಡ್ ಮೂಲಕ ಹುಡುಕಾಟ |
+| `progress.kannada` | Kannada and English | ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ |
+
+## notFound
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `notFound.acHeading` | Constituency not found | ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
+| `notFound.acText` | That link doesn’t match any of Karnataka’s 224 assembly constituencies. It may have a typo, or the link may be out of date. You can pick a constituency on the map below. | ಈ ಲಿಂಕ್ ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ಹೊಂದುತ್ತಿಲ್ಲ. ಅದರಲ್ಲಿ ಅಕ್ಷರ ತಪ್ಪು ಇರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು. ಕೆಳಗಿನ ನಕ್ಷೆಯಲ್ಲಿ ಕ್ಷೇತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು. |
+| `notFound.acBack` | Back to the full map | ಪೂರ್ಣ ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ |
+| `notFound.pcHeading` | Lok Sabha constituency not found | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
+| `notFound.pcText` | That link doesn’t match any of Karnataka’s 28 Lok Sabha constituencies. It may have a typo, or the link may be out of date. You can pick a seat on the map below. | ಈ ಲಿಂಕ್ ಕರ್ನಾಟಕದ 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ಹೊಂದುತ್ತಿಲ್ಲ. ಅದರಲ್ಲಿ ಅಕ್ಷರ ತಪ್ಪು ಇರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು. ಕೆಳಗಿನ ನಕ್ಷೆಯಲ್ಲಿ ಕ್ಷೇತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು. |
+| `notFound.pcBack` | Back to the Lok Sabha map | ಲೋಕಸಭಾ ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ |
+
+## about
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `about.headingBefore` | About | *(empty)* |
+| `about.headingAfter` | *(empty)* | ಕುರಿತು |
+| `about.whyHeading` | Why I built this | ನಾನು ಇದನ್ನು ಏಕೆ ನಿರ್ಮಿಸಿದೆ |
+| `about.whyLead` | Democracy works better when people know who represents them. | ಜನರಿಗೆ ತಮ್ಮನ್ನು ಯಾರು ಪ್ರತಿನಿಧಿಸುತ್ತಾರೆ ಎಂದು ತಿಳಿದಾಗ ಪ್ರಜಾಪ್ರಭುತ್ವ ಇನ್ನಷ್ಟು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. |
+| `about.whyText` | This site makes it easy for anyone in Karnataka to find their constituency, MLA and MP in one place, in English and Kannada. | ಕರ್ನಾಟಕದ ಯಾರಾದರೂ ತಮ್ಮ ಕ್ಷೇತ್ರ, ಶಾಸಕರು ಮತ್ತು ಸಂಸದರನ್ನು ಒಂದೇ ಕಡೆ, ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಸುಲಭವಾಗಿ ಹುಡುಕಲು ಈ ತಾಣ ಸಹಾಯ ಮಾಡುತ್ತದೆ. |
+| `about.principlesHeading` | Our principles | ನಮ್ಮ ತತ್ವಗಳು |
+| `about.nonPartisanTitle` | Non-partisan | ಪಕ್ಷಾತೀತ |
+| `about.nonPartisanText` | Every party is treated the same. | ಪ್ರತಿಯೊಂದು ಪಕ್ಷವನ್ನೂ ಒಂದೇ ರೀತಿ ತೋರಿಸಲಾಗುತ್ತದೆ. |
+| `about.verifiedTitle` | Verified data | ಪರಿಶೀಲಿತ ದತ್ತಾಂಶ |
+| `about.verifiedText` | Official sources, with dates. | ಅಧಿಕೃತ ಮೂಲಗಳು, ದಿನಾಂಕಗಳೊಂದಿಗೆ. |
+| `about.privacyTitle` | Privacy first | ಗೌಪ್ಯತೆಗೆ ಮೊದಲ ಆದ್ಯತೆ |
+| `about.privacyText` | No tracking, no personal data collected. | ಯಾವುದೇ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ, ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಸಂಗ್ರಹವಿಲ್ಲ. |
+| `about.sourcesHeading` | Data sources | ದತ್ತಾಂಶ ಮೂಲಗಳು |
+| `about.sourcesIntro` | Everything on this site comes from open data. Here is where each piece comes from, and the licence that lets us use it. | ಈ ತಾಣದಲ್ಲಿರುವ ಎಲ್ಲವೂ ಮುಕ್ತ ದತ್ತಾಂಶದಿಂದ ಬಂದಿದೆ. ಪ್ರತಿಯೊಂದೂ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಬಳಸಲು ಅನುಮತಿಸುವ ಪರವಾನಗಿ ಯಾವುದು ಎಂಬುದು ಇಲ್ಲಿದೆ. |
+| `about.sourceLabel` | Source: | ಮೂಲ: |
+| `about.licenceLabel` | Licence: | ಪರವಾನಗಿ: |
+| `about.changesLabel` | What we changed: | ನಾವು ಮಾಡಿದ ಬದಲಾವಣೆಗಳು: |
+| `about.creditLabel` | Credit: | ಉಲ್ಲೇಖ: |
+| `about.sources.districts.title` | District boundaries | ಜಿಲ್ಲಾ ಗಡಿಗಳು |
+| `about.sources.districts.what` | Karnataka's 31 districts | ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು |
+| `about.sources.districts.source` | © OpenStreetMap contributors | © OpenStreetMap contributors |
+| `about.sources.districts.licence` | Open Database License (ODbL) 1.0 | Open Database License (ODbL) 1.0 |
+| `about.sources.districts.changes` | Simplified the shapes and checked the Kannada names by hand. | ಆಕಾರಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಕನ್ನಡ ಹೆಸರುಗಳನ್ನು ಕೈಯಾರೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. |
+| `about.sources.assembly.title` | Assembly constituency boundaries | ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳ ಗಡಿಗಳು |
+| `about.sources.assembly.what` | All 224 constituencies, 2008 delimitation | ಎಲ್ಲಾ 224 ಕ್ಷೇತ್ರಗಳು, 2008 ರ ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ |
+| `about.sources.assembly.source` | DataMeet India community | DataMeet India community |
+| `about.sources.assembly.licence` | Creative Commons Attribution 2.5 India (CC BY 2.5 IN) | Creative Commons Attribution 2.5 India (CC BY 2.5 IN) |
+| `about.sources.assembly.changes` | Kept only Karnataka, simplified the shapes, tidied names and added current districts. | ಕರ್ನಾಟಕವನ್ನು ಮಾತ್ರ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ, ಆಕಾರಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ, ಹೆಸರುಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ ಮತ್ತು ಈಗಿನ ಜಿಲ್ಲೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. |
+| `about.sources.lokSabha.title` | Lok Sabha constituency boundaries | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳ ಗಡಿಗಳು |
+| `about.sources.lokSabha.what` | All 28 constituencies, 2008 delimitation | ಎಲ್ಲಾ 28 ಕ್ಷೇತ್ರಗಳು, 2008 ರ ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ |
+| `about.sources.lokSabha.source` | Built from DataMeet's assembly constituency data | DataMeet ನ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ ದತ್ತಾಂಶದಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ |
+| `about.sources.lokSabha.licence` | Creative Commons Attribution 2.5 India (CC BY 2.5 IN) | Creative Commons Attribution 2.5 India (CC BY 2.5 IN) |
+| `about.sources.lokSabha.changes` | Joined the 8 assembly constituencies that make up each Lok Sabha seat. | ಪ್ರತಿ ಲೋಕಸಭಾ ಕ್ಷೇತ್ರವನ್ನು ರೂಪಿಸುವ 8 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳನ್ನು ಜೋಡಿಸಲಾಗಿದೆ. |
+| `about.sources.baseMap.title` | Base map | ಹಿನ್ನೆಲೆ ನಕ್ಷೆ |
+| `about.sources.baseMap.what` | Roads, towns and coastline behind the Explore map | ಅನ್ವೇಷಣೆ ನಕ್ಷೆಯ ಹಿನ್ನೆಲೆಯಲ್ಲಿರುವ ರಸ್ತೆಗಳು, ಊರುಗಳು ಮತ್ತು ಕರಾವಳಿ |
+| `about.sources.baseMap.source` | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors |
+| `about.sources.baseMap.licence` | Free to use, no key or cookies; map data under the ODbL | ಉಚಿತವಾಗಿ ಬಳಸಬಹುದು, ಕೀ ಅಥವಾ ಕುಕೀಗಳಿಲ್ಲ; ನಕ್ಷೆಯ ದತ್ತಾಂಶ ODbL ಅಡಿಯಲ್ಲಿ |
+| `about.sources.baseMap.changes` | Nothing. Map tiles load from OpenFreeMap's servers, which say they keep no IP addresses in their access logs. | ಏನೂ ಇಲ್ಲ. ನಕ್ಷೆಯ ಟೈಲ್‌ಗಳು OpenFreeMap ಸರ್ವರ್‌ಗಳಿಂದ ಲೋಡ್ ಆಗುತ್ತವೆ; ತಮ್ಮ ಲಾಗ್‌ಗಳಲ್ಲಿ IP ವಿಳಾಸಗಳನ್ನು ಇಡುವುದಿಲ್ಲ ಎಂದು ಅವರು ಹೇಳುತ್ತಾರೆ. |
+| `about.sources.pin.title` | PIN codes and post offices | ಪಿನ್ ಕೋಡ್‌ಗಳು ಮತ್ತು ಅಂಚೆ ಕಚೇರಿಗಳು |
+| `about.sources.pin.what` | Karnataka's post offices and their PIN codes, for the PIN code search. Searches happen in your browser and are never sent, saved or tracked. | ಪಿನ್ ಕೋಡ್ ಹುಡುಕಾಟಕ್ಕಾಗಿ ಕರ್ನಾಟಕದ ಅಂಚೆ ಕಚೇರಿಗಳು ಮತ್ತು ಅವುಗಳ ಪಿನ್ ಕೋಡ್‌ಗಳು. ಹುಡುಕಾಟಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತವೆ; ಅವನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಉಳಿಸುವುದಿಲ್ಲ ಅಥವಾ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದಿಲ್ಲ. |
+| `about.sources.pin.source` | India Post (Department of Posts), All India Pincode Directory, on data.gov.in | ಇಂಡಿಯಾ ಪೋಸ್ಟ್ (ಅಂಚೆ ಇಲಾಖೆ), All India Pincode Directory, data.gov.in ನಲ್ಲಿ |
+| `about.sources.pin.licence` | Government Open Data License – India (GODL) | Government Open Data License – India (GODL) |
+| `about.sources.pin.changes` | Kept only Karnataka's post offices, exactly as India Post lists them. Matched each office's location to a constituency, using it only if it lies in (or within 10 km of) the district India Post gives for that office; nothing is guessed. | ಇಂಡಿಯಾ ಪೋಸ್ಟ್ ಪಟ್ಟಿ ಮಾಡಿರುವಂತೆಯೇ ಕರ್ನಾಟಕದ ಅಂಚೆ ಕಚೇರಿಗಳನ್ನು ಮಾತ್ರ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ. ಪ್ರತಿ ಕಚೇರಿಯ ಸ್ಥಳವನ್ನು ಕ್ಷೇತ್ರಕ್ಕೆ ಹೊಂದಿಸಲಾಗಿದೆ — ಆ ಸ್ಥಳ ಇಂಡಿಯಾ ಪೋಸ್ಟ್ ನೀಡಿರುವ ಜಿಲ್ಲೆಯೊಳಗೆ (ಅಥವಾ ಅದರಿಂದ 10 ಕಿ.ಮೀ. ಒಳಗೆ) ಇದ್ದರೆ ಮಾತ್ರ; ಏನನ್ನೂ ಊಹಿಸಿಲ್ಲ. |
+| `about.sources.results.title` | Election results | ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳು |
+| `about.sources.results.what` | Current MLAs (2023 election and later by-elections) and MPs (2024 election) | ಈಗಿನ ಶಾಸಕರು (2023 ರ ಚುನಾವಣೆ ಮತ್ತು ನಂತರದ ಉಪಚುನಾವಣೆಗಳು) ಮತ್ತು ಸಂಸದರು (2024 ರ ಚುನಾವಣೆ) |
+| `about.sources.results.source` | Election Commission of India | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ |
+| `about.sources.results.licence` | Official public results, credited to ECI and linked to its source; see ECI's terms | ಅಧಿಕೃತ ಸಾರ್ವಜನಿಕ ಫಲಿತಾಂಶಗಳು, ECI ಗೆ ಮನ್ನಣೆ ನೀಡಿ ಅದರ ಮೂಲಕ್ಕೆ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ; ECI ಯ ನಿಯಮಗಳನ್ನು ನೋಡಿ |
+| `about.sources.results.changes` | Copied only names, parties, votes and margins, and checked them against a second ECI source. Every result shows its source and date. | ಹೆಸರುಗಳು, ಪಕ್ಷಗಳು, ಮತಗಳು ಮತ್ತು ಅಂತರಗಳನ್ನು ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ, ಮತ್ತು ಅವುಗಳನ್ನು ಇನ್ನೊಂದು ECI ಮೂಲದೊಂದಿಗೆ ಹೋಲಿಸಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಪ್ರತಿ ಫಲಿತಾಂಶವೂ ಅದರ ಮೂಲ ಮತ್ತು ದಿನಾಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ. |
+| `about.boundariesNote` | Boundaries are simplified and for illustration only. They are not an official or legal map. You can {link} and read exactly how they were made. | ಗಡಿಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಕೇವಲ ಉದಾಹರಣೆಗಾಗಿ ತೋರಿಸಲಾಗಿದೆ. ಇದು ಅಧಿಕೃತ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ನಕ್ಷೆಯಲ್ಲ. ನೀವು {link}, ಮತ್ತು ಅವುಗಳನ್ನು ಹೇಗೆ ಮಾಡಲಾಯಿತು ಎಂಬುದನ್ನು ನಿಖರವಾಗಿ ಓದಬಹುದು. |
+| `about.boundariesLink` | download our data files | ನಮ್ಮ ದತ್ತಾಂಶ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು |
+| `about.whoHeading` | Who built this | ಇದನ್ನು ಯಾರು ನಿರ್ಮಿಸಿದರು |
+| `about.whoText` | Built by {name}, an MSc Cyber Security student at the University of Surrey, using Next.js and Claude Code, with security designed in from the start. | ಯುನಿವರ್ಸಿಟಿ ಆಫ್ ಸರ್ರೆಯಲ್ಲಿ MSc ಸೈಬರ್ ಸೆಕ್ಯುರಿಟಿ ವಿದ್ಯಾರ್ಥಿ {name} ಅವರು Next.js ಮತ್ತು Claude Code ಬಳಸಿ, ಮೊದಲಿನಿಂದಲೇ ಭದ್ರತೆಯನ್ನು ಗಮನದಲ್ಲಿಟ್ಟುಕೊಂಡು ಇದನ್ನು ನಿರ್ಮಿಸಿದ್ದಾರೆ. |
+| `about.code` | View the code on GitHub | GitHub ನಲ್ಲಿ ಕೋಡ್ ನೋಡಿ |
+| `about.disclaimerHeading` | Disclaimer | ಹಕ್ಕು ನಿರಾಕರಣೆ |
+| `about.disclaimerText` | An independent, non-partisan learning project. Not affiliated with the Election Commission of India, any political party, or State (state.com). | ಇದು ಸ್ವತಂತ್ರ, ಪಕ್ಷಾತೀತ ಕಲಿಕಾ ಯೋಜನೆ. ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ, ಯಾವುದೇ ರಾಜಕೀಯ ಪಕ್ಷ ಅಥವಾ State (state.com) ಜೊತೆ ಇದಕ್ಕೆ ಯಾವುದೇ ಸಂಬಂಧವಿಲ್ಲ. |

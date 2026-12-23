@@ -5,6 +5,10 @@ import { useEffect, useRef, type Ref } from "react";
 import SeatResults, { loadSeatResults } from "./SeatResults";
 import { constituencyPath, findByNumber } from "@/lib/constituencies";
 import type { LokSabhaSeat } from "@/lib/loksabha";
+import { localePath } from "@/lib/i18n/config";
+import { format } from "@/lib/i18n/format";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
+import { useI18n } from "./I18nProvider";
 
 // The details of one constituency, as stored in public/data/karnataka-assembly.geojson
 export type Constituency = {
@@ -12,6 +16,7 @@ export type Constituency = {
   name: string;
   reserved: "SC" | "ST" | null;
   district: string;
+  district_kn: string;
   pc_no: number;
   pc_name: string;
   pc_reserved: "SC" | "ST" | null;
@@ -22,10 +27,6 @@ export type PanelItem =
   | { kind: "assembly"; constituency: Constituency }
   | { kind: "loksabha"; seat: LokSabhaSeat };
 
-const RESERVED_LABEL = {
-  SC: "SC (Scheduled Castes)",
-  ST: "ST (Scheduled Tribes)",
-} as const;
 
 type Props = {
   item: PanelItem | null; // what to show (kept while the panel slides away)
@@ -40,14 +41,14 @@ type Props = {
 
 const rowClass = "flex justify-between gap-4 py-2 sm:py-2.5";
 
-function ReservedBadge({ reserved }: { reserved: "SC" | "ST" | null }) {
+function ReservedBadge({ reserved, t }: { reserved: "SC" | "ST" | null; t: Dictionary }) {
   return (
     <span
       className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
         reserved ? "bg-brand-red/10 text-brand-red" : "bg-brand-gold/30 text-ink"
       }`}
     >
-      {reserved ? RESERVED_LABEL[reserved] : "General"}
+      {reserved === "SC" ? t.panel.sc : reserved === "ST" ? t.panel.st : t.panel.general}
     </span>
   );
 }
@@ -55,6 +56,8 @@ function ReservedBadge({ reserved }: { reserved: "SC" | "ST" | null }) {
 // The details panel: on the right on computers, a sheet that slides up from the
 // bottom on phones. It is always in the page, and slides out of view when closed.
 export default function ConstituencyPanel({ item, open, onClose, coloursOn, takeFocus, ref }: Props) {
+  const { locale, t } = useI18n();
+  const english = locale === "en" ? undefined : "en"; // constituency names stay in English
   const titleRef = useRef<HTMLHeadingElement>(null);
   const itemKey = item ? (item.kind === "assembly" ? `ac${item.constituency.ac_no}` : `pc${item.seat.pc_no}`) : null;
 
@@ -93,13 +96,14 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
             <div>
               <p className="text-sm font-semibold text-brand-red">
                 {item.kind === "assembly"
-                  ? `Assembly constituency ${item.constituency.ac_no}`
-                  : `Lok Sabha constituency ${item.seat.pc_no}`}
+                  ? format(t.panel.acEyebrow, { number: item.constituency.ac_no })
+                  : format(t.panel.pcEyebrow, { number: item.seat.pc_no })}
               </p>
               <h2
                 id="constituency-panel-title"
                 ref={titleRef}
                 tabIndex={-1}
+                lang={english}
                 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight outline-none sm:text-3xl"
               >
                 {name}
@@ -108,8 +112,8 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
             <button
               type="button"
               onClick={onClose}
-              aria-label={`Close details for ${name}`}
-              title="Close (Esc)"
+              aria-label={format(t.panel.close, { name })}
+              title={t.panel.closeTitle}
               className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-brand-gold/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
@@ -121,40 +125,42 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
           {item.kind === "assembly" ? (
             <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
               <div className={rowClass}>
-                <dt className="text-ink/70">District</dt>
-                <dd className="text-right font-semibold">{item.constituency.district}</dd>
+                <dt className="text-ink/70">{t.panel.district}</dt>
+                <dd className="text-right font-semibold">
+                  {locale === "kn" ? item.constituency.district_kn : item.constituency.district}
+                </dd>
               </div>
               <div className={rowClass}>
-                <dt className="text-ink/70">Lok Sabha constituency</dt>
-                <dd className="text-right font-semibold">
+                <dt className="text-ink/70">{t.panel.lokSabha}</dt>
+                <dd lang={english} className="text-right font-semibold">
                   {item.constituency.pc_no}. {item.constituency.pc_name}
                   {item.constituency.pc_reserved && ` (${item.constituency.pc_reserved})`}
                 </dd>
               </div>
               <div className={`${rowClass} items-center`}>
-                <dt className="text-ink/70">Reserved category</dt>
+                <dt className="text-ink/70">{t.panel.reserved}</dt>
                 <dd>
-                  <ReservedBadge reserved={item.constituency.reserved} />
+                  <ReservedBadge reserved={item.constituency.reserved} t={t} />
                 </dd>
               </div>
             </dl>
           ) : (
             <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-sm sm:mt-5">
               <div className={rowClass}>
-                <dt className="text-ink/70">Assembly constituencies</dt>
+                <dt className="text-ink/70">{t.panel.acCount}</dt>
                 <dd className="text-right font-semibold">{item.seat.ac_nos.length}</dd>
               </div>
               <div className={`${rowClass} items-center`}>
-                <dt className="text-ink/70">Reserved category</dt>
+                <dt className="text-ink/70">{t.panel.reserved}</dt>
                 <dd>
-                  <ReservedBadge reserved={item.seat.reserved} />
+                  <ReservedBadge reserved={item.seat.reserved} t={t} />
                 </dd>
               </div>
             </dl>
           )}
 
           <p id="constituency-panel-hint" className="sr-only">
-            Constituency details. Press Escape or the close button to go back to the map.
+            {t.panel.hint}
           </p>
 
           {item.kind === "assembly" ? (
@@ -172,7 +178,7 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
                   the assembly map. */}
               <section aria-labelledby="panel-ac-list-title" className="mt-4">
                 <h3 id="panel-ac-list-title" className="text-xs font-semibold uppercase tracking-wider text-ink/70">
-                  Assembly constituencies in {item.seat.name}
+                  {format(t.panel.acListHeading, { name: item.seat.name })}
                 </h3>
                 <ul className="mt-2 divide-y divide-ink/10 rounded-xl border border-ink/10 text-sm">
                   {item.seat.ac_nos.map((acNo) => {
@@ -181,11 +187,11 @@ export default function ConstituencyPanel({ item, open, onClose, coloursOn, take
                     return (
                       <li key={acNo}>
                         <Link
-                          href={constituencyPath(c)}
+                          href={localePath(locale, constituencyPath(c))}
                           scroll={false}
                           className="flex items-center justify-between gap-3 px-3 py-2.5 font-medium transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-red"
                         >
-                          <span>
+                          <span lang={english}>
                             <span className="tabular-nums text-ink/60">{c.ac_no}.</span> {c.name}
                             {c.reserved && <span className="text-ink/60"> ({c.reserved})</span>}
                           </span>

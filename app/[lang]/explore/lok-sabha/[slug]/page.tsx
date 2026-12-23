@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExploreProgress from "@/components/ExploreProgress";
 import { findLokSabhaBySlug, lokSabhaPath, lokSabhaSeats } from "@/lib/loksabha";
+import { OG_LOCALE, localePath } from "@/lib/i18n/config";
+import { format } from "@/lib/i18n/format";
+import { getDictionary } from "@/lib/i18n/server";
 
 // /explore/lok-sabha/mysore, /explore/lok-sabha/bangalore-central, ... — one page
 // per Lok Sabha constituency. The map (in ../../layout.tsx) reads the address and
@@ -15,24 +18,28 @@ export function generateStaticParams() {
 // The browser tab title, e.g. "Mysore Lok Sabha (21) · State Karnataka"
 export async function generateMetadata({
   params,
-}: PageProps<"/explore/lok-sabha/[slug]">): Promise<Metadata> {
+}: PageProps<"/[lang]/explore/lok-sabha/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const { locale, t } = await getDictionary();
   const s = findLokSabhaBySlug(slug);
-  if (!s) return { title: "Lok Sabha constituency not found" }; // never repeat the unknown address
-  const description = `${s.name} Lok Sabha constituency (${s.pc_no}) in Karnataka: its MP and the ${s.ac_nos.length} assembly constituencies inside it, on the Karnataka constituency map.`;
-  const shareTitle = `${s.name} Lok Sabha (${s.pc_no})${s.reserved ? ` · ${s.reserved}` : ""}`;
+  if (!s) return { title: t.meta.notFound.pc }; // never repeat the unknown address
+  const values = { name: s.name, number: s.pc_no, count: s.ac_nos.length };
+  const description = format(t.meta.pc.description, values);
+  const title = format(t.meta.pc.title, values);
+  const shareTitle = `${title}${s.reserved ? ` · ${s.reserved}` : ""}`;
+  const path = localePath(locale, lokSabhaPath(s));
   return {
-    title: `${s.name} Lok Sabha (${s.pc_no})`,
+    title,
     description,
-    alternates: { canonical: lokSabhaPath(s) },
+    alternates: { canonical: path, languages: { en: lokSabhaPath(s), kn: localePath("kn", lokSabhaPath(s)) } },
     // The picture comes from ./opengraph-image.tsx
     openGraph: {
       title: shareTitle,
       description,
-      url: lokSabhaPath(s),
+      url: path,
       siteName: "State Karnataka",
       type: "website",
-      locale: "en_IN",
+      locale: OG_LOCALE[locale],
     },
     twitter: { card: "summary_large_image", title: shareTitle, description },
   };
@@ -42,7 +49,7 @@ export async function generateMetadata({
 // so unknown links get a real 404 (see ../../[slug]/page.tsx for why).
 export const instant = false;
 
-export default async function LokSabhaSeatPage({ params }: PageProps<"/explore/lok-sabha/[slug]">) {
+export default async function LokSabhaSeatPage({ params }: PageProps<"/[lang]/explore/lok-sabha/[slug]">) {
   const { slug } = await params;
   // Only the 28 known slugs are accepted; anything else shows ./not-found.tsx
   if (!findLokSabhaBySlug(slug)) notFound();

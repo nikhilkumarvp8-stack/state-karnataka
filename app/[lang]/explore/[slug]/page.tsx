@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExploreProgress from "@/components/ExploreProgress";
-import { constituencies, findBySlug } from "@/lib/constituencies";
+import { constituencies, constituencyPath, findBySlug } from "@/lib/constituencies";
+import { OG_LOCALE, localePath } from "@/lib/i18n/config";
+import { format } from "@/lib/i18n/format";
+import { getDictionary } from "@/lib/i18n/server";
 
 // /explore/ron, /explore/shivajinagar, ... — one page per constituency.
 // The map (in ../layout.tsx) reads the address and opens the right panel.
@@ -15,25 +18,32 @@ export function generateStaticParams() {
 // (the root layout adds " · State Karnataka")
 export async function generateMetadata({
   params,
-}: PageProps<"/explore/[slug]">): Promise<Metadata> {
+}: PageProps<"/[lang]/explore/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const { locale, t } = await getDictionary();
   const c = findBySlug(slug);
-  if (!c) return { title: "Constituency not found" }; // never repeat the unknown address
-  const description = `${c.name} assembly constituency (${c.ac_no}) in ${c.district} district, part of the ${c.pc_name} Lok Sabha constituency, on the Karnataka constituency map.`;
+  if (!c) return { title: t.meta.notFound.ac }; // never repeat the unknown address
+  const district = locale === "kn" ? c.district_kn : c.district;
+  const values = { name: c.name, number: c.ac_no, district, lokSabha: c.pc_name };
+  const description = format(t.meta.ac.description, values);
   // The title people see on a shared link, e.g. "Sira (136) · Tumakuru"
-  const shareTitle = `${c.name} (${c.ac_no}) · ${c.district}`;
+  const shareTitle = format(t.meta.ac.shareTitle, values);
+  const path = localePath(locale, constituencyPath(c));
   return {
-    title: `${c.name} (${c.ac_no})`,
+    title: format(t.meta.ac.title, values),
     description,
-    alternates: { canonical: `/explore/${c.slug}` },
+    alternates: {
+      canonical: path,
+      languages: { en: constituencyPath(c), kn: localePath("kn", constituencyPath(c)) },
+    },
     // The picture comes from ./opengraph-image.tsx
     openGraph: {
       title: shareTitle,
       description,
-      url: `/explore/${c.slug}`,
+      url: path,
       siteName: "State Karnataka",
       type: "website",
-      locale: "en_IN",
+      locale: OG_LOCALE[locale],
     },
     twitter: { card: "summary_large_image", title: shareTitle, description },
   };
@@ -46,7 +56,7 @@ export async function generateMetadata({
 // constituencies still feels quick.)
 export const instant = false;
 
-export default async function ConstituencyPage({ params }: PageProps<"/explore/[slug]">) {
+export default async function ConstituencyPage({ params }: PageProps<"/[lang]/explore/[slug]">) {
   const { slug } = await params;
   // Only the 224 known slugs are accepted; anything else shows ./not-found.tsx
   if (!findBySlug(slug)) notFound();

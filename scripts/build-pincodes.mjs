@@ -294,6 +294,10 @@ writeFileSync(
     source_url: manifest.dataset_page,
     licence_url: manifest.licence_url,
     attribution: manifest.attribution,
+    // India Post's district names -> our map's English and Kannada names (matched above)
+    district_names: Object.fromEntries(
+      [...mapDistrictFor].filter(([, f]) => f).map(([name, f]) => [name, { en: f.properties.name_en, kn: f.properties.name_kn }]),
+    ),
     pins: index,
   }) + "\n",
 );

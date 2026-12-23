@@ -1,7 +1,11 @@
 import Link from "next/link";
 import NavLinks from "./NavLinks";
+import LanguageSwitch from "./LanguageSwitch";
+import { localePath } from "@/lib/i18n/config";
+import { getLocale } from "@/lib/i18n/server";
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const locale = await getLocale();
   // Sticky: stays at the top while the page scrolls. Fully opaque, so text
   // scrolling underneath never shows through, and above the map's panel (z-10)
   // and the search list (z-20), so they slide under it, not over it.
@@ -9,7 +13,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
         <Link
-          href="/"
+          href={localePath(locale, "/")}
           className="flex shrink-0 items-center gap-1.5 rounded-md text-base font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red sm:text-lg"
         >
           {/* Small gold-over-red badge, like the Karnataka flag colours */}
@@ -22,7 +26,10 @@ export default function SiteHeader() {
           </span>
           State Karnataka
         </Link>
-        <NavLinks />
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-2 sm:gap-x-4">
+          <NavLinks />
+          <LanguageSwitch />
+        </div>
       </div>
     </header>
   );

@@ -1,16 +1,18 @@
 import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
+import { format } from "@/lib/i18n/format";
+import { getDictionary } from "@/lib/i18n/server";
 
-// The build plan. Change done: false to done: true as each step is finished.
+// The build plan, by word-list ID. Change done: false to done: true as each step is finished.
 const progress = [
-  { label: "Website set up and live", done: true },
-  { label: "Karnataka district map", done: true },
-  { label: "Constituency boundaries", done: true },
-  { label: "MLA and MP data (Election Commission of India)", done: true },
-  { label: "Party colours on the map", done: true },
-  { label: "Lok Sabha map", done: true },
-  { label: "Search by PIN code", done: true },
-  { label: "Kannada and English", done: false },
-];
+  { key: "website", done: true },
+  { key: "districts", done: true },
+  { key: "boundaries", done: true },
+  { key: "data", done: true },
+  { key: "colours", done: true },
+  { key: "lokSabha", done: true },
+  { key: "pin", done: true },
+  { key: "kannada", done: true },
+] as const;
 
 const CheckIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
@@ -24,9 +26,10 @@ const HourglassIcon = () => (
   </svg>
 );
 
-// The "Coming soon" box with the progress list, shown under the Explore map.
+// The progress box with the build list, shown under the Explore map.
 // (order-5 places it after the map; see app/explore/layout.tsx)
-export default function ExploreProgress() {
+export default async function ExploreProgress() {
+  const { t } = await getDictionary();
   const doneCount = progress.filter((step) => step.done).length;
 
   return (
@@ -46,20 +49,19 @@ export default function ExploreProgress() {
           <div className="max-w-xl rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/30 px-3 py-1 text-sm font-semibold text-ink">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-red" />
-              Coming soon
+              {t.progress.badge}
             </span>
             <p className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
-              The maps, party colours, MLA and MP details and PIN code search are here! Kannada
-              is being built. Check back soon!
+              {t.progress.intro}
             </p>
 
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-ink/70">
-              Progress · {doneCount} of {progress.length} done
+              {format(t.progress.heading, { done: doneCount, total: progress.length })}
             </h2>
             {/* Progress bar: the red part grows as steps are ticked off */}
             <div
               role="progressbar"
-              aria-label="Build progress"
+              aria-label={t.progress.barLabel}
               aria-valuemin={0}
               aria-valuemax={progress.length}
               aria-valuenow={doneCount}
@@ -73,7 +75,7 @@ export default function ExploreProgress() {
 
             <ul className="mt-5 space-y-3">
               {progress.map((step) => (
-                <li key={step.label} className="flex items-start gap-3">
+                <li key={step.key} className="flex items-start gap-3">
                   {step.done ? (
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red text-white">
                       <CheckIcon />
@@ -84,8 +86,8 @@ export default function ExploreProgress() {
                     </span>
                   )}
                   <span className={step.done ? "font-medium" : "text-ink/70"}>
-                    {step.label}
-                    <span className="sr-only">{step.done ? " (done)" : " (in progress)"}</span>
+                    {t.progress[step.key]}
+                    <span className="sr-only">{" "}{step.done ? t.progress.done : t.progress.inProgress}</span>
                   </span>
                 </li>
               ))}

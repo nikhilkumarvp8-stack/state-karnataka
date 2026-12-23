@@ -8,6 +8,7 @@ export type ConstituencyLink = {
   name: string;
   reserved: "SC" | "ST" | null;
   district: string;
+  district_kn: string; // the district's Kannada name, from our district map
   pc_no: number;
   pc_name: string;
   pc_reserved: "SC" | "ST" | null;

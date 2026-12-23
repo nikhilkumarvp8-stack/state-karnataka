@@ -9,6 +9,7 @@
     "lint": "eslint",
     "map:build": "node scripts/build-karnataka-map.mjs",
     "check:data": "node scripts/check-data.mjs",
+    "i18n:review": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/i18n-review.mjs",
     "maplibre:worker": "node scripts/copy-maplibre-worker.mjs",
     "predev": "npm run -s maplibre:worker",
     "prebuild": "npm run -s maplibre:worker",

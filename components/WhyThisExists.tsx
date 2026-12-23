@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getDictionary } from "@/lib/i18n/server";
 
 // Simple line icons, drawn with the current text colour
 const iconProps = {
@@ -35,25 +36,13 @@ const ShieldCheckIcon = () => (
   </svg>
 );
 
-const reasons: { title: string; text: string; icon: ReactNode }[] = [
-  {
-    title: "Find your area",
-    text: "All 224 assembly constituencies and 28 Lok Sabha seats on one interactive map.",
-    icon: <MapPinIcon />,
-  },
-  {
-    title: "Know your representatives",
-    text: "See your MLA and MP, their party, and how close the election was.",
-    icon: <PeopleIcon />,
-  },
-  {
-    title: "Trust the facts",
-    text: "Official Election Commission data, with the source and date on every result. No opinions, no party bias.",
-    icon: <ShieldCheckIcon />,
-  },
-];
-
-export default function WhyThisExists() {
+export default async function WhyThisExists() {
+  const { t } = await getDictionary();
+  const reasons: { title: string; text: string; icon: ReactNode }[] = [
+    { title: t.why.areaTitle, text: t.why.areaText, icon: <MapPinIcon /> },
+    { title: t.why.repsTitle, text: t.why.repsText, icon: <PeopleIcon /> },
+    { title: t.why.factsTitle, text: t.why.factsText, icon: <ShieldCheckIcon /> },
+  ];
   return (
     <section
       aria-labelledby="why-this-exists"
@@ -65,7 +54,7 @@ export default function WhyThisExists() {
           id="why-this-exists"
           className="text-3xl font-extrabold tracking-tight sm:text-4xl"
         >
-          Why this exists
+          {t.why.heading}
         </h2>
 
         {/* One column on phones, three side by side from medium screens up */}
