@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-321 pieces of text.
+323 pieces of text.
 
 ## nav
 
@@ -250,7 +250,7 @@ How to read it:
 | ID | English | ಕನ್ನಡ |
 | --- | --- | --- |
 | `progress.badge` | Built so far | ಇಲ್ಲಿಯವರೆಗೆ ನಿರ್ಮಿಸಿದ್ದು |
-| `progress.intro` | The maps, party colours, MLA and MP details, PIN code search and Kannada are all here. | ನಕ್ಷೆಗಳು, ಪಕ್ಷಗಳ ಬಣ್ಣಗಳು, ಶಾಸಕರು ಮತ್ತು ಸಂಸದರ ವಿವರಗಳು, ಪಿನ್ ಕೋಡ್ ಹುಡುಕಾಟ ಮತ್ತು ಕನ್ನಡ — ಎಲ್ಲವೂ ಈಗ ಲಭ್ಯ. |
+| `progress.intro` | The maps, party colours, MLA and MP details, PIN code search, Kannada, Compare and Insights are all here. | ನಕ್ಷೆಗಳು, ಪಕ್ಷಗಳ ಬಣ್ಣಗಳು, ಶಾಸಕರು ಮತ್ತು ಸಂಸದರ ವಿವರಗಳು, ಪಿನ್ ಕೋಡ್ ಹುಡುಕಾಟ, ಕನ್ನಡ, ಹೋಲಿಕೆ ಮತ್ತು ಒಳನೋಟಗಳು — ಎಲ್ಲವೂ ಈಗ ಲಭ್ಯ. |
 | `progress.heading` | Progress · {done} of {total} done | ಪ್ರಗತಿ · {total} ರಲ್ಲಿ {done} ಪೂರ್ಣ |
 | `progress.barLabel` | Build progress | ನಿರ್ಮಾಣದ ಪ್ರಗತಿ |
 | `progress.done` | (done) | (ಪೂರ್ಣ) |
@@ -263,6 +263,8 @@ How to read it:
 | `progress.lokSabha` | Lok Sabha map | ಲೋಕಸಭಾ ನಕ್ಷೆ |
 | `progress.pin` | Search by PIN code | ಪಿನ್ ಕೋಡ್ ಮೂಲಕ ಹುಡುಕಾಟ |
 | `progress.kannada` | Kannada and English | ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ |
+| `progress.compare` | Compare two constituencies | ಎರಡು ಕ್ಷೇತ್ರಗಳ ಹೋಲಿಕೆ |
+| `progress.insights` | Insights: charts from the data | ಒಳನೋಟಗಳು: ದತ್ತಾಂಶದಿಂದ ಚಾರ್ಟ್‌ಗಳು |
 
 ## insights
 

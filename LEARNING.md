@@ -749,6 +749,71 @@ Search finds a constituency by its English or Kannada name, its district or its 
 | **localStorage** | A small storage space in your own browser. Websites can read it, but it's never sent anywhere by itself. |
 | **Native speaker** | Someone who grew up speaking the language: the best person to check a translation. |
 
+## 23 December 2026: Compare and Insights
+
+Two new pages:
+- **Compare** (`/compare/sira/ron`): two constituencies side by side.
+- **Insights** (`/insights`, in the header menu): five charts about who holds which seats.
+
+### Comparison views
+
+A comparison only helps if both sides are measured **the same way**:
+- **Same rows, same order, same sources** for both constituencies: district, Lok Sabha seat, reserved category, current MLA, party, when they were elected, winning margin, runner-up and the ECI source.
+- **Every comparison has its own link.** Choosing a constituency changes the address, so `/compare/sira/ron` can be shared, bookmarked and opened later.
+- **Same safety rules as before.** Only the 224 known slugs are accepted, and a seat can't be compared with itself. Anything else gets a real "404 Not Found" and a friendly message that never repeats what was typed.
+- **Too many pairs to build ahead.** There are 224 × 223 = 49,952 pairs. The build makes one per constituency; any other pair is made the first time someone opens it, then kept for the next visitor.
+- **Phones vs computers.** On computers it's a real table with two columns. On phones the two constituencies are stacked, because two narrow columns would be hard to read.
+
+### Charts from data, never typed by hand
+
+Every number on the Insights page is **counted from the data files when the site is built** (`lib/insights.ts`). Nobody types "137 seats" anywhere. So:
+- **A new by-election result** updates every chart by itself.
+- **Totals are checked:** if seats by party, by district or by reserved category don't add up to **224** (and 28 for the Lok Sabha), the build stops with an error, so a wrong chart can never go live.
+- **I checked it twice:** a separate script recounted everything straight from the raw files, and the numbers matched the page exactly.
+
+### Accessible charts
+
+A chart is a picture, and some people can't see pictures or tell colours apart. So:
+- **Never colour alone.**
+  - Every bar has its number written next to it, for example "137 of 224".
+  - Every square has its party's label inside, for example "BJP".
+  - A key under each chart spells every label out, for example "KRPP = Kalyana Rajya Pragathi Paksha".
+- **A table version for every chart:** a "Table version" box that opens with a click or Enter, with proper column and row headings, so screen readers can read it cell by cell.
+- **Real links:** every constituency in a chart is a link, so it works with a keyboard (Tab, Enter) and opens that seat on the map.
+- **Voice control:** each square's hidden name starts with the label you can see ("BJP: Yelahanka (150), …"), so saying "click BJP" works. Lighthouse caught this mistake and I fixed it.
+- **Charts are HTML, not images,** so text stays sharp when zoomed and works in Kannada too.
+
+### Neutral wording
+
+The site describes facts; it doesn't judge people or parties:
+- **Titles say what's shown, nothing more:** "Closest contests in 2023", "Seats held now, by party", "By-elections since 2023".
+- **No rankings of politicians:** no "best" or "worst", no "most popular", no winners or losers.
+- **Margins are explained, not judged:** "the winner's votes minus the runner-up's votes".
+- **Every party is drawn the same way:** same bar shapes, same label style, colours tested for colour blindness.
+
+### Why we don't invent fields
+
+People often expect **turnout** or **vote share** on pages like these. Our verified data doesn't have them for every seat yet, so:
+- **They're not shown,** and the Compare page says why: "this site doesn't have verified figures for them".
+- **No estimates or guesses.** One made-up number would make people doubt all the real ones.
+- **If a value were missing,** the page would say "Not in our verified data" instead of filling the gap.
+
+Same rule as always: every fact comes from an official source and shows where it came from.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **Comparison view** | A page that shows two (or more) things side by side, measured the same way. |
+| **Chart** | A picture of numbers: bars, squares or lines. |
+| **Bar chart** | A chart where the length of each bar shows a number. |
+| **Unit chart** | A chart where each square stands for one thing, here one constituency. |
+| **Table alternative** | The same numbers as a chart, written as a table, for screen readers and anyone who prefers it. |
+| **Winning margin** | The winner's votes minus the runner-up's votes. |
+| **Turnout** | The share of registered voters who actually voted. Not shown here: no verified figures yet. |
+| **Vote share** | The share of all votes a candidate or party got. Not shown here either, for the same reason. |
+| **Neutral wording** | Describing facts without praising, blaming or ranking anyone. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -797,7 +862,9 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `components/LanguageSwitch.tsx` → the "English | ಕನ್ನಡ" switch in the header.
 - `data/kannada-names.json` → the Kannada names of all constituencies (needs review).
 - `docs/i18n/` → the review lists: all site text side by side, and all place names.
-- `proxy.ts` → gives unknown constituency links a real "404 Not Found".
+- `proxy.ts` → gives unknown constituency and comparison links a real "404 Not Found".
+- `app/[lang]/compare/` → the **Compare** pages; `components/CompareTable.tsx` draws the side-by-side table.
+- `app/[lang]/insights/page.tsx` → the **Insights** page; `components/InsightsCharts.tsx` draws the charts and `lib/insights.ts` counts every number.
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
 - `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover, click, zoom-to-fit, Reset view.

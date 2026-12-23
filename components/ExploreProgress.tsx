@@ -12,6 +12,8 @@ const progress = [
   { key: "lokSabha", done: true },
   { key: "pin", done: true },
   { key: "kannada", done: true },
+  { key: "compare", done: true },
+  { key: "insights", done: true },
 ] as const;
 
 const CheckIcon = () => (

@@ -203,7 +203,7 @@ const en = {
   },
   progress: {
     badge: "Built so far",
-    intro: "The maps, party colours, MLA and MP details, PIN code search and Kannada are all here.",
+    intro: "The maps, party colours, MLA and MP details, PIN code search, Kannada, Compare and Insights are all here.",
     heading: "Progress · {done} of {total} done",
     barLabel: "Build progress",
     done: "(done)",
@@ -216,6 +216,8 @@ const en = {
     lokSabha: "Lok Sabha map",
     pin: "Search by PIN code",
     kannada: "Kannada and English",
+    compare: "Compare two constituencies",
+    insights: "Insights: charts from the data",
   },
   insights: {
     metaTitle: "Insights",
