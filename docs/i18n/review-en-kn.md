@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-323 pieces of text.
+374 pieces of text.
 
 ## nav
 
@@ -24,6 +24,7 @@ How to read it:
 | `nav.explore` | Explore | ಅನ್ವೇಷಿಸಿ |
 | `nav.about` | About | ಕುರಿತು |
 | `nav.insights` | Insights | ಒಳನೋಟಗಳು |
+| `nav.play` | Play | ಆಟ |
 
 ## lang
 
@@ -318,6 +319,61 @@ How to read it:
 | `insights.result` | Result | ಫಲಿತಾಂಶ |
 | `insights.keyHeading` | Party labels | ಪಕ್ಷಗಳ ಸಂಕೇತಗಳು |
 | `insights.seatLabel` | {label}: {name} ({number}), {party} | {label}: {name} ({number}), {party} |
+
+## game
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `game.metaTitle` | Over or Under: a daily game | ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ: ದಿನದ ಆಟ |
+| `game.metaDescription` | Five questions a day about Karnataka's constituencies, the same for everyone, from official Election Commission of India results. | ಕರ್ನಾಟಕದ ಕ್ಷೇತ್ರಗಳ ಕುರಿತು ದಿನಕ್ಕೆ ಐದು ಪ್ರಶ್ನೆಗಳು, ಎಲ್ಲರಿಗೂ ಒಂದೇ — ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ಫಲಿತಾಂಶಗಳಿಂದ. |
+| `game.heading` | Over or Under | ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ |
+| `game.subheading` | 5 questions a day about Karnataka's constituencies. The same 5 for everyone, with new ones every day at midnight (India time). | ಕರ್ನಾಟಕದ ಕ್ಷೇತ್ರಗಳ ಕುರಿತು ದಿನಕ್ಕೆ 5 ಪ್ರಶ್ನೆಗಳು. ಎಲ್ಲರಿಗೂ ಅದೇ 5; ಪ್ರತಿ ದಿನ ಮಧ್ಯರಾತ್ರಿ (ಭಾರತದ ಸಮಯ) ಹೊಸ ಪ್ರಶ್ನೆಗಳು. |
+| `game.gameNo` | Game #{n} · {date} | ಆಟ #{n} · {date} |
+| `game.questionOf` | Question {n} of {total} | {total} ರಲ್ಲಿ {n} ನೇ ಪ್ರಶ್ನೆ |
+| `game.margin2023` | Was the winning margin in {name} in 2023 over or under {threshold} votes? | 2023 ರಲ್ಲಿ {name} ಕ್ಷೇತ್ರದ ಗೆಲುವಿನ ಅಂತರ {threshold} ಮತಗಳಿಗಿಂತ ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ? |
+| `game.margin2024` | Was the winning margin in the {name} Lok Sabha seat in 2024 over or under {threshold} votes? | 2024 ರಲ್ಲಿ {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಗೆಲುವಿನ ಅಂತರ {threshold} ಮತಗಳಿಗಿಂತ ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ? |
+| `game.district` | Is {name} in {district} district? | {name} ಕ್ಷೇತ್ರ {district} ಜಿಲ್ಲೆಯಲ್ಲಿದೆಯೇ? |
+| `game.lokSabha` | Is {name} part of the {seat} Lok Sabha seat? | {name} ಕ್ಷೇತ್ರ {seat} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಭಾಗವೇ? |
+| `game.reservedSC` | Is {name} a seat reserved for Scheduled Castes (SC)? | {name} ಕ್ಷೇತ್ರ ಪರಿಶಿಷ್ಟ ಜಾತಿಗೆ (SC) ಮೀಸಲಾಗಿದೆಯೇ? |
+| `game.reservedST` | Is {name} a seat reserved for Scheduled Tribes (ST)? | {name} ಕ್ಷೇತ್ರ ಪರಿಶಿಷ್ಟ ಪಂಗಡಕ್ಕೆ (ST) ಮೀಸಲಾಗಿದೆಯೇ? |
+| `game.over` | Over | ಹೆಚ್ಚು |
+| `game.under` | Under | ಕಡಿಮೆ |
+| `game.yes` | Yes | ಹೌದು |
+| `game.no` | No | ಇಲ್ಲ |
+| `game.answersLabel` | Your answer | ನಿಮ್ಮ ಉತ್ತರ |
+| `game.youAnswered` | You answered: {answer}. | ನಿಮ್ಮ ಉತ್ತರ: {answer}. |
+| `game.correct` | Correct | ಸರಿ |
+| `game.wrong` | Not quite | ತಪ್ಪು |
+| `game.factMargin2023` | The winning margin in {name} in 2023 was {n} votes. | 2023 ರಲ್ಲಿ {name} ಕ್ಷೇತ್ರದ ಗೆಲುವಿನ ಅಂತರ {n} ಮತಗಳು. |
+| `game.factMargin2024` | The winning margin in the {name} Lok Sabha seat in 2024 was {n} votes. | 2024 ರಲ್ಲಿ {name} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಗೆಲುವಿನ ಅಂತರ {n} ಮತಗಳು. |
+| `game.factDistrict` | {name} is in {district} district. | {name} ಕ್ಷೇತ್ರ {district} ಜಿಲ್ಲೆಯಲ್ಲಿದೆ. |
+| `game.factLokSabha` | {name} is part of the {seat} Lok Sabha seat. | {name} ಕ್ಷೇತ್ರ {seat} ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಭಾಗ. |
+| `game.factSC` | {name} is reserved for Scheduled Castes (SC). | {name} ಕ್ಷೇತ್ರ ಪರಿಶಿಷ್ಟ ಜಾತಿಗೆ (SC) ಮೀಸಲಾಗಿದೆ. |
+| `game.factST` | {name} is reserved for Scheduled Tribes (ST). | {name} ಕ್ಷೇತ್ರ ಪರಿಶಿಷ್ಟ ಪಂಗಡಕ್ಕೆ (ST) ಮೀಸಲಾಗಿದೆ. |
+| `game.factGeneral` | {name} is a general seat (not reserved). | {name} ಸಾಮಾನ್ಯ ಕ್ಷೇತ್ರ (ಮೀಸಲು ಇಲ್ಲ). |
+| `game.won2023` | Won in 2023: {name} ({party}) | 2023 ರಲ್ಲಿ ಗೆದ್ದವರು: {name} ({party}) |
+| `game.mla` | MLA: {name} ({party}) | ಶಾಸಕರು: {name} ({party}) |
+| `game.mlaByElection` | MLA since the by-election in {month} {year}: {name} ({party}) | {month} {year} ಉಪಚುನಾವಣೆಯಿಂದ ಶಾಸಕರು: {name} ({party}) |
+| `game.mp` | MP: {name} ({party}) | ಸಂಸದರು: {name} ({party}) |
+| `game.placeSource` | where the district and seat facts come from | ಜಿಲ್ಲೆ ಮತ್ತು ಕ್ಷೇತ್ರದ ಮಾಹಿತಿಯ ಮೂಲ |
+| `game.next` | Next question | ಮುಂದಿನ ಪ್ರಶ್ನೆ |
+| `game.finish` | See your score | ನಿಮ್ಮ ಅಂಕ ನೋಡಿ |
+| `game.scoreHeading` | Your score | ನಿಮ್ಮ ಅಂಕ |
+| `game.score` | {score} out of {total} | {total} ರಲ್ಲಿ {score} |
+| `game.resultRight` | right | ಸರಿ |
+| `game.resultWrong` | wrong | ತಪ್ಪು |
+| `game.resultsLabel` | Your answers: {list} | ನಿಮ್ಮ ಉತ್ತರಗಳು: {list} |
+| `game.shareButton` | Share result | ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ |
+| `game.copied` | Copied! Paste it anywhere to share. | ನಕಲಿಸಲಾಗಿದೆ! ಹಂಚಿಕೊಳ್ಳಲು ಎಲ್ಲಿಯಾದರೂ ಅಂಟಿಸಿ. |
+| `game.copyFailed` | Couldn't copy automatically. Select the text below and copy it. | ತಾನಾಗಿ ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ. ಕೆಳಗಿನ ಪಠ್ಯವನ್ನು ಆರಿಸಿ ನಕಲಿಸಿ. |
+| `game.shareText` | State Karnataka · Over or Under #{n} | State Karnataka · ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ #{n} |
+| `game.streakOne` | Streak: 1 day | ಸತತ ಆಟ: 1 ದಿನ |
+| `game.streakMany` | Streak: {n} days in a row | ಸತತ ಆಟ: {n} ದಿನಗಳು |
+| `game.comeBack` | Come back tomorrow for 5 new questions. | 5 ಹೊಸ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ. |
+| `game.privacy` | Your score and streak are kept only in this browser. Nothing is sent to a server, and there are no accounts or tracking. | ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ಸತತ ಆಟದ ದಿನಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇಡಲಾಗುತ್ತದೆ. ಯಾವುದನ್ನೂ ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ; ಖಾತೆಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. |
+| `game.howHeading` | How does everyone get the same questions? | ಎಲ್ಲರಿಗೂ ಅದೇ ಪ್ರಶ್ನೆಗಳು ಹೇಗೆ ಸಿಗುತ್ತವೆ? |
+| `game.howText` | Today's date (in India) is turned into a number, and that number shuffles the facts in exactly the same way on every phone and computer, like shuffling a pack of cards the same way every time. So everyone gets the same 5 questions today, and tomorrow's date gives a new 5. Only the date is used: nothing about you, and your answers never leave this browser. | ಇಂದಿನ ದಿನಾಂಕವನ್ನು (ಭಾರತದ ಸಮಯ) ಒಂದು ಸಂಖ್ಯೆಯಾಗಿ ಬದಲಿಸಲಾಗುತ್ತದೆ. ಆ ಸಂಖ್ಯೆ ಪ್ರತಿ ಫೋನ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೂ ಮಾಹಿತಿಯನ್ನು ಒಂದೇ ರೀತಿ ಕಲಸುತ್ತದೆ — ಪ್ರತಿ ಬಾರಿಯೂ ಇಸ್ಪೀಟು ಎಲೆಗಳನ್ನು ಒಂದೇ ರೀತಿ ಕಲಸಿದಂತೆ. ಹೀಗಾಗಿ ಇಂದು ಎಲ್ಲರಿಗೂ ಅದೇ 5 ಪ್ರಶ್ನೆಗಳು; ನಾಳೆಯ ದಿನಾಂಕ ಹೊಸ 5 ಪ್ರಶ್ನೆಗಳನ್ನು ಕೊಡುತ್ತದೆ. ದಿನಾಂಕವನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ: ನಿಮ್ಮ ಕುರಿತು ಯಾವ ಮಾಹಿತಿಯನ್ನೂ ಅಲ್ಲ, ಮತ್ತು ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಬ್ರೌಸರ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. |
+| `game.homeCta` | Play today's Over or Under | ಇಂದಿನ ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ ಆಡಿ |
 
 ## compare
 

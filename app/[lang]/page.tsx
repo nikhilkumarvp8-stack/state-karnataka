@@ -66,6 +66,13 @@ export default async function Home() {
               {t.home.cta}
               <span aria-hidden="true">→</span>
             </Link>
+            {/* The daily game: a quieter second button */}
+            <Link
+              href={localePath(locale, "/play")}
+              className="ml-0 mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink/20 bg-white/80 px-6 py-3 text-lg font-semibold transition-colors hover:bg-brand-gold/30 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:ml-3"
+            >
+              <span aria-hidden="true">▲▼</span> {t.game.homeCta}
+            </Link>
           </div>
         </div>
       </section>
