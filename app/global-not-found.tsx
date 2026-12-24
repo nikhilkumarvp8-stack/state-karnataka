@@ -23,7 +23,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const pickLanguage = `(function(){var k=/^\\/kn(\\/|$)/.test(location.pathname);try{k=k||localStorage.getItem(${JSON.stringify(LANGUAGE_STORAGE_KEY)})==="kn"}catch(e){}var h=document.documentElement;h.lang=h.dataset.only=k?"kn":"en"})()`;
+// "<" is written as \u003c so that no value could ever close the <script> tag early
+const storageKey = JSON.stringify(LANGUAGE_STORAGE_KEY).replace(/</g, "\\u003c");
+const pickLanguage = `(function(){var k=/^\\/kn(\\/|$)/.test(location.pathname);try{k=k||localStorage.getItem(${storageKey})==="kn"}catch(e){}var h=document.documentElement;h.lang=h.dataset.only=k?"kn":"en"})()`;
 
 const languages: { locale: Locale; t: Dictionary }[] = [
   { locale: "en", t: en },

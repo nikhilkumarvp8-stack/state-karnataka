@@ -13,6 +13,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { decodeEntities } from "./html-text.mjs";
 
 const SOURCE_DIR = "data/sources/eci-wayback-2023";
 const OUTPUT = "public/data/karnataka-assembly-2023-results.json";
@@ -30,14 +31,7 @@ function readSource(entry) {
 
 // Turn HTML text into plain text: decode the few entities ECI uses, tidy spaces.
 function clean(html) {
-  return html
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
+  return decodeEntities(html.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }

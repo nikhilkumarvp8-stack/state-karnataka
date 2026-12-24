@@ -31,8 +31,9 @@ for (const [id, english] of enRows) {
   }
 }
 
+// For a table cell: "\" first, so the ones added for "|" aren't doubled
 const cell = (text) =>
-  text === "" ? "*(empty)*" : text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  text === "" ? "*(empty)*" : text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 const sections = new Map();
 for (const [id, english] of enRows) {

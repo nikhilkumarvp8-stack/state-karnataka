@@ -61,7 +61,8 @@ const wdAssembly = wikidataFinder(wikidata("assembly"));
 const wdLokSabha = wikidataFinder(wikidata("lokSabha"));
 const wdDistricts = wikidataFinder(wikidata("districts"));
 
-const cell = (text) => (text ? String(text).replace(/\|/g, "\\|") : "—");
+// For a table cell: "\" first, so the ones added for "|" aren't doubled
+const cell = (text) => (text ? String(text).replace(/\\/g, "\\\\").replace(/\|/g, "\\|") : "—");
 let differ = 0;
 let agree = 0;
 function compare(ours, theirs) {
