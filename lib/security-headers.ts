@@ -86,4 +86,9 @@ export const securityHeaders = [
   },
   // Windows opened from other sites can't reach into ours
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Other sites can't build our pictures, scripts or files into their own pages
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
 ];
+
+// The exception: link-preview pictures exist to be shown by other sites and apps
+export const sharePictureHeaders = [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }];
