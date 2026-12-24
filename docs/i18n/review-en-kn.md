@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-489 pieces of text.
+490 pieces of text.
 
 ## nav
 
@@ -275,6 +275,7 @@ How to read it:
 | `progress.compare` | Compare two constituencies | ಎರಡು ಕ್ಷೇತ್ರಗಳ ಹೋಲಿಕೆ |
 | `progress.insights` | Insights: charts from the data | ಒಳನೋಟಗಳು: ದತ್ತಾಂಶದಿಂದ ಚಾರ್ಟ್‌ಗಳು |
 | `progress.game` | Daily game: Over or Under | ದಿನದ ಆಟ: ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ |
+| `progress.security` | Security hardening | ಭದ್ರತೆಯ ಬಲವರ್ಧನೆ |
 
 ## insights
 

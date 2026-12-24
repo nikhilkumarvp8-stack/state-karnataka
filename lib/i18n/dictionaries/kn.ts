@@ -218,6 +218,7 @@ const kn: Dictionary = {
     compare: "ಎರಡು ಕ್ಷೇತ್ರಗಳ ಹೋಲಿಕೆ",
     insights: "ಒಳನೋಟಗಳು: ದತ್ತಾಂಶದಿಂದ ಚಾರ್ಟ್‌ಗಳು",
     game: "ದಿನದ ಆಟ: ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ",
+    security: "ಭದ್ರತೆಯ ಬಲವರ್ಧನೆ",
   },
   insights: {
     metaTitle: "ಒಳನೋಟಗಳು",

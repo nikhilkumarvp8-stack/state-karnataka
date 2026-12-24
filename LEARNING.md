@@ -913,6 +913,137 @@ Some names on the homepage map, like ಕೋಲಾರ and ಮೈಸೂರು, had
 | **Cross-site scripting (XSS)** | An attack that sneaks someone's code into a page others visit. |
 | **Disclaimer** | A short statement of what something is not, or who it isn't connected to. |
 
+## 24 December 2026: Security hardening
+
+"Hardening" means closing the doors a site doesn't need and locking the ones it does. No single lock is perfect, so I use several: if one fails, another is still there. This is called **defence in depth**.
+
+### Security headers: rules for the visitor's browser
+
+A **header** is a short instruction sent along with a page. Visitors don't see it, but their browser follows it. My site sends 8 security headers with every page, all written in `lib/security-headers.ts`:
+
+| Header | What it tells the browser |
+|---|---|
+| **Content-Security-Policy** (CSP) | Load scripts, pictures and styles only from the places on this list. |
+| **Strict-Transport-Security** (HSTS) | Always use the encrypted address (`https`). |
+| **X-Content-Type-Options** | Trust the file type I state. Don't guess that a file might be a script. |
+| **X-Frame-Options** | Don't show my pages inside another website. |
+| **Referrer-Policy** | When someone follows a link to another site, tell that site only which site they came from, not which page. |
+| **Permissions-Policy** | Switch off the camera, microphone, location and other features I never use. |
+| **Cross-Origin-Opener-Policy** (COOP) | Keep my window separate from windows opened by other sites. |
+| **Cross-Origin-Resource-Policy** (CORP) | Don't let other sites build my files into their pages. (Link-preview pictures are the exception, because they are made to be shown elsewhere.) |
+
+Two free scanners graded them in December 2026: **A** from securityheaders.com and **B+** from Mozilla's HTTP Observatory. The reason for the B+ is under "Accepted risks" below.
+
+### Content-Security-Policy: a guest list
+
+CSP works like a guest list at a door. Mine starts with "nobody" (`default-src 'none'`) and then adds only what the site really uses: its own files, and the map background from OpenFreeMap.
+
+It's a second defence against **cross-site scripting (XSS)**. The first defence is never treating what someone types as code. If a mistake slips through anyway, the browser still refuses scripts from other sites.
+
+### HSTS: always encrypted
+
+`https` encrypts everything between the visitor and the site, so nobody on the same Wi-Fi can read or change it. HSTS makes the browser remember for two years to use only `https` for my site, even if someone types or clicks an `http` address.
+
+### Clickjacking: invisible frames
+
+In **clickjacking**, a bad site loads a real site in an invisible frame on top of its own page. You think you're clicking "Play video", but you're really clicking a button on the hidden site.
+
+My site refuses to appear in any frame. Two headers say so: `frame-ancestors 'none'` in the CSP, and `X-Frame-Options: DENY` for older browsers.
+
+### Supply-chain security: trusting other people's code
+
+My site is built from packages that other people wrote, and those use more packages. That's the **supply chain**, like the ingredients in a meal. One bad ingredient can spoil everything, even if my own cooking is perfect. What I do:
+- **Use few packages**, because each one is something to trust.
+- **Lock exact versions.** `package-lock.json` records them, and `npm ci` installs exactly those.
+- **Don't let packages run their own code** while GitHub installs them for the checks (`--ignore-scripts`).
+- **Pin GitHub Actions** to an exact commit, because a version label can be moved to different code later.
+- **Look for known problems** with `npm audit`.
+
+**A lesson:** `npm audit` said "0 problems", but the notes for a newer Next.js listed security fixes I didn't have yet. A clean scan means "nothing found", not "nothing wrong".
+
+### Dependabot: the update helper
+
+Every week, Dependabot looks for newer versions of my packages and opens a pull request for each update. It also warns me about known security holes. It only suggests: I decide what to merge. Its TypeScript 7 update failed the checks, so GitHub blocked it, exactly as it should.
+
+### CodeQL: a security scanner for my own code
+
+`npm audit` and Dependabot look at other people's code. **CodeQL** reads *mine* and looks for patterns that often lead to security holes. It runs on every pull request to `main`, after every merge and every Monday.
+
+Its first scan gave 9 alerts, mostly about how my scripts clean up text. I fixed them all, and then checked that the rebuilt data files were exactly the same as before.
+
+### CI checks: a robot that tests every change
+
+**CI** means "continuous integration": every time I push, a fresh computer at GitHub tests my change (`.github/workflows/checks.yml`). It checks the data, the code style, the build and the types.
+
+It's useful because it starts from nothing. "It works on my computer" isn't enough. I also broke the data and a type on purpose, to prove that the checks really fail when they should.
+
+### Protected main branch and pull requests
+
+A **branch** is a separate copy of the code to work on. `main` is the one that goes live, so GitHub now protects it: nobody can push to it directly, delete it or rewrite its history. Not even me.
+
+Every change follows the same path:
+1. Make the change on a side branch and push it.
+2. Open a **pull request**: "please take these changes into `main`".
+3. The checks run. If a required one fails, merging is blocked.
+4. **Review it:** read what changed, and try it out.
+5. Merge. Vercel then puts it online.
+
+**Being honest about reviews:** in a team, someone else reviews your pull request. I work alone, so I review my own. That still helps, because I see the whole change once more before it goes live, but a second person would be better.
+
+### security.txt: where to report a problem
+
+If someone finds a security hole, they need to know whom to tell. `security.txt` is a small file at a standard address, [`/.well-known/security.txt`](https://state-karnataka.vercel.app/.well-known/security.txt), with my contact address and a link to my security policy (`SECURITY.md`). The standard is called **RFC 9116**.
+
+It has an expiry date, so nobody trusts an old address. **Mine expires on 24 December 2027. Renew it before then.**
+
+### Threat modelling: thinking like an attacker
+
+A **threat model** answers four questions:
+1. **What am I protecting?** Correct election data, visitors' privacy, and a site people can trust.
+2. **What could go wrong?** Changed data, a harmful package, XSS, a stolen account, fake copies of the site, or an honest mistake that spreads.
+3. **What am I doing about it?** The controls in these notes.
+4. **What is left?** The accepted risks below.
+
+It stops me from adding security just because it sounds good: every control should answer a real threat. The full version is on the site's [Security & Data](https://state-karnataka.vercel.app/security) page.
+
+### Two-factor authentication on all accounts
+
+Good code doesn't help if someone steals my password. **Two-factor authentication (2FA)** asks for a second thing, such as a code from my phone or a passkey. It's now on for GitHub, Vercel, the contact inbox and my own email account.
+
+**Why email matters so much:** "Forgot password?" links are sent there. Someone who can open my email may be able to get into my other accounts.
+
+**Don't get locked out:** save the backup codes somewhere safe that isn't the email account itself.
+
+### Accepted risks: what I chose not to fix
+
+No site is perfectly safe. The honest thing is to write down what's left, and why:
+- **Small scripts inside my own pages are allowed** (`'unsafe-inline'`). Next.js needs them, and blocking them would mean building every page again for every visit. This is why Mozilla gives B+ and not A. To make up for it, nothing visitors type is written into those pages, and a stricter rule switches on once a page has loaded.
+- **I'm the only person** running the site, so nobody else checks my changes.
+- **Checks can't catch every mistake.** A wrong name that looks right could still get through.
+- **Anyone can copy the site**, because the code and data are public.
+- **I depend on Vercel, GitHub and OpenFreeMap.** If they have a problem, so might I.
+- **No outside expert has audited the site.**
+
+An accepted risk isn't a forgotten one. I should look at this list again when the site changes.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **Hardening** | Making something safer by removing or locking what isn't needed. |
+| **Defence in depth** | Using several protections, so one failure isn't a disaster. |
+| **Header** (web) | An instruction sent with a page that the browser follows. |
+| **CSP** | The list of places a page may load things from. |
+| **HSTS** | The rule that makes browsers use only `https`. |
+| **Clickjacking** | Tricking people into clicking something hidden. |
+| **Supply chain** | All the code by other people that my site is built from. |
+| **CI** | Automatic tests that run on every change. |
+| **Branch** | A separate copy of the code to work on. |
+| **Pull request** | A request to take the changes from one branch into another. |
+| **Threat model** | A list of what could go wrong and what I do about it. |
+| **2FA** | Needing a second proof, not just a password, to sign in. |
+| **Accepted risk** | A known risk I've decided to live with, and why. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -938,15 +1069,15 @@ Some names on the homepage map, like ಕೋಲಾರ and ಮೈಸೂರು, had
 
 ## How my live site updates itself
 
-My GitHub repository is connected to Vercel, so **every push to GitHub updates the live site automatically**:
+My GitHub repository is connected to Vercel, so **every change merged into `main` updates the live site automatically**:
 
-1. I change a file (for example `app/page.tsx`).
-2. I **commit** (save a snapshot) and **push** (upload it to GitHub).
-3. Vercel notices the new push, builds the site again and puts the new version online.
-4. After a minute or two, https://state-karnataka.vercel.app shows my change.
+1. I change a file on a side branch, for example `app/[lang]/page.tsx`, and check it on `http://localhost:3000`.
+2. I **commit** (save a snapshot) and **push** the branch (upload it to GitHub).
+3. I open a **pull request**, wait for the checks to pass, review it and **merge** it into `main`.
+4. Vercel notices the change to `main`, builds the site again and puts the new version online.
+5. After a few minutes, https://state-karnataka.vercel.app shows my change.
 
-So I don't need to upload anything to Vercel myself. Pushing to GitHub is enough.
-Careful: anything I push goes live for everyone, so I check my site on `http://localhost:3000` first.
+So I don't need to upload anything to Vercel myself. Pushing a side branch doesn't change the live site; merging does.
 
 ## Important files in my project
 
@@ -967,7 +1098,11 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `app/[lang]/play/page.tsx` → the **daily game**; `lib/game.ts` picks the questions from the date and `components/OverUnderGame.tsx` runs the game.
 - `app/global-not-found.tsx` → the **"Page not found"** page for any unknown address, in both languages.
 - `components/Skeleton.tsx` → the grey **loading placeholders**.
-- `lib/site.ts` → the GitHub link and the public contact email.
+- `lib/site.ts` → the site address, the GitHub link and the public contact email.
+- `lib/security-headers.ts` → the 8 **security headers**, each one explained.
+- `app/[lang]/security/page.tsx` → the **Security & Data** page; its words are in `lib/i18n/dictionaries/security-en.ts` and `security-kn.ts`.
+- `public/.well-known/security.txt` and `SECURITY.md` → how to report a security problem.
+- `.github/` → the automatic checks, CodeQL and Dependabot settings.
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
 - `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover, click, zoom-to-fit, Reset view.
@@ -992,7 +1127,8 @@ git --version    # which version of Git I have
 npm run dev      # start my website, then open http://localhost:3000
 git add -A                          # pick all my changes to save
 git commit -m "What I changed"      # save a snapshot
-git push                            # upload to GitHub (this also updates the live site)
+git switch -c my-change             # start a side branch (do this before committing)
+git push -u origin my-change        # upload the branch to GitHub, then open a pull request there
 npm run map:build                   # redraw the map after changing the map data
 npm run check:data                  # check the map and election data files
 npm run data:results                # rebuild all election data from the saved ECI files

@@ -226,6 +226,7 @@ const en = {
     compare: "Compare two constituencies",
     insights: "Insights: charts from the data",
     game: "Daily game: Over or Under",
+    security: "Security hardening",
   },
   insights: {
     metaTitle: "Insights",
