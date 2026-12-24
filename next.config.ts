@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -16,6 +17,10 @@ const nextConfig: NextConfig = {
       ],
       fallback: [],
     };
+  },
+  // Sent with every page and file (each one is explained in lib/security-headers.ts)
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   // Someone typing /en/... gets the normal English address instead
   async redirects() {

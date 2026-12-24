@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notoSansKannada } from "@/lib/fonts";
+import ScriptLock from "@/components/ScriptLock";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { I18nProvider } from "@/components/I18nProvider";
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />
         </I18nProvider>
+        <ScriptLock />
       </body>
     </html>
   );
