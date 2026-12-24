@@ -1,0 +1,31 @@
+# Dependabot looks for newer versions of the packages this site uses, once a week,
+# and opens a pull request (a suggested change) for each update. Nothing goes live
+# until someone merges it. New releases wait at least 3 days first (Dependabot's
+# default), so a bad release has time to be noticed; security fixes don't wait.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
+    groups:
+      # These two must always be the same version
+      next:
+        patterns: ["next", "eslint-config-next"]
+      # Small updates arrive together; big (major) ones each get their own
+      small-updates:
+        patterns: ["*"]
+        exclude-patterns: ["next", "eslint-config-next"]
+        update-types: ["minor", "patch"]
+
+  # The ready-made steps used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
