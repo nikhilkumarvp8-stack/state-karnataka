@@ -21,6 +21,7 @@ const en = {
     dataFrom: ", data from",
     pincodes: "PIN codes:",
     allSources: "All data sources and licences",
+    security: "Security & Data",
   },
   meta: {
     siteDescription: "Find your MLA and MP — every Karnataka constituency, mapped.",
@@ -496,6 +497,7 @@ const en = {
       services:
         "**What other services can see:** like any website, our hosting company, Vercel, receives your IP address and the page you ask for in order to send it to you. The interactive map loads its background from OpenFreeMap in the same way.",
     },
+    privacyMore: "Our {link} page explains how we protect the data and the site.",
     reportHeading: "Report an error",
     reportText:
       "Found a wrong name, number or translation? Please tell us which constituency or page it is on, what it should say and, if you can, a link to an official source.",
@@ -514,7 +516,7 @@ const en = {
 };
 
 // The shape every language's list must have: the same IDs, all text
-type Strings<T> = { [K in keyof T]: T[K] extends string ? string : T[K] extends readonly string[] ? string[] : Strings<T[K]> };
+export type Strings<T> = { [K in keyof T]: T[K] extends string ? string : T[K] extends readonly string[] ? string[] : Strings<T[K]> };
 export type Dictionary = Strings<typeof en>;
 
 export default en satisfies Dictionary as Dictionary;

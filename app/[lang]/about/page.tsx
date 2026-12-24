@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
+import { Card, PageContents, SectionHeading, linkClass } from "@/components/PageParts";
 import { byElections, seatsNow } from "@/lib/insights";
 import { CONTACT_EMAIL, REPO_URL } from "@/lib/site";
 import { localePath } from "@/lib/i18n/config";
@@ -81,38 +83,8 @@ const dataSources: DataSource[] = [
   { key: "kannadaNames", sourceUrl: `${REPO_URL}/blob/main/docs/i18n/kannada-place-names.md`, licenceUrl: null },
 ];
 
-// A heading with the small gold bar above it, used for every section
-function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
-  return (
-    <>
-      <div aria-hidden="true" className="mb-3 h-1.5 w-12 rounded-full bg-brand-gold" />
-      <h2 id={id} className="scroll-mt-28 text-2xl font-extrabold tracking-tight sm:text-3xl">
-        {children}
-      </h2>
-    </>
-  );
-}
-
-// A white card with the thin gold-to-red strip across the top
-function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 ${className}`}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-brand-gold to-brand-red"
-      />
-      {children}
-    </div>
-  );
-}
-
-const linkClass =
-  "font-medium text-brand-red underline decoration-brand-red/30 underline-offset-2 hover:decoration-brand-red";
-
 export default async function AboutPage() {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
   const a = t.about;
   const principles: { title: string; text: string; icon: ReactNode }[] = [
     { title: a.nonPartisanTitle, text: a.nonPartisanText, icon: <ScaleIcon /> },
@@ -159,23 +131,7 @@ export default async function AboutPage() {
           {a.headingAfter && ` ${a.headingAfter}`}
         </h1>
 
-        <nav aria-labelledby="about-contents" className="mt-8">
-          <h2 id="about-contents" className="text-sm font-semibold text-ink/70">
-            {a.contents}
-          </h2>
-          <ul className="mt-2 flex flex-wrap gap-2 text-sm">
-            {contents.map((section) => (
-              <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="inline-block rounded-full border border-ink/15 bg-white px-3 py-1.5 font-medium transition-colors hover:bg-brand-gold/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
-                >
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <PageContents label={a.contents} sections={contents} />
 
         {/* Why I built this */}
         <section aria-labelledby="why" className="mt-12 max-w-3xl">
@@ -302,6 +258,15 @@ export default async function AboutPage() {
               ))}
             </ul>
           </Card>
+          <p className="mt-6 leading-relaxed text-ink/75">
+            {rich(a.privacyMore, {
+              link: (
+                <Link href={localePath(locale, "/security")} className={linkClass}>
+                  {t.footer.security}
+                </Link>
+              ),
+            })}
+          </p>
         </section>
 
         {/* Reporting an error */}

@@ -7,6 +7,8 @@
 import { writeFileSync } from "node:fs";
 import en from "../lib/i18n/dictionaries/en.ts";
 import kn from "../lib/i18n/dictionaries/kn.ts";
+import securityEn from "../lib/i18n/dictionaries/security-en.ts";
+import securityKn from "../lib/i18n/dictionaries/security-kn.ts";
 
 // { a: { b: "x" } } -> [["a.b", "x"]]
 function flatten(value, prefix = "") {
@@ -15,8 +17,8 @@ function flatten(value, prefix = "") {
   return Object.entries(value).flatMap(([k, v]) => flatten(v, prefix ? `${prefix}.${k}` : k));
 }
 
-const enRows = new Map(flatten(en));
-const knRows = new Map(flatten(kn));
+const enRows = new Map(flatten({ ...en, security: securityEn }));
+const knRows = new Map(flatten({ ...kn, security: securityKn }));
 const problems = [];
 
 for (const id of enRows.keys()) if (!knRows.has(id)) problems.push(`Missing in Kannada: ${id}`);
@@ -46,7 +48,7 @@ const lines = [
   "# English and Kannada, side by side",
   "",
   "Every piece of text on the site, in both languages. Made by `npm run i18n:review`",
-  "from `lib/i18n/dictionaries/en.ts` and `kn.ts`, so it always matches the site.",
+  "from the word lists in `lib/i18n/dictionaries`, so it always matches the site.",
   "",
   "How to read it:",
   "",

@@ -1,4 +1,5 @@
 // Addresses used in more than one place on the site.
+export const SITE_URL = "https://state-karnataka.vercel.app";
 export const REPO_URL = "https://github.com/nikhilkumarvp8-stack/state-karnataka";
 
 // The public address for error reports, shown on the About page. While it's
