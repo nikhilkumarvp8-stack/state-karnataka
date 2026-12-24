@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [],
       afterFiles: [
         { source: "/", destination: "/en" },
+        // Next.js loads pages in advance so links feel instant. On Vercel, those
+        // requests for the homepage arrive as /index.segments/...; the files are in
+        // /en.segments/. (Without this, the rule below sends them to the wrong place.)
+        { source: "/index.segments/:path*", destination: "/en.segments/:path*" },
         { source: "/:path((?!kn(?:/|$)|en(?:/|$)|_next/).+)", destination: "/en/:path" },
       ],
       fallback: [],
