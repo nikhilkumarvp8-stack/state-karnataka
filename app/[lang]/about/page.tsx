@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import FadedKarnatakaMap from "@/components/FadedKarnatakaMap";
-import { REPO_URL } from "@/lib/site";
+import { byElections, seatsNow } from "@/lib/insights";
+import { CONTACT_EMAIL, REPO_URL } from "@/lib/site";
 import { localePath } from "@/lib/i18n/config";
-import { rich } from "@/lib/i18n/format";
+import { format, rich } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import pinManifest from "@/data/sources/indiapost/manifest.json";
@@ -46,6 +47,13 @@ const LockIcon = () => (
   <svg {...iconProps}>
     <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
     <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+  </svg>
+);
+
+const PeopleIcon = () => (
+  <svg {...iconProps}>
+    <circle cx="12" cy="4.5" r="2" />
+    <path d="M4.5 9l7.5 1.5L19.5 9M12 10.5V15M12 15l-3.5 6M12 15l3.5 6" />
   </svg>
 );
 
@@ -110,6 +118,31 @@ export default async function AboutPage() {
     { title: a.nonPartisanTitle, text: a.nonPartisanText, icon: <ScaleIcon /> },
     { title: a.verifiedTitle, text: a.verifiedText, icon: <BadgeCheckIcon /> },
     { title: a.privacyTitle, text: a.privacyText, icon: <LockIcon /> },
+    { title: a.accessibleTitle, text: a.accessibleText, icon: <PeopleIcon /> },
+  ];
+  // Both counted or read from the data files, never typed here
+  const checkedOn = seatsNow().checkedOn; // YYYY-MM-DD
+  const checks = [
+    { title: a.checkSourceTitle, text: a.checkSourceText },
+    { title: a.checkAutoTitle, text: a.checkAutoText },
+    {
+      title: a.checkByTitle,
+      text: format(a.checkByText, {
+        n: byElections().length,
+        month: t.results.months[Number(checkedOn.slice(5, 7)) - 1],
+        year: checkedOn.slice(0, 4),
+      }),
+    },
+  ];
+  const contents = [
+    { id: "why", title: a.whyHeading },
+    { id: "principles", title: a.principlesHeading },
+    { id: "sources", title: a.sourcesHeading },
+    { id: "checks", title: a.checksHeading },
+    { id: "privacy", title: a.privacyHeading },
+    { id: "report", title: a.reportHeading },
+    { id: "who", title: a.whoHeading },
+    { id: "disclaimer", title: a.disclaimerHeading },
   ];
   return (
     <div className="relative flex-1 overflow-hidden">
@@ -118,13 +151,31 @@ export default async function AboutPage() {
         <FadedKarnatakaMap className="h-full w-auto max-w-full" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-16">
         <div aria-hidden="true" className="mb-6 h-1.5 w-16 rounded-full bg-brand-gold" />
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
           {a.headingBefore && `${a.headingBefore} `}
           <span className="text-brand-red">State Karnataka</span>
           {a.headingAfter && ` ${a.headingAfter}`}
         </h1>
+
+        <nav aria-labelledby="about-contents" className="mt-8">
+          <h2 id="about-contents" className="text-sm font-semibold text-ink/70">
+            {a.contents}
+          </h2>
+          <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+            {contents.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  className="inline-block rounded-full border border-ink/15 bg-white px-3 py-1.5 font-medium transition-colors hover:bg-brand-gold/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Why I built this */}
         <section aria-labelledby="why" className="mt-12 max-w-3xl">
@@ -142,7 +193,7 @@ export default async function AboutPage() {
         {/* Our principles */}
         <section aria-labelledby="principles" className="mt-16">
           <SectionHeading id="principles">{a.principlesHeading}</SectionHeading>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {principles.map((principle) => (
               <li key={principle.title}>
                 <Card className="h-full">
@@ -220,6 +271,68 @@ export default async function AboutPage() {
               ),
             })}
           </p>
+        </section>
+
+        {/* How the data is checked */}
+        <section aria-labelledby="checks" className="mt-16">
+          <SectionHeading id="checks">{a.checksHeading}</SectionHeading>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+            {checks.map((check, i) => (
+              <li key={check.title}>
+                <Card className="h-full">
+                  <p aria-hidden="true" className="text-3xl font-extrabold text-brand-red">
+                    {i + 1}
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold">{check.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink/75">{check.text}</p>
+                </Card>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 max-w-3xl leading-relaxed text-ink/75">{a.limitsText}</p>
+        </section>
+
+        {/* Privacy */}
+        <section aria-labelledby="privacy" className="mt-16 max-w-3xl">
+          <SectionHeading id="privacy">{a.privacyHeading}</SectionHeading>
+          <Card className="mt-6">
+            <ul className="space-y-4 leading-relaxed text-ink/75">
+              {Object.entries(a.privacyPoints).map(([key, text]) => (
+                <li key={key}>{rich(text)}</li>
+              ))}
+            </ul>
+          </Card>
+        </section>
+
+        {/* Reporting an error */}
+        <section aria-labelledby="report" className="mt-16 max-w-3xl">
+          <SectionHeading id="report">{a.reportHeading}</SectionHeading>
+          <Card className="mt-6">
+            <p className="text-lg leading-relaxed text-ink/80">{a.reportText}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {CONTACT_EMAIL && (
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(a.reportSubject)}`}
+                  className="inline-flex items-center rounded-full bg-brand-red px-5 py-2.5 font-semibold text-white transition-colors hover:bg-brand-red-dark focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                >
+                  {a.reportEmail}
+                </a>
+              )}
+              <a
+                href={`${REPO_URL}/issues/new`}
+                className="inline-flex items-center rounded-full border-2 border-ink/20 bg-white px-5 py-2 font-semibold transition-colors hover:bg-brand-gold/30 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              >
+                {a.reportGithub}
+              </a>
+            </div>
+            {/* The address written out too, for anyone whose device has no email app set up */}
+            {CONTACT_EMAIL && (
+              <p lang="en" className="mt-4 select-all text-[13px] font-medium [overflow-wrap:anywhere] sm:text-base">
+                {CONTACT_EMAIL}
+              </p>
+            )}
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">{a.reportGithubNote}</p>
+          </Card>
         </section>
 
         <div className="mt-16 max-w-3xl">

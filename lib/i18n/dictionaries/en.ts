@@ -401,14 +401,17 @@ const en = {
       "This site makes it easy for anyone in Karnataka to find their constituency, MLA and MP in one place, in English and Kannada.",
     principlesHeading: "Our principles",
     nonPartisanTitle: "Non-partisan",
-    nonPartisanText: "Every party is treated the same.",
-    verifiedTitle: "Verified data",
-    verifiedText: "Official sources, with dates.",
+    nonPartisanText: "Every party is shown in the same way. Facts only: no opinions, predictions or rankings of politicians.",
+    verifiedTitle: "Verified official data",
+    verifiedText: "Election results come from the Election Commission of India, with the source and date on every one.",
     privacyTitle: "Privacy first",
-    privacyText: "No tracking, no personal data collected.",
-    sourcesHeading: "Data sources",
+    privacyText: "No accounts, no cookies and no tracking. What you search for stays in your browser.",
+    accessibleTitle: "Accessible to all",
+    accessibleText: "In English and Kannada, on phones and computers, and built to work with a keyboard and screen readers.",
+    contents: "On this page",
+    sourcesHeading: "Data sources and licences",
     sourcesIntro:
-      "Everything on this site comes from open data. Here is where each piece comes from, and the licence that lets us use it.",
+      "Here is where each piece of data comes from, the licence or terms it is used under, and what we changed.",
     sourceLabel: "Source:",
     licenceLabel: "Licence:",
     changesLabel: "What we changed:",
@@ -472,6 +475,33 @@ const en = {
     boundariesNote:
       "Boundaries are simplified and for illustration only. They are not an official or legal map. You can {link} and read exactly how they were made.",
     boundariesLink: "download our data files",
+    checksHeading: "How we check the data",
+    checkSourceTitle: "A source on every result",
+    checkSourceText:
+      "Each MLA and MP result links to the Election Commission page or file it came from, with its date. If something isn't in our verified data, we say so instead of guessing.",
+    checkAutoTitle: "Automated checks",
+    checkAutoText:
+      "Checks run before changes are published. For example, all 224 assembly and 28 Lok Sabha constituencies must be there, every result must have a source and date, and party totals must add up. Charts are counted from the data, never typed by hand.",
+    checkByTitle: "By-election updates",
+    checkByText:
+      "When a by-election changes who represents a seat, the new result is added next to the 2023 one. So far {n} by-election results are included. We last checked the Election Commission for new results in {month} {year}.",
+    limitsText: "Mistakes are still possible. For anything official, please use the Election Commission's own website.",
+    privacyHeading: "Your privacy",
+    privacyPoints: {
+      accounts: "**No accounts, no tracking.** There is nothing to sign up for, and the site uses no cookies, adverts or analytics.",
+      searches: "**Searches stay with you.** Names and PIN codes you type are looked up inside your browser and never sent to us.",
+      stored:
+        "**Two things are saved, only in your browser:** your language choice, and your answers in the daily game (for your score and streak). Clearing this site's data in your browser removes both.",
+      services:
+        "**What other services can see:** like any website, our hosting company, Vercel, receives your IP address and the page you ask for in order to send it to you. The interactive map loads its background from OpenFreeMap in the same way.",
+    },
+    reportHeading: "Report an error",
+    reportText:
+      "Found a wrong name, number or translation? Please tell us which constituency or page it is on, what it should say and, if you can, a link to an official source.",
+    reportEmail: "Send an email",
+    reportSubject: "Error on State Karnataka",
+    reportGithub: "Report it on GitHub",
+    reportGithubNote: "Reports on GitHub are public. The map's details panel also has a “Report an error” link that fills in the constituency for you.",
     whoHeading: "Who built this",
     whoText:
       "Built by {name}, an MSc Cyber Security student at the University of Surrey, using Next.js and Claude Code, with security designed in from the start.",

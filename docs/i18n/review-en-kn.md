@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-385 pieces of text.
+407 pieces of text.
 
 ## nav
 
@@ -451,13 +451,16 @@ How to read it:
 | `about.whyText` | This site makes it easy for anyone in Karnataka to find their constituency, MLA and MP in one place, in English and Kannada. | ಕರ್ನಾಟಕದ ಯಾರಾದರೂ ತಮ್ಮ ಕ್ಷೇತ್ರ, ಶಾಸಕರು ಮತ್ತು ಸಂಸದರನ್ನು ಒಂದೇ ಕಡೆ, ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಸುಲಭವಾಗಿ ಹುಡುಕಲು ಈ ತಾಣ ಸಹಾಯ ಮಾಡುತ್ತದೆ. |
 | `about.principlesHeading` | Our principles | ನಮ್ಮ ತತ್ವಗಳು |
 | `about.nonPartisanTitle` | Non-partisan | ಪಕ್ಷಾತೀತ |
-| `about.nonPartisanText` | Every party is treated the same. | ಪ್ರತಿಯೊಂದು ಪಕ್ಷವನ್ನೂ ಒಂದೇ ರೀತಿ ತೋರಿಸಲಾಗುತ್ತದೆ. |
-| `about.verifiedTitle` | Verified data | ಪರಿಶೀಲಿತ ದತ್ತಾಂಶ |
-| `about.verifiedText` | Official sources, with dates. | ಅಧಿಕೃತ ಮೂಲಗಳು, ದಿನಾಂಕಗಳೊಂದಿಗೆ. |
+| `about.nonPartisanText` | Every party is shown in the same way. Facts only: no opinions, predictions or rankings of politicians. | ಪ್ರತಿಯೊಂದು ಪಕ್ಷವನ್ನೂ ಒಂದೇ ರೀತಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ಸತ್ಯಾಂಶಗಳು ಮಾತ್ರ: ಅಭಿಪ್ರಾಯ, ಭವಿಷ್ಯ ಅಥವಾ ರಾಜಕಾರಣಿಗಳ ಶ್ರೇಯಾಂಕ ಇಲ್ಲ. |
+| `about.verifiedTitle` | Verified official data | ಪರಿಶೀಲಿತ ಅಧಿಕೃತ ದತ್ತಾಂಶ |
+| `about.verifiedText` | Election results come from the Election Commission of India, with the source and date on every one. | ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳು ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದಿಂದ ಬಂದಿವೆ; ಪ್ರತಿಯೊಂದರಲ್ಲೂ ಮೂಲ ಮತ್ತು ದಿನಾಂಕವಿದೆ. |
 | `about.privacyTitle` | Privacy first | ಗೌಪ್ಯತೆಗೆ ಮೊದಲ ಆದ್ಯತೆ |
-| `about.privacyText` | No tracking, no personal data collected. | ಯಾವುದೇ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ, ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಸಂಗ್ರಹವಿಲ್ಲ. |
-| `about.sourcesHeading` | Data sources | ದತ್ತಾಂಶ ಮೂಲಗಳು |
-| `about.sourcesIntro` | Everything on this site comes from open data. Here is where each piece comes from, and the licence that lets us use it. | ಈ ತಾಣದಲ್ಲಿರುವ ಎಲ್ಲವೂ ಮುಕ್ತ ದತ್ತಾಂಶದಿಂದ ಬಂದಿದೆ. ಪ್ರತಿಯೊಂದೂ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಬಳಸಲು ಅನುಮತಿಸುವ ಪರವಾನಗಿ ಯಾವುದು ಎಂಬುದು ಇಲ್ಲಿದೆ. |
+| `about.privacyText` | No accounts, no cookies and no tracking. What you search for stays in your browser. | ಖಾತೆಗಳಿಲ್ಲ, ಕುಕೀಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. ನೀವು ಹುಡುಕುವುದು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ. |
+| `about.accessibleTitle` | Accessible to all | ಎಲ್ಲರಿಗೂ ಸುಲಭ |
+| `about.accessibleText` | In English and Kannada, on phones and computers, and built to work with a keyboard and screen readers. | ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ, ಫೋನ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ಗಳಲ್ಲಿ. ಕೀಬೋರ್ಡ್ ಮತ್ತು ಸ್ಕ್ರೀನ್ ರೀಡರ್‌ಗಳೊಂದಿಗೂ ಬಳಸಲು ಆಗುವಂತೆ ನಿರ್ಮಿಸಲಾಗಿದೆ. |
+| `about.contents` | On this page | ಈ ಪುಟದಲ್ಲಿ |
+| `about.sourcesHeading` | Data sources and licences | ದತ್ತಾಂಶ ಮೂಲಗಳು ಮತ್ತು ಪರವಾನಗಿಗಳು |
+| `about.sourcesIntro` | Here is where each piece of data comes from, the licence or terms it is used under, and what we changed. | ಪ್ರತಿಯೊಂದು ದತ್ತಾಂಶ ಎಲ್ಲಿಂದ ಬಂದಿದೆ, ಅದನ್ನು ಯಾವ ಪರವಾನಗಿ ಅಥವಾ ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ಬಳಸಲಾಗಿದೆ ಮತ್ತು ನಾವು ಏನು ಬದಲಾಯಿಸಿದ್ದೇವೆ ಎಂಬುದು ಇಲ್ಲಿದೆ. |
 | `about.sourceLabel` | Source: | ಮೂಲ: |
 | `about.licenceLabel` | Licence: | ಪರವಾನಗಿ: |
 | `about.changesLabel` | What we changed: | ನಾವು ಮಾಡಿದ ಬದಲಾವಣೆಗಳು: |
@@ -499,6 +502,25 @@ How to read it:
 | `about.sources.kannadaNames.changes` | No official Kannada list could be downloaded, so these were written for this site and compared with Wikidata (CC0). The official English name (ECI) is always shown next to them. People's names are never translated. | ಯಾವುದೇ ಅಧಿಕೃತ ಕನ್ನಡ ಪಟ್ಟಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಹೆಸರುಗಳನ್ನು ಈ ತಾಣಕ್ಕಾಗಿ ಬರೆದು Wikidata (CC0) ಜೊತೆ ಹೋಲಿಸಲಾಗಿದೆ. ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಹೆಸರನ್ನು (ಚುನಾವಣಾ ಆಯೋಗ) ಯಾವಾಗಲೂ ಜೊತೆಯಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ವ್ಯಕ್ತಿಗಳ ಹೆಸರುಗಳನ್ನು ಎಂದಿಗೂ ಅನುವಾದಿಸುವುದಿಲ್ಲ. |
 | `about.boundariesNote` | Boundaries are simplified and for illustration only. They are not an official or legal map. You can {link} and read exactly how they were made. | ಗಡಿಗಳನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು ಕೇವಲ ಉದಾಹರಣೆಗಾಗಿ ತೋರಿಸಲಾಗಿದೆ. ಇದು ಅಧಿಕೃತ ಅಥವಾ ಕಾನೂನುಬದ್ಧ ನಕ್ಷೆಯಲ್ಲ. ನೀವು {link}, ಮತ್ತು ಅವುಗಳನ್ನು ಹೇಗೆ ಮಾಡಲಾಯಿತು ಎಂಬುದನ್ನು ನಿಖರವಾಗಿ ಓದಬಹುದು. |
 | `about.boundariesLink` | download our data files | ನಮ್ಮ ದತ್ತಾಂಶ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು |
+| `about.checksHeading` | How we check the data | ದತ್ತಾಂಶವನ್ನು ಹೇಗೆ ಪರಿಶೀಲಿಸುತ್ತೇವೆ |
+| `about.checkSourceTitle` | A source on every result | ಪ್ರತಿ ಫಲಿತಾಂಶಕ್ಕೂ ಮೂಲ |
+| `about.checkSourceText` | Each MLA and MP result links to the Election Commission page or file it came from, with its date. If something isn't in our verified data, we say so instead of guessing. | ಪ್ರತಿ ಶಾಸಕರ ಮತ್ತು ಸಂಸದರ ಫಲಿತಾಂಶದ ಜೊತೆ ಅದು ಬಂದ ಚುನಾವಣಾ ಆಯೋಗದ ಪುಟ ಅಥವಾ ಫೈಲ್‌ನ ಲಿಂಕ್ ಮತ್ತು ದಿನಾಂಕವಿದೆ. ನಮ್ಮ ಪರಿಶೀಲಿತ ದತ್ತಾಂಶದಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ, ಊಹಿಸದೆ ಅದನ್ನು ಹಾಗೆಯೇ ಹೇಳುತ್ತೇವೆ. |
+| `about.checkAutoTitle` | Automated checks | ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆಗಳು |
+| `about.checkAutoText` | Checks run before changes are published. For example, all 224 assembly and 28 Lok Sabha constituencies must be there, every result must have a source and date, and party totals must add up. Charts are counted from the data, never typed by hand. | ಬದಲಾವಣೆಗಳನ್ನು ಪ್ರಕಟಿಸುವ ಮೊದಲು ಪರಿಶೀಲನೆ ನಡೆಯುತ್ತದೆ. ಉದಾಹರಣೆಗೆ, ಎಲ್ಲಾ 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು ಇರಬೇಕು, ಪ್ರತಿ ಫಲಿತಾಂಶಕ್ಕೂ ಮೂಲ ಮತ್ತು ದಿನಾಂಕ ಇರಬೇಕು, ಪಕ್ಷಗಳ ಒಟ್ಟು ಸರಿಹೊಂದಬೇಕು. ಚಾರ್ಟ್‌ಗಳ ಸಂಖ್ಯೆಗಳನ್ನು ದತ್ತಾಂಶದಿಂದಲೇ ಎಣಿಸಲಾಗುತ್ತದೆ, ಕೈಯಿಂದ ಬರೆಯುವುದಿಲ್ಲ. |
+| `about.checkByTitle` | By-election updates | ಉಪಚುನಾವಣೆಯ ನವೀಕರಣಗಳು |
+| `about.checkByText` | When a by-election changes who represents a seat, the new result is added next to the 2023 one. So far {n} by-election results are included. We last checked the Election Commission for new results in {month} {year}. | ಉಪಚುನಾವಣೆಯಿಂದ ಒಂದು ಕ್ಷೇತ್ರದ ಪ್ರತಿನಿಧಿ ಬದಲಾದಾಗ, 2023 ರ ಫಲಿತಾಂಶದ ಜೊತೆ ಹೊಸ ಫಲಿತಾಂಶವನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ. ಇಲ್ಲಿಯವರೆಗೆ {n} ಉಪಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಹೊಸ ಫಲಿತಾಂಶಗಳಿಗಾಗಿ ಚುನಾವಣಾ ಆಯೋಗದ ತಾಣವನ್ನು ಕೊನೆಯ ಬಾರಿ ಪರಿಶೀಲಿಸಿದ್ದು: {month} {year}. |
+| `about.limitsText` | Mistakes are still possible. For anything official, please use the Election Commission's own website. | ಆದರೂ ತಪ್ಪುಗಳು ಇರಬಹುದು. ಅಧಿಕೃತ ಮಾಹಿತಿಗಾಗಿ ದಯವಿಟ್ಟು ಚುನಾವಣಾ ಆಯೋಗದ ತಾಣವನ್ನೇ ನೋಡಿ. |
+| `about.privacyHeading` | Your privacy | ನಿಮ್ಮ ಗೌಪ್ಯತೆ |
+| `about.privacyPoints.accounts` | **No accounts, no tracking.** There is nothing to sign up for, and the site uses no cookies, adverts or analytics. | **ಖಾತೆಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ.** ನೋಂದಣಿ ಬೇಕಿಲ್ಲ; ಈ ತಾಣ ಕುಕೀಗಳು, ಜಾಹೀರಾತುಗಳು ಅಥವಾ ಬಳಕೆಯ ವಿಶ್ಲೇಷಣೆಯನ್ನು ಬಳಸುವುದಿಲ್ಲ. |
+| `about.privacyPoints.searches` | **Searches stay with you.** Names and PIN codes you type are looked up inside your browser and never sent to us. | **ಹುಡುಕಾಟಗಳು ನಿಮ್ಮಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.** ನೀವು ಟೈಪ್ ಮಾಡುವ ಹೆಸರು ಮತ್ತು ಪಿನ್ ಕೋಡ್‌ಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಹುಡುಕಲಾಗುತ್ತದೆ; ನಮಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ. |
+| `about.privacyPoints.stored` | **Two things are saved, only in your browser:** your language choice, and your answers in the daily game (for your score and streak). Clearing this site's data in your browser removes both. | **ಎರಡು ವಿಷಯಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ:** ನಿಮ್ಮ ಭಾಷೆಯ ಆಯ್ಕೆ, ಮತ್ತು ದಿನದ ಆಟದ ನಿಮ್ಮ ಉತ್ತರಗಳು (ಅಂಕ ಮತ್ತು ಸತತ ಆಟದ ದಿನಗಳಿಗಾಗಿ). ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ತಾಣದ ದತ್ತಾಂಶವನ್ನು ಅಳಿಸಿದರೆ ಎರಡೂ ಹೋಗುತ್ತವೆ. |
+| `about.privacyPoints.services` | **What other services can see:** like any website, our hosting company, Vercel, receives your IP address and the page you ask for in order to send it to you. The interactive map loads its background from OpenFreeMap in the same way. | **ಬೇರೆ ಸೇವೆಗಳಿಗೆ ಏನು ಕಾಣಿಸುತ್ತದೆ:** ಯಾವುದೇ ವೆಬ್‌ಸೈಟ್‌ನಂತೆ, ಪುಟವನ್ನು ನಿಮಗೆ ಕಳುಹಿಸಲು ನಮ್ಮ ಹೋಸ್ಟಿಂಗ್ ಕಂಪನಿ Vercel ಗೆ ನಿಮ್ಮ IP ವಿಳಾಸ ಮತ್ತು ನೀವು ಕೇಳಿದ ಪುಟ ತಿಳಿಯುತ್ತದೆ. ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಯ ಹಿನ್ನೆಲೆ ಅದೇ ರೀತಿ OpenFreeMap ನಿಂದ ಲೋಡ್ ಆಗುತ್ತದೆ. |
+| `about.reportHeading` | Report an error | ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ |
+| `about.reportText` | Found a wrong name, number or translation? Please tell us which constituency or page it is on, what it should say and, if you can, a link to an official source. | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಅನುವಾದ ತಪ್ಪಾಗಿದೆಯೇ? ಅದು ಯಾವ ಕ್ಷೇತ್ರ ಅಥವಾ ಪುಟದಲ್ಲಿದೆ, ಸರಿಯಾದದ್ದು ಏನು ಎಂದು ತಿಳಿಸಿ. ಸಾಧ್ಯವಾದರೆ ಅಧಿಕೃತ ಮೂಲದ ಲಿಂಕ್ ಕೂಡ ಕಳುಹಿಸಿ. |
+| `about.reportEmail` | Send an email | ಇಮೇಲ್ ಕಳುಹಿಸಿ |
+| `about.reportSubject` | Error on State Karnataka | State Karnataka ತಾಣದಲ್ಲಿ ತಪ್ಪು |
+| `about.reportGithub` | Report it on GitHub | GitHub ನಲ್ಲಿ ವರದಿ ಮಾಡಿ |
+| `about.reportGithubNote` | Reports on GitHub are public. The map's details panel also has a “Report an error” link that fills in the constituency for you. | GitHub ನಲ್ಲಿನ ವರದಿಗಳು ಎಲ್ಲರಿಗೂ ಕಾಣಿಸುತ್ತವೆ. ನಕ್ಷೆಯ ವಿವರಗಳಲ್ಲೂ “ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ” ಲಿಂಕ್ ಇದೆ; ಅದು ಕ್ಷೇತ್ರದ ಹೆಸರನ್ನು ತಾನಾಗಿ ತುಂಬುತ್ತದೆ. |
 | `about.whoHeading` | Who built this | ಇದನ್ನು ಯಾರು ನಿರ್ಮಿಸಿದರು |
 | `about.whoText` | Built by {name}, an MSc Cyber Security student at the University of Surrey, using Next.js and Claude Code, with security designed in from the start. | ಯುನಿವರ್ಸಿಟಿ ಆಫ್ ಸರ್ರೆಯಲ್ಲಿ MSc ಸೈಬರ್ ಸೆಕ್ಯುರಿಟಿ ವಿದ್ಯಾರ್ಥಿ {name} ಅವರು Next.js ಮತ್ತು Claude Code ಬಳಸಿ, ಮೊದಲಿನಿಂದಲೇ ಭದ್ರತೆಯನ್ನು ಗಮನದಲ್ಲಿಟ್ಟುಕೊಂಡು ಇದನ್ನು ನಿರ್ಮಿಸಿದ್ದಾರೆ. |
 | `about.code` | View the code on GitHub | GitHub ನಲ್ಲಿ ಕೋಡ್ ನೋಡಿ |
