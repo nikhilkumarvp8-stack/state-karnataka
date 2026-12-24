@@ -209,7 +209,7 @@ const en = {
   },
   progress: {
     badge: "Built so far",
-    intro: "The maps, party colours, MLA and MP details, PIN code search, Kannada, Compare and Insights are all here.",
+    intro: "The maps, party colours, MLA and MP details, PIN code search, Kannada, Compare, Insights and a daily game are all here.",
     heading: "Progress · {done} of {total} done",
     barLabel: "Build progress",
     done: "(done)",
@@ -224,6 +224,7 @@ const en = {
     kannada: "Kannada and English",
     compare: "Compare two constituencies",
     insights: "Insights: charts from the data",
+    game: "Daily game: Over or Under",
   },
   insights: {
     metaTitle: "Insights",

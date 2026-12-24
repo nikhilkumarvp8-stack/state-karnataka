@@ -814,6 +814,105 @@ Same rule as always: every fact comes from an official source and shows where it
 | **Vote share** | The share of all votes a candidate or party got. Not shown here either, for the same reason. |
 | **Neutral wording** | Describing facts without praising, blaming or ranking anyone. |
 
+## 24 December 2026: The daily game, a polished site and the About page
+
+### Daily seeded questions: the same 5 for everyone
+
+"Over or Under" (`/play`) asks 5 questions a day, and everyone gets the same 5. No list of past or future questions is stored anywhere:
+1. Take today's date **in India**, for example `2026-12-24`.
+2. Turn it into a number. This number is called the **seed**.
+3. Use the seed to "shuffle" the facts, and take 5 questions.
+
+It's like shuffling a pack of cards in exactly the same way every time you start from the same seed. The same date gives the same shuffle; the next date gives a new one.
+
+- **It only looks random.** This is called **pseudo-random**: it's really a recipe, so it always gives the same result. That's good for a game, but never for passwords or security codes, which must be impossible to predict.
+- **One clock for everyone.** Using India's date means the questions change at the same moment for everybody, wherever they are.
+- **Fair answers.** My first version had "No" as the answer far more often than "Yes", because most seats aren't reserved. Trying out a whole year of days showed the problem, so I balanced it.
+
+### Sharing without personal data
+
+The Share button copies only this:
+
+```text
+State Karnataka · Over or Under #2
+🟩🟩🟥🟩🟩 4/5
+https://state-karnataka.vercel.app/play
+```
+
+- There's no name, no location and no tracking code in the link.
+- It gives no answers away, so friends can still play.
+- The visitor decides where to paste it. The site never posts anything by itself.
+- If a browser blocks copying, the text appears in a box to copy by hand.
+
+### Local-only storage
+
+The site saves just **two things**, both in the visitor's own browser (`localStorage`):
+
+| What | Why |
+|---|---|
+| Language choice | To open the site in the same language next time |
+| Answers in the daily game | To show today's score and count the streak |
+
+- **They never reach a server.** I can't see them, and nobody can steal them from me, because I don't have them.
+- **The downside:** a streak doesn't follow you to another phone, and clearing the browser's data removes it. For a small game, that's a fair price for privacy.
+- **Data minimisation** is the security idea behind this: the safest data is data you never collect.
+
+### Skeleton loading
+
+A **skeleton** is a set of soft grey shapes shown while something loads: the map, election results, a new comparison or today's question.
+- **It feels quicker,** because you can see what's coming.
+- **Nothing jumps.** The shapes are about the size of the real content. A page that jumps while loading has a **layout shift**, and Lighthouse takes marks off for it.
+- **Screen readers** hear "Loading election results…" instead of being told about grey boxes.
+- **Less motion:** the gentle pulse, and the fade between pages, are off for people who ask their device for less motion.
+
+### 404 pages
+
+**404** is the code a website sends when an address doesn't exist.
+- **Say it to people and to computers.** People see a friendly page with ways back (Home, Explore). Browsers and search engines get the real 404 code. A page that says "not found" but sends "200 OK" is called a **soft 404**, and it confuses search engines.
+- **Never repeat the address that was typed.** Showing what someone typed is how some attacks (**cross-site scripting**) get into a page.
+- **One page, two languages.** `app/global-not-found.tsx` holds English and Kannada, and a tiny script shows the right one.
+
+### The About page: being open about how the site works
+
+A site about elections has to earn trust, so the About page says:
+- why it exists and its principles;
+- where every piece of data comes from, its licence and what I changed;
+- how the data is checked;
+- what happens to visitors' information;
+- who built it, and who it is **not** connected to (the disclaimer).
+
+What I learned writing it:
+- **Only claim what's true.** I checked each privacy sentence against the code. "No tracking" is true, but the hosting company (Vercel) and the map service (OpenFreeMap) still receive visitors' IP addresses, as with any website, so the page says so.
+- **Use the right words.** Election Commission results are **public**, but that isn't the same as **openly licensed**, so I stopped calling them "open data".
+- **Let the data fill in the facts.** The number of by-elections and the "last checked" month come from the data files, so they can't go out of date by accident.
+
+### A separate contact email
+
+Error reports go to **statekarnataka.contact@gmail.com**, not my personal address. An address on a public page gets collected by spammers, so a separate one:
+- keeps my personal address off the website;
+- keeps site messages in one place;
+- can be changed or closed without affecting my own email.
+
+**To keep it safe:** use a different password from my other accounts, turn on **two-step verification**, and be careful with links and attachments, because anyone can write to it. The address is set in one place, `lib/site.ts`.
+
+### A bug worth remembering
+
+Some names on the homepage map, like ಕೋಲಾರ and ಮೈಸೂರು, had broken letters. The small font packed inside the picture was missing two vowel marks. The names are now drawn as shapes from the complete font, and `npm run map:build` stops with an error if a letter is ever missing. **Lesson:** look closely at the real result, especially in scripts like Kannada, where letters join together.
+
+### New words
+
+| Word | Meaning |
+|---|---|
+| **Seed** | The starting number that decides how a "shuffle" comes out. |
+| **Pseudo-random** | Looks random, but the same seed always gives the same result. |
+| **Data minimisation** | Collecting as little information about people as possible. |
+| **Skeleton** | Grey placeholder shapes shown while content loads. |
+| **Layout shift** | Content jumping around while a page loads. |
+| **404** | The code for "this address doesn't exist". |
+| **Soft 404** | A "not found" page that wrongly sends the code for "all fine". |
+| **Cross-site scripting (XSS)** | An attack that sneaks someone's code into a page others visit. |
+| **Disclaimer** | A short statement of what something is not, or who it isn't connected to. |
+
 ## What each tool is for
 
 | Tool | What it does, in simple words |
@@ -865,6 +964,10 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `proxy.ts` → gives unknown constituency and comparison links a real "404 Not Found".
 - `app/[lang]/compare/` → the **Compare** pages; `components/CompareTable.tsx` draws the side-by-side table.
 - `app/[lang]/insights/page.tsx` → the **Insights** page; `components/InsightsCharts.tsx` draws the charts and `lib/insights.ts` counts every number.
+- `app/[lang]/play/page.tsx` → the **daily game**; `lib/game.ts` picks the questions from the date and `components/OverUnderGame.tsx` runs the game.
+- `app/global-not-found.tsx` → the **"Page not found"** page for any unknown address, in both languages.
+- `components/Skeleton.tsx` → the grey **loading placeholders**.
+- `lib/site.ts` → the GitHub link and the public contact email.
 - `public/data/` → the **map data**: districts, 224 assembly and 28 Lok Sabha constituencies, plus `README.md` with sources, licences and every change.
 - `scripts/check-data.mjs` → the data check (`npm run check:data`).
 - `components/ConstituencyMap.tsx` → the **interactive map** on the Explore page: layers, hover, click, zoom-to-fit, Reset view.
@@ -876,7 +979,7 @@ Careful: anything I push goes live for everyone, so I check my site on `http://l
 - `app/[lang]/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
 - `lib/constituencies.json` + `lib/constituencies.ts` → the list of 224 slugs and the helpers that look them up.
 - `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
-- `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the homepage map has a small Noto Sans Kannada font packed inside, see `scripts/assets/README.md`).
+- `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the Kannada names on the homepage map are drawn as shapes, see `scripts/assets/README.md`).
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
 

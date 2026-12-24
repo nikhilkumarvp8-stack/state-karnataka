@@ -14,6 +14,7 @@ const progress = [
   { key: "kannada", done: true },
   { key: "compare", done: true },
   { key: "insights", done: true },
+  { key: "game", done: true },
 ] as const;
 
 const CheckIcon = () => (
