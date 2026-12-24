@@ -105,3 +105,72 @@ body {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Page changes: the old page fades out quickly, the new one fades in with a
+   small upward move. See app/[lang]/template.tsx. */
+::view-transition {
+  pointer-events: none; /* links keep working during the fade */
+}
+::view-transition-old(.page) {
+  animation: page-fade 120ms ease-in both reverse;
+}
+::view-transition-new(.page) {
+  animation:
+    page-fade 200ms ease-out 80ms both,
+    page-rise 260ms ease-out 80ms both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+/* The header stays exactly where it is */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Switching language loads a new page in the browser; this makes that fade too */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Loading placeholders: soft grey shapes that gently pulse (components/Skeleton.tsx) */
+.skeleton {
+  background: rgb(28 25 23 / 0.08);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* The "Page not found" page is one page for every unknown address, holding both
+   languages. A tiny script picks the right one; without JavaScript both show. */
+html[data-only="en"] [data-lang="kn"],
+html[data-only="kn"] [data-lang="en"] {
+  display: none;
+}

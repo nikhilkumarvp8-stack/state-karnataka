@@ -762,9 +762,20 @@ export default function ConstituencyMap() {
 
       {mapRequested && status !== "ready" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
+          {/* A pulsing outline of Karnataka holds the place until the real map is drawn */}
+          {status === "loading" && (
+            // eslint-disable-next-line @next/next/no-img-element -- a small SVG picture
+            <img
+              src="/images/karnataka-districts.svg"
+              alt=""
+              width={1000}
+              height={1568}
+              className="absolute inset-0 m-auto h-[85%] w-auto max-w-[90%] animate-pulse opacity-20 grayscale motion-reduce:animate-none"
+            />
+          )}
           <p
             role="status"
-            className="rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-ink/70 shadow-sm"
+            className="relative rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-ink/70 shadow-sm"
           >
             {status === "loading"
               ? t.map.loading

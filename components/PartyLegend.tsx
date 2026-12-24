@@ -3,6 +3,7 @@
 import { partyColour } from "@/lib/party-colours";
 import { format } from "@/lib/i18n/format";
 import { useI18n } from "./I18nProvider";
+import { Bone } from "./Skeleton";
 import type { LegendEntry } from "./SeatResults";
 
 type Props = {
@@ -71,7 +72,12 @@ export default function PartyLegend({ legend, seatWord, coloursOn, onToggle }: P
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-ink/70">{t.legend.loading}</p>
+        <div role="status" className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+          <span className="sr-only">{t.legend.loading}</span>
+          {["w-16", "w-14", "w-16", "w-12", "w-52", "w-48"].map((width, i) => (
+            <Bone key={i} className={`h-5 ${width}`} />
+          ))}
+        </div>
       )}
 
       <p className="mt-2 text-xs text-ink/70">

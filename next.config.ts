@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     ];
   },
   partialPrefetching: true,
+  // app/global-not-found.tsx: one friendly page for every unknown address
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

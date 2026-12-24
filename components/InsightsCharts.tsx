@@ -110,11 +110,10 @@ function TableVersion({ words, caption, children }: { words: Words; caption: str
 // The labels used inside squares and bars, spelled out
 function PartyKey({ words, parties }: { words: Words; parties: string[] }) {
   return (
-    <div className="mt-3 text-xs text-ink/75">
-      <span className="font-semibold">{words.t.insights.keyHeading}:</span>{" "}
-      {parties.map((party, i) => (
-        <span key={party} className="inline-flex items-center gap-1 whitespace-nowrap">
-          {i > 0 && <span aria-hidden="true" className="px-1">·</span>}
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/75">
+      <span className="font-semibold">{words.t.insights.keyHeading}:</span>
+      {parties.map((party) => (
+        <span key={party} className="inline-flex items-center gap-1">
           <Swatch party={party} />
           {partyLabel(party)} = <PartyName party={party} locale={words.locale} />
         </span>

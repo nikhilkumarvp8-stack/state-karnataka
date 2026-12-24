@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import OverUnderGame from "@/components/OverUnderGame";
+import { QuestionSkeleton } from "@/components/Skeleton";
 import { questionsFor, todayInIndia } from "@/lib/game";
 import { buildGamePool } from "@/lib/game-pool";
 import { localePath } from "@/lib/i18n/config";
@@ -36,8 +37,8 @@ export default async function PlayPage() {
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{t.game.heading}</h1>
       <p className="mt-2 text-base font-semibold sm:text-lg">{t.game.subheading}</p>
 
-      {/* About the height of a question card, so nothing below jumps when it arrives */}
-      <Suspense fallback={<div className="mt-6 min-h-[22rem]" />}>
+      {/* A placeholder the size of a question card, so nothing below jumps when it arrives */}
+      <Suspense fallback={<QuestionSkeleton label={t.common.loading} />}>
         <TodaysGame />
       </Suspense>
 

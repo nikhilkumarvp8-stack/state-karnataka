@@ -40,7 +40,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/compare/[a
   };
 }
 
-// Waiting for the address here is on purpose: unknown links get ../../not-found.tsx
+// While a new pair is being made, ./loading.tsx shows a placeholder. Unknown
+// links get ../../not-found.tsx (and a real 404 status, from proxy.ts).
+// "instant = false": the header needs to know the address, so the first piece of
+// a brand-new pair's page waits for it, on purpose.
 export const instant = false;
 
 export default async function ComparePairPage({ params }: PageProps<"/[lang]/compare/[a]/[b]">) {

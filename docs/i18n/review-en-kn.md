@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-374 pieces of text.
+385 pieces of text.
 
 ## nav
 
@@ -89,6 +89,12 @@ How to read it:
 | `why.repsText` | See your MLA and MP, their party, and how close the election was. | ನಿಮ್ಮ ಶಾಸಕರು ಮತ್ತು ಸಂಸದರು, ಅವರ ಪಕ್ಷ ಮತ್ತು ಚುನಾವಣೆಯಲ್ಲಿ ಗೆಲುವಿನ ಅಂತರ ಎಷ್ಟಿತ್ತು ಎಂಬುದನ್ನು ನೋಡಿ. |
 | `why.factsTitle` | Trust the facts | ನಂಬಲರ್ಹ ಮಾಹಿತಿ |
 | `why.factsText` | Official Election Commission data, with the source and date on every result. No opinions, no party bias. | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗದ ಅಧಿಕೃತ ದತ್ತಾಂಶ, ಪ್ರತಿ ಫಲಿತಾಂಶದೊಂದಿಗೆ ಮೂಲ ಮತ್ತು ದಿನಾಂಕ. ಅಭಿಪ್ರಾಯಗಳಿಲ್ಲ, ಯಾವುದೇ ಪಕ್ಷಪಾತವಿಲ್ಲ. |
+| `why.statsLabel` | The site in numbers | ಸಂಖ್ಯೆಗಳಲ್ಲಿ ಈ ತಾಣ |
+| `why.statAssembly` | assembly constituencies | ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+| `why.statLokSabha` | Lok Sabha seats | ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು |
+| `why.statDistricts` | districts | ಜಿಲ್ಲೆಗಳು |
+| `why.statSource` | Election Commission of India: the source of every result | ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ: ಪ್ರತಿ ಫಲಿತಾಂಶದ ಮೂಲ |
+| `why.gameText` | 5 quick questions about Karnataka's constituencies. The same 5 for everyone, new every day. | ಕರ್ನಾಟಕದ ಕ್ಷೇತ್ರಗಳ ಕುರಿತು 5 ಪುಟ್ಟ ಪ್ರಶ್ನೆಗಳು. ಎಲ್ಲರಿಗೂ ಅದೇ 5, ಪ್ರತಿ ದಿನ ಹೊಸವು. |
 
 ## explore
 
@@ -152,7 +158,7 @@ How to read it:
 | ID | English | ಕನ್ನಡ |
 | --- | --- | --- |
 | `search.label` | Find a constituency | ಕ್ಷೇತ್ರ ಹುಡುಕಿ |
-| `search.placeholder` | Name, number, district or PIN code, e.g. Ron, 162, 560001 | ಹೆಸರು, ಸಂಖ್ಯೆ, ಜಿಲ್ಲೆ ಅಥವಾ ಪಿನ್ ಕೋಡ್, ಉದಾ. Ron, 162, ಮೈಸೂರು, 560001 |
+| `search.placeholder` | Name, district or PIN code | ಹೆಸರು, ಜಿಲ್ಲೆ ಅಥವಾ ಪಿನ್ ಕೋಡ್ |
 | `search.hint` | Type a constituency name, number or district, or a 6-digit PIN code. Or press the down arrow to browse all 224 constituencies. Press Enter to open one. | ಕ್ಷೇತ್ರದ ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ, ಅಥವಾ 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ. ಅಥವಾ ಎಲ್ಲಾ 224 ಕ್ಷೇತ್ರಗಳನ್ನು ನೋಡಲು ಕೆಳಗಿನ ಬಾಣದ ಕೀ ಒತ್ತಿ. ಒಂದನ್ನು ತೆರೆಯಲು Enter ಒತ್ತಿ. |
 | `search.listLabel` | Matching constituencies | ಹೊಂದುವ ಕ್ಷೇತ್ರಗಳು |
 | `search.currentlyOpen` | (currently open) | (ಈಗ ತೆರೆದಿದೆ) |
@@ -191,6 +197,7 @@ How to read it:
 | ID | English | ಕನ್ನಡ |
 | --- | --- | --- |
 | `common.newTab` | (opens in a new tab) | (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ) |
+| `common.loading` | Loading… | ಲೋಡ್ ಆಗುತ್ತಿದೆ… |
 
 ## panel
 
@@ -388,7 +395,7 @@ How to read it:
 | `compare.firstLabel` | First constituency | ಮೊದಲ ಕ್ಷೇತ್ರ |
 | `compare.secondLabel` | Second constituency | ಎರಡನೇ ಕ್ಷೇತ್ರ |
 | `compare.pickerHint` | Type a name, number or district, then use the arrow keys and Enter to choose. | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ ಟೈಪ್ ಮಾಡಿ, ನಂತರ ಬಾಣದ ಕೀಗಳು ಮತ್ತು Enter ಬಳಸಿ ಆರಿಸಿ. |
-| `compare.pickerPlaceholder` | Name, number or district, e.g. Sira, 67 | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಜಿಲ್ಲೆ, ಉದಾ. ಶಿರಾ, 67 |
+| `compare.pickerPlaceholder` | Name or district | ಹೆಸರು ಅಥವಾ ಜಿಲ್ಲೆ |
 | `compare.chosen` | Chosen: {name} ({number}) | ಆರಿಸಿದ್ದು: {name} ({number}) |
 | `compare.notChosen` | Not chosen yet | ಇನ್ನೂ ಆರಿಸಿಲ್ಲ |
 | `compare.sameTwice` | {name} is already chosen. Please pick a different constituency. | {name} ಈಗಾಗಲೇ ಆರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಬೇರೆ ಕ್ಷೇತ್ರವನ್ನು ಆರಿಸಿ. |
@@ -422,6 +429,10 @@ How to read it:
 
 | ID | English | ಕನ್ನಡ |
 | --- | --- | --- |
+| `notFound.pageHeading` | Page not found | ಪುಟ ಸಿಗಲಿಲ್ಲ |
+| `notFound.pageText` | This address doesn’t match any page here. It may have a typo, or the page may have moved. | ಈ ವಿಳಾಸ ಇಲ್ಲಿನ ಯಾವುದೇ ಪುಟಕ್ಕೆ ಹೊಂದುತ್ತಿಲ್ಲ. ಅದರಲ್ಲಿ ಅಕ್ಷರ ತಪ್ಪು ಇರಬಹುದು, ಅಥವಾ ಪುಟ ಬೇರೆಡೆಗೆ ಹೋಗಿರಬಹುದು. |
+| `notFound.pageHome` | Go to Home | ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ |
+| `notFound.pageExplore` | Explore the map | ನಕ್ಷೆ ನೋಡಿ |
 | `notFound.acHeading` | Constituency not found | ಕ್ಷೇತ್ರ ಸಿಗಲಿಲ್ಲ |
 | `notFound.acText` | That link doesn’t match any of Karnataka’s 224 assembly constituencies. It may have a typo, or the link may be out of date. You can pick a constituency on the map below. | ಈ ಲಿಂಕ್ ಕರ್ನಾಟಕದ 224 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ಹೊಂದುತ್ತಿಲ್ಲ. ಅದರಲ್ಲಿ ಅಕ್ಷರ ತಪ್ಪು ಇರಬಹುದು, ಅಥವಾ ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು. ಕೆಳಗಿನ ನಕ್ಷೆಯಲ್ಲಿ ಕ್ಷೇತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು. |
 | `notFound.acBack` | Back to the full map | ಪೂರ್ಣ ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ |

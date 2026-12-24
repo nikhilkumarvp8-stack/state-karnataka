@@ -59,7 +59,7 @@ export default function MapViewSwitch({ view, onChange }: Props) {
                 checked ? "bg-ink text-white" : "text-ink/75 hover:bg-cream hover:text-ink"
               }`}
             >
-              {t.view[o.label]} <span className={checked ? "font-medium text-white/80" : "font-medium text-ink/60"}>({t.view[o.count]})</span>
+              {t.view[o.label]} <span className={`inline-block whitespace-nowrap font-medium ${checked ? "text-white/80" : "text-ink/60"}`}>({t.view[o.count]})</span>
             </button>
           );
         })}

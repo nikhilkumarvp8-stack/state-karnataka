@@ -7,13 +7,14 @@ export default async function Home() {
   const { locale, t } = await getDictionary();
   return (
     <>
-      <section className="relative flex items-center overflow-hidden lg:min-h-[min(680px,calc(100svh-4rem))]">
+      <section className="relative flex items-center overflow-hidden lg:min-h-[min(760px,calc(100svh-4.25rem))]">
         {/* The map. Phones and tablets: faded behind the text.
-            Desktop (lg and up): full colour on the right half. On desktop the hero is
-            never taller than the screen below the header (100svh - 4rem), and the map
-            takes 86% of it, so the whole of Karnataka, Chamarajanagar included, is
+            Desktop (lg and up): full colour on the right half. There, the map's box is
+            never taller than the screen below the header (100svh - 4.25rem), even when
+            the text makes this section taller than a short window, and the map takes
+            88% of the box. So the whole of Karnataka, Chamarajanagar included, is
             visible with space above and below. */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.15] lg:left-1/2 lg:justify-end lg:pr-6 lg:opacity-100">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.15] lg:bottom-auto lg:left-1/2 lg:h-[min(100%,calc(100svh-4.25rem))] lg:justify-end lg:pr-[max(1.5rem,calc((100vw-72rem)/2))] lg:opacity-100">
           <div
             aria-hidden="true"
             className="absolute right-0 top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(255_205_0/0.28),transparent)] lg:block"
@@ -21,17 +22,20 @@ export default async function Home() {
           {/* An image file (made by `npm run map:build`) instead of drawing the map in
               the page: the browser downloads it once, caches it, and draws it without
               holding up the page. The Kannada names use Noto Sans Kannada, packed
-              inside the image. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- an SVG needs no image optimisation */}
-          <img
-            src="/images/karnataka-map-labelled.svg"
-            alt={t.home.mapAlt}
-            width={1000}
-            height={1568}
-            fetchPriority="high"
-            decoding="async"
-            className="relative h-[92%] w-auto max-w-full lg:h-[86%]"
-          />
+              inside the image. Phones and tablets get the picture without names:
+              behind the text they'd only be clutter. */}
+          <picture className="contents">
+            <source media="(max-width: 1023px)" srcSet="/images/karnataka-districts.svg" />
+            <img
+              src="/images/karnataka-map-labelled.svg"
+              alt={t.home.mapAlt}
+              width={1000}
+              height={1568}
+              fetchPriority="high"
+              decoding="async"
+              className="relative h-[92%] w-auto max-w-full lg:h-[88%]"
+            />
+          </picture>
         </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-16">
@@ -69,7 +73,7 @@ export default async function Home() {
             {/* The daily game: a quieter second button */}
             <Link
               href={localePath(locale, "/play")}
-              className="ml-0 mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink/20 bg-white/80 px-6 py-3 text-lg font-semibold transition-colors hover:bg-brand-gold/30 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:ml-3"
+              className="ml-0 mt-4 inline-flex items-center gap-2 rounded-full border-2 border-ink/20 bg-white/80 px-5 py-3 font-semibold sm:px-6 sm:text-lg transition-colors hover:bg-brand-gold/30 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:ml-3"
             >
               <span aria-hidden="true">▲▼</span> {t.game.homeCta}
             </Link>

@@ -6,6 +6,7 @@ import { NEUTRAL_COLOUR, partyColour } from "@/lib/party-colours";
 import { format, rich } from "@/lib/i18n/format";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import { useI18n } from "./I18nProvider";
+import { ResultSkeleton } from "./Skeleton";
 
 // One elected representative, as written by scripts/build-panel-results.mjs
 type Result = {
@@ -173,9 +174,7 @@ export default function SeatResults({ acNo, acName, pcNo, pcName, pcNameShown, c
   }
   if (!data) {
     return (
-      <p aria-live="polite" className="mt-3 animate-pulse rounded-xl bg-ink/[0.04] p-4 text-sm text-ink/70 motion-reduce:animate-none sm:mt-5">
-        {t.results.loading}
-      </p>
+      <ResultSkeleton label={t.results.loading} cards={acNo !== undefined ? 2 : 1} />
     );
   }
 

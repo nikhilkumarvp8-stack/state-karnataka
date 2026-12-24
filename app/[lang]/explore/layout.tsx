@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import ConstituencyMap from "@/components/ConstituencyMap";
+import { MapSkeleton } from "@/components/Skeleton";
 import Link from "next/link";
 import { localePath } from "@/lib/i18n/config";
 import { rich } from "@/lib/i18n/format";
@@ -27,7 +28,7 @@ export default async function ExploreLayout({ children }: LayoutProps<"/[lang]/e
 
       {/* 2. The interactive map: full width, most of the screen height */}
       <div className="order-3">
-        <Suspense fallback={<div className="h-[75vh] min-h-[420px] w-full bg-[#f2efe9]" />}>
+        <Suspense fallback={<MapSkeleton label={t.map.loading} />}>
           <ConstituencyMap />
         </Suspense>
       </div>

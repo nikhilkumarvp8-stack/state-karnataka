@@ -65,6 +65,12 @@ const en = {
     repsText: "See your MLA and MP, their party, and how close the election was.",
     factsTitle: "Trust the facts",
     factsText: "Official Election Commission data, with the source and date on every result. No opinions, no party bias.",
+    statsLabel: "The site in numbers",
+    statAssembly: "assembly constituencies",
+    statLokSabha: "Lok Sabha seats",
+    statDistricts: "districts",
+    statSource: "Election Commission of India: the source of every result",
+    gameText: "5 quick questions about Karnataka's constituencies. The same 5 for everyone, new every day.",
   },
   explore: {
     heading: "Explore",
@@ -115,7 +121,7 @@ const en = {
   },
   search: {
     label: "Find a constituency",
-    placeholder: "Name, number, district or PIN code, e.g. Ron, 162, 560001",
+    placeholder: "Name, district or PIN code",
     hint: "Type a constituency name, number or district, or a 6-digit PIN code. Or press the down arrow to browse all 224 constituencies. Press Enter to open one.",
     listLabel: "Matching constituencies",
     currentlyOpen: "(currently open)",
@@ -150,7 +156,7 @@ const en = {
     credit:
       "PIN data: {source} on data.gov.in (updated {date}), under the {licence}. Searches stay in your browser and aren't saved.",
   },
-  common: { newTab: "(opens in a new tab)" },
+  common: { newTab: "(opens in a new tab)", loading: "Loading…" },
   panel: {
     acEyebrow: "Assembly constituency {number}",
     pcEyebrow: "Lok Sabha constituency {number}",
@@ -340,7 +346,7 @@ const en = {
     firstLabel: "First constituency",
     secondLabel: "Second constituency",
     pickerHint: "Type a name, number or district, then use the arrow keys and Enter to choose.",
-    pickerPlaceholder: "Name, number or district, e.g. Sira, 67",
+    pickerPlaceholder: "Name or district",
     chosen: "Chosen: {name} ({number})",
     notChosen: "Not chosen yet",
     sameTwice: "{name} is already chosen. Please pick a different constituency.",
@@ -373,6 +379,10 @@ const en = {
     loading: "Loading the comparison…",
   },
   notFound: {
+    pageHeading: "Page not found",
+    pageText: "This address doesn’t match any page here. It may have a typo, or the page may have moved.",
+    pageHome: "Go to Home",
+    pageExplore: "Explore the map",
     acHeading: "Constituency not found",
     acText:
       "That link doesn’t match any of Karnataka’s 224 assembly constituencies. It may have a typo, or the link may be out of date. You can pick a constituency on the map below.",
