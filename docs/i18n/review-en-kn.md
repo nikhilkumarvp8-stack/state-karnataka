@@ -1,7 +1,7 @@
 # English and Kannada, side by side
 
 Every piece of text on the site, in both languages. Made by `npm run i18n:review`
-from `lib/i18n/dictionaries/en.ts` and `kn.ts`, so it always matches the site.
+from the word lists in `lib/i18n/dictionaries`, so it always matches the site.
 
 How to read it:
 
@@ -13,7 +13,7 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-408 pieces of text.
+489 pieces of text.
 
 ## nav
 
@@ -48,6 +48,7 @@ How to read it:
 | `footer.dataFrom` | , data from | , ದತ್ತಾಂಶ: |
 | `footer.pincodes` | PIN codes: | ಪಿನ್ ಕೋಡ್‌ಗಳು: |
 | `footer.allSources` | All data sources and licences | ಎಲ್ಲಾ ದತ್ತಾಂಶ ಮೂಲಗಳು ಮತ್ತು ಪರವಾನಗಿಗಳು |
+| `footer.security` | Security & Data | ಭದ್ರತೆ ಮತ್ತು ದತ್ತಾಂಶ |
 
 ## meta
 
@@ -516,6 +517,7 @@ How to read it:
 | `about.privacyPoints.searches` | **Searches stay with you.** Names and PIN codes you type are looked up inside your browser and never sent to us. | **ಹುಡುಕಾಟಗಳು ನಿಮ್ಮಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.** ನೀವು ಟೈಪ್ ಮಾಡುವ ಹೆಸರು ಮತ್ತು ಪಿನ್ ಕೋಡ್‌ಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಹುಡುಕಲಾಗುತ್ತದೆ; ನಮಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ. |
 | `about.privacyPoints.stored` | **Two things are saved, only in your browser:** your language choice, and your answers in the daily game (for your score and streak). Clearing this site's data in your browser removes both. | **ಎರಡು ವಿಷಯಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ:** ನಿಮ್ಮ ಭಾಷೆಯ ಆಯ್ಕೆ, ಮತ್ತು ದಿನದ ಆಟದ ನಿಮ್ಮ ಉತ್ತರಗಳು (ಅಂಕ ಮತ್ತು ಸತತ ಆಟದ ದಿನಗಳಿಗಾಗಿ). ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ತಾಣದ ದತ್ತಾಂಶವನ್ನು ಅಳಿಸಿದರೆ ಎರಡೂ ಹೋಗುತ್ತವೆ. |
 | `about.privacyPoints.services` | **What other services can see:** like any website, our hosting company, Vercel, receives your IP address and the page you ask for in order to send it to you. The interactive map loads its background from OpenFreeMap in the same way. | **ಬೇರೆ ಸೇವೆಗಳಿಗೆ ಏನು ಕಾಣಿಸುತ್ತದೆ:** ಯಾವುದೇ ವೆಬ್‌ಸೈಟ್‌ನಂತೆ, ಪುಟವನ್ನು ನಿಮಗೆ ಕಳುಹಿಸಲು ನಮ್ಮ ಹೋಸ್ಟಿಂಗ್ ಕಂಪನಿ Vercel ಗೆ ನಿಮ್ಮ IP ವಿಳಾಸ ಮತ್ತು ನೀವು ಕೇಳಿದ ಪುಟ ತಿಳಿಯುತ್ತದೆ. ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಯ ಹಿನ್ನೆಲೆ ಅದೇ ರೀತಿ OpenFreeMap ನಿಂದ ಲೋಡ್ ಆಗುತ್ತದೆ. |
+| `about.privacyMore` | Our {link} page explains how we protect the data and the site. | ದತ್ತಾಂಶ ಮತ್ತು ತಾಣವನ್ನು ಹೇಗೆ ರಕ್ಷಿಸುತ್ತೇವೆ ಎಂಬುದನ್ನು ನಮ್ಮ {link} ಪುಟ ವಿವರಿಸುತ್ತದೆ. |
 | `about.reportHeading` | Report an error | ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ |
 | `about.reportText` | Found a wrong name, number or translation? Please tell us which constituency or page it is on, what it should say and, if you can, a link to an official source. | ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಅನುವಾದ ತಪ್ಪಾಗಿದೆಯೇ? ಅದು ಯಾವ ಕ್ಷೇತ್ರ ಅಥವಾ ಪುಟದಲ್ಲಿದೆ, ಸರಿಯಾದದ್ದು ಏನು ಎಂದು ತಿಳಿಸಿ. ಸಾಧ್ಯವಾದರೆ ಅಧಿಕೃತ ಮೂಲದ ಲಿಂಕ್ ಕೂಡ ಕಳುಹಿಸಿ. |
 | `about.reportEmail` | Send an email | ಇಮೇಲ್ ಕಳುಹಿಸಿ |
@@ -527,3 +529,87 @@ How to read it:
 | `about.code` | View the code on GitHub | GitHub ನಲ್ಲಿ ಕೋಡ್ ನೋಡಿ |
 | `about.disclaimerHeading` | Disclaimer | ಹಕ್ಕು ನಿರಾಕರಣೆ |
 | `about.disclaimerText` | An independent, non-partisan learning project. Not affiliated with the Election Commission of India, any political party, or State (state.com). | ಇದು ಸ್ವತಂತ್ರ, ಪಕ್ಷಾತೀತ ಕಲಿಕಾ ಯೋಜನೆ. ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ, ಯಾವುದೇ ರಾಜಕೀಯ ಪಕ್ಷ ಅಥವಾ State (state.com) ಜೊತೆ ಇದಕ್ಕೆ ಯಾವುದೇ ಸಂಬಂಧವಿಲ್ಲ. |
+
+## security
+
+| ID | English | ಕನ್ನಡ |
+| --- | --- | --- |
+| `security.metaTitle` | Security & Data | ಭದ್ರತೆ ಮತ್ತು ದತ್ತಾಂಶ |
+| `security.metaDescription` | What State Karnataka protects, the main threats, the controls used against them, the risks that remain, and how to report a security problem. | State Karnataka ಏನನ್ನು ರಕ್ಷಿಸುತ್ತದೆ, ಮುಖ್ಯ ಅಪಾಯಗಳು, ಅವುಗಳ ವಿರುದ್ಧದ ಕ್ರಮಗಳು, ಉಳಿದಿರುವ ಅಪಾಯಗಳು ಮತ್ತು ಭದ್ರತಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡುವ ಬಗೆ. |
+| `security.heading` | Security & Data | ಭದ್ರತೆ ಮತ್ತು ದತ್ತಾಂಶ |
+| `security.intro` | This site tells you who represents you, so you need to be able to trust it. This page explains in plain language what we protect, what could go wrong, what we do about it, and what we can't promise. | ನಿಮ್ಮನ್ನು ಯಾರು ಪ್ರತಿನಿಧಿಸುತ್ತಾರೆ ಎಂದು ಈ ತಾಣ ತಿಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಇದನ್ನು ನಂಬುವಂತಿರಬೇಕು. ನಾವು ಏನನ್ನು ರಕ್ಷಿಸುತ್ತೇವೆ, ಏನು ತಪ್ಪಾಗಬಹುದು, ಅದಕ್ಕೆ ಏನು ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಯಾವುದರ ಭರವಸೆ ನೀಡಲಾಗದು ಎಂಬುದನ್ನು ಈ ಪುಟ ಸರಳವಾಗಿ ವಿವರಿಸುತ್ತದೆ. |
+| `security.reviewed` | The facts on this page were last checked on {day} {month} {year}. | ಈ ಪುಟದ ಮಾಹಿತಿಯನ್ನು ಕೊನೆಯ ಬಾರಿ ಪರಿಶೀಲಿಸಿದ್ದು: {day} {month} {year}. |
+| `security.protectHeading` | What we protect | ನಾವು ಏನನ್ನು ರಕ್ಷಿಸುತ್ತೇವೆ |
+| `security.protect.data.title` | Accurate election data | ನಿಖರವಾದ ಚುನಾವಣಾ ದತ್ತಾಂಶ |
+| `security.protect.data.text` | Names, parties, votes and margins should match what the Election Commission of India (ECI) published. | ಹೆಸರುಗಳು, ಪಕ್ಷಗಳು, ಮತಗಳು ಮತ್ತು ಅಂತರಗಳು ಭಾರತ ಚುನಾವಣಾ ಆಯೋಗ (ECI) ಪ್ರಕಟಿಸಿದ್ದಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗಬೇಕು. |
+| `security.protect.privacy.title` | Your privacy | ನಿಮ್ಮ ಗೌಪ್ಯತೆ |
+| `security.protect.privacy.text` | Looking up your MLA or MP should not mean giving away anything about yourself. | ನಿಮ್ಮ ಶಾಸಕರು ಅಥವಾ ಸಂಸದರನ್ನು ಹುಡುಕಲು ನಿಮ್ಮ ಬಗ್ಗೆ ಯಾವ ಮಾಹಿತಿಯನ್ನೂ ಕೊಡಬೇಕಾಗಬಾರದು. |
+| `security.protect.trust.title` | A site that works and can be trusted | ಕೆಲಸ ಮಾಡುವ, ನಂಬಬಹುದಾದ ತಾಣ |
+| `security.protect.trust.text` | The site should be there when you need it, and show only what we put there. | ನಿಮಗೆ ಬೇಕಾದಾಗ ತಾಣ ಲಭ್ಯವಿರಬೇಕು, ಮತ್ತು ನಾವು ಹಾಕಿದ್ದನ್ನು ಮಾತ್ರ ತೋರಿಸಬೇಕು. |
+| `security.threatsHeading` | What could go wrong | ಏನು ತಪ್ಪಾಗಬಹುದು |
+| `security.threatsIntro` | Security people call this a threat model: a list of what might go wrong, and what is done about each one. These are the main threats to a site like this. | ಭದ್ರತಾ ತಜ್ಞರು ಇದನ್ನು “threat model” ಎನ್ನುತ್ತಾರೆ: ಏನು ತಪ್ಪಾಗಬಹುದು ಮತ್ತು ಪ್ರತಿಯೊಂದಕ್ಕೂ ಏನು ಮಾಡಲಾಗಿದೆ ಎಂಬುದರ ಪಟ್ಟಿ. ಇಂತಹ ತಾಣಕ್ಕೆ ಇರುವ ಮುಖ್ಯ ಅಪಾಯಗಳು ಇವು. |
+| `security.couldHappen` | What could happen: | ಏನಾಗಬಹುದು: |
+| `security.whatWeDo` | What we do: | ನಾವು ಏನು ಮಾಡುತ್ತೇವೆ: |
+| `security.threats.tampering.title` | Someone tampers with the data | ಯಾರಾದರೂ ದತ್ತಾಂಶವನ್ನು ತಿದ್ದುವುದು |
+| `security.threats.tampering.risk` | Someone changes a name, a party or a margin. | ಯಾರಾದರೂ ಹೆಸರು, ಪಕ್ಷ ಅಥವಾ ಅಂತರವನ್ನು ಬದಲಾಯಿಸಬಹುದು. |
+| `security.threats.tampering.controls.1` | Visitors can't change anything: the site has no login, no admin page and no database. | ಭೇಟಿ ನೀಡುವವರು ಏನನ್ನೂ ಬದಲಾಯಿಸಲು ಆಗುವುದಿಲ್ಲ: ತಾಣದಲ್ಲಿ ಲಾಗಿನ್, ನಿರ್ವಾಹಕ ಪುಟ ಅಥವಾ ಡೇಟಾಬೇಸ್ ಇಲ್ಲ. |
+| `security.threats.tampering.controls.2` | Every change to the data is recorded in a public history on GitHub. | ದತ್ತಾಂಶದ ಪ್ರತಿಯೊಂದು ಬದಲಾವಣೆಯೂ GitHub ನಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಕಾಣುವ ಇತಿಹಾಸದಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ. |
+| `security.threats.tampering.controls.3` | Automatic checks stop missing seats, missing sources and totals that don't add up. | ಕ್ಷೇತ್ರ ಅಥವಾ ಮೂಲ ಬಿಟ್ಟುಹೋಗಿದ್ದರೆ, ಅಥವಾ ಒಟ್ಟು ಸರಿಹೊಂದದಿದ್ದರೆ, ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆಗಳು ಅದನ್ನು ತಡೆಯುತ್ತವೆ. |
+| `security.threats.tampering.controls.4` | Every result links to its source, so anyone can compare the two. | ಪ್ರತಿ ಫಲಿತಾಂಶಕ್ಕೂ ಅದರ ಮೂಲದ ಲಿಂಕ್ ಇದೆ, ಆದ್ದರಿಂದ ಯಾರು ಬೇಕಾದರೂ ಹೋಲಿಸಿ ನೋಡಬಹುದು. |
+| `security.threats.dependencies.title` | Harmful code in a package we use | ನಾವು ಬಳಸುವ ಪ್ಯಾಕೇಜ್‌ನಲ್ಲಿ ಹಾನಿಕಾರಕ ಕೋಡ್ |
+| `security.threats.dependencies.risk` | The site is built with software packages made by other people. One of them could have a security hole, or be taken over. | ಬೇರೆಯವರು ತಯಾರಿಸಿದ ಸಾಫ್ಟ್‌ವೇರ್ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಬಳಸಿ ಈ ತಾಣವನ್ನು ನಿರ್ಮಿಸಲಾಗಿದೆ. ಅವುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಭದ್ರತಾ ದೋಷ ಇರಬಹುದು, ಅಥವಾ ಅದು ಬೇರೆಯವರ ವಶವಾಗಬಹುದು. |
+| `security.threats.dependencies.controls.1` | We use few packages, and the exact version of each one is recorded. | ನಾವು ಕೆಲವೇ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಬಳಸುತ್ತೇವೆ, ಮತ್ತು ಪ್ರತಿಯೊಂದರ ನಿಖರ ಆವೃತ್ತಿಯನ್ನು ದಾಖಲಿಸಲಾಗಿದೆ. |
+| `security.threats.dependencies.controls.2` | Dependabot warns us about known security holes and suggests updates. | ತಿಳಿದಿರುವ ಭದ್ರತಾ ದೋಷಗಳ ಬಗ್ಗೆ Dependabot ಎಚ್ಚರಿಸುತ್ತದೆ ಮತ್ತು ನವೀಕರಣಗಳನ್ನು ಸೂಚಿಸುತ್ತದೆ. |
+| `security.threats.dependencies.controls.3` | Updates must pass the same checks as any other change. | ಬೇರೆ ಯಾವುದೇ ಬದಲಾವಣೆಯಂತೆ, ನವೀಕರಣಗಳೂ ಅದೇ ಪರಿಶೀಲನೆಗಳಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗಬೇಕು. |
+| `security.threats.xss.title` | Harmful scripts on our pages (XSS) | ನಮ್ಮ ಪುಟಗಳಲ್ಲಿ ಹಾನಿಕಾರಕ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು (XSS) |
+| `security.threats.xss.risk` | An attacker gets their own code to run in your browser as if it were part of this site. This is called cross-site scripting. | ದಾಳಿಕೋರರ ಕೋಡ್ ಈ ತಾಣದ ಭಾಗವೆಂಬಂತೆ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಓಡಬಹುದು. ಇದನ್ನು “cross-site scripting” ಎನ್ನುತ್ತಾರೆ. |
+| `security.threats.xss.controls.1` | What you type is only compared with our own lists. It is never treated as code. | ನೀವು ಟೈಪ್ ಮಾಡಿದ್ದನ್ನು ನಮ್ಮ ಪಟ್ಟಿಗಳೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ ಅಷ್ಟೆ. ಅದನ್ನು ಎಂದಿಗೂ ಕೋಡ್ ಎಂದು ಪರಿಗಣಿಸುವುದಿಲ್ಲ. |
+| `security.threats.xss.controls.2` | Your browser is told to refuse scripts from any other website. | ಬೇರೆ ಯಾವುದೇ ವೆಬ್‌ಸೈಟ್‌ನ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು ನಿರಾಕರಿಸುವಂತೆ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ. |
+| `security.threats.xss.controls.3` | CodeQL scans our code for this kind of mistake. | ಇಂತಹ ತಪ್ಪುಗಳಿಗಾಗಿ CodeQL ನಮ್ಮ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. |
+| `security.threats.accounts.title` | A hijacked GitHub or Vercel account | GitHub ಅಥವಾ Vercel ಖಾತೆ ಬೇರೆಯವರ ಕೈಸೇರುವುದು |
+| `security.threats.accounts.risk` | GitHub holds our code and Vercel publishes the site. Someone who got into either account could change what you see. | GitHub ನಲ್ಲಿ ನಮ್ಮ ಕೋಡ್ ಇದೆ, Vercel ತಾಣವನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ. ಇವುಗಳಲ್ಲಿ ಯಾವುದೇ ಖಾತೆಗೆ ಬೇರೆಯವರು ಪ್ರವೇಶಿಸಿದರೆ, ನಿಮಗೆ ಕಾಣುವುದನ್ನು ಬದಲಾಯಿಸಬಹುದು. |
+| `security.threats.accounts.controls.1` | Both accounts have two-factor authentication: a password alone is not enough to sign in. | ಎರಡೂ ಖಾತೆಗಳಿಗೆ ಎರಡು ಹಂತದ ದೃಢೀಕರಣವಿದೆ: ಪ್ರವೇಶಿಸಲು ಪಾಸ್‌ವರ್ಡ್ ಮಾತ್ರ ಸಾಲದು. |
+| `security.threats.accounts.controls.2` | The version of the code that goes live is protected, as explained below. | ಪ್ರಕಟವಾಗುವ ಕೋಡ್‌ನ ಆವೃತ್ತಿಗೆ ರಕ್ಷಣೆಯಿದೆ; ಅದನ್ನು ಕೆಳಗೆ ವಿವರಿಸಲಾಗಿದೆ. |
+| `security.threats.accounts.controls.3` | The code and its history are public, so a change there can be seen by anyone. | ಕೋಡ್ ಮತ್ತು ಅದರ ಇತಿಹಾಸ ಸಾರ್ವಜನಿಕವಾಗಿವೆ, ಆದ್ದರಿಂದ ಅಲ್ಲಿನ ಬದಲಾವಣೆ ಯಾರಿಗೆ ಬೇಕಾದರೂ ಕಾಣುತ್ತದೆ. |
+| `security.threats.copies.title` | Fake copies of this site | ಈ ತಾಣದ ನಕಲಿ ಪ್ರತಿಗಳು |
+| `security.threats.copies.risk` | Someone copies the site to show false results or to trick people. | ಸುಳ್ಳು ಫಲಿತಾಂಶ ತೋರಿಸಲು ಅಥವಾ ಜನರನ್ನು ವಂಚಿಸಲು ಯಾರಾದರೂ ತಾಣವನ್ನು ನಕಲು ಮಾಡಬಹುದು. |
+| `security.threats.copies.controls.1` | The only real address is {address}. Please check it before you trust a page. | ನಿಜವಾದ ವಿಳಾಸ ಒಂದೇ: {address}. ಪುಟವನ್ನು ನಂಬುವ ಮೊದಲು ದಯವಿಟ್ಟು ವಿಳಾಸವನ್ನು ನೋಡಿ. |
+| `security.threats.copies.controls.2` | This site never asks you to sign in, pay or give personal details. A copy that does is fake. | ಈ ತಾಣ ಎಂದಿಗೂ ಲಾಗಿನ್, ಹಣ ಅಥವಾ ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ಕೇಳುವುದಿಲ್ಲ. ಹಾಗೆ ಕೇಳುವ ಪ್ರತಿ ನಕಲಿ. |
+| `security.threats.copies.controls.3` | Browsers are told not to show our pages inside another website. | ನಮ್ಮ ಪುಟಗಳನ್ನು ಬೇರೆ ವೆಬ್‌ಸೈಟ್‌ನ ಒಳಗೆ ತೋರಿಸದಂತೆ ಬ್ರೌಸರ್‌ಗಳಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ. |
+| `security.threats.misinformation.title` | Wrong data that spreads | ತಪ್ಪು ದತ್ತಾಂಶ ಹರಡುವುದು |
+| `security.threats.misinformation.risk` | An honest mistake here could be shared widely as if it were true. | ಇಲ್ಲಿ ಆಗುವ ಒಂದು ಪ್ರಾಮಾಣಿಕ ತಪ್ಪು ಕೂಡ ನಿಜವೆಂಬಂತೆ ಎಲ್ಲೆಡೆ ಹರಡಬಹುದು. |
+| `security.threats.misinformation.controls.1` | Election results come only from ECI's own results pages and reports, never from memory or guesses. | ಚುನಾವಣಾ ಫಲಿತಾಂಶಗಳನ್ನು ECI ಯ ಫಲಿತಾಂಶ ಪುಟಗಳು ಮತ್ತು ವರದಿಗಳಿಂದ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ; ನೆನಪಿನಿಂದ ಅಥವಾ ಊಹೆಯಿಂದ ಅಲ್ಲ. |
+| `security.threats.misinformation.controls.2` | Every result shows its source and date. | ಪ್ರತಿ ಫಲಿತಾಂಶವೂ ಅದರ ಮೂಲ ಮತ್ತು ದಿನಾಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ. |
+| `security.threats.misinformation.controls.3` | When we don't have something, we say so. | ನಮ್ಮಲ್ಲಿ ಮಾಹಿತಿ ಇಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ಹಾಗೆಯೇ ಹೇಳುತ್ತೇವೆ. |
+| `security.threats.misinformation.controls.4` | Anyone can report an error, by email or on GitHub. | ಯಾರು ಬೇಕಾದರೂ ಇಮೇಲ್ ಅಥವಾ GitHub ಮೂಲಕ ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಬಹುದು. |
+| `security.controlsHeading` | Our security controls | ನಮ್ಮ ಭದ್ರತಾ ಕ್ರಮಗಳು |
+| `security.controls.headers` | **Security headers.** With every page we send your browser a list of things to refuse. In December 2026 securityheaders.com graded them **A**. A stricter test, Mozilla's HTTP Observatory, gave **B+**; the reason is under “Risks we accept”. | **ಭದ್ರತಾ ಹೆಡರ್‌ಗಳು.** ಏನನ್ನು ನಿರಾಕರಿಸಬೇಕು ಎಂಬ ಪಟ್ಟಿಯನ್ನು ಪ್ರತಿ ಪುಟದ ಜೊತೆ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ಗೆ ಕಳುಹಿಸುತ್ತೇವೆ. ಡಿಸೆಂಬರ್ 2026 ರಲ್ಲಿ securityheaders.com ಇವುಗಳಿಗೆ **A** ಶ್ರೇಣಿ ನೀಡಿತು. ಇನ್ನೂ ಕಟ್ಟುನಿಟ್ಟಾದ ಪರೀಕ್ಷೆಯಾದ Mozilla ದ HTTP Observatory **B+** ನೀಡಿತು; ಅದರ ಕಾರಣ “ನಾವು ಒಪ್ಪಿಕೊಂಡಿರುವ ಅಪಾಯಗಳು” ವಿಭಾಗದಲ್ಲಿದೆ. |
+| `security.controls.input` | **Only known values are accepted.** Constituency addresses are checked against our list of 224 assembly and 28 Lok Sabha seats. Anything else gets “not found”. | **ತಿಳಿದಿರುವ ಮೌಲ್ಯಗಳಿಗೆ ಮಾತ್ರ ಅವಕಾಶ.** ಕ್ಷೇತ್ರಗಳ ವಿಳಾಸಗಳನ್ನು 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳ ನಮ್ಮ ಪಟ್ಟಿಯೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ. ಬೇರೆ ಯಾವುದೇ ವಿಳಾಸಕ್ಕೆ “ಸಿಗಲಿಲ್ಲ” ಎಂದು ತೋರಿಸಲಾಗುತ್ತದೆ. |
+| `security.controls.noSecrets` | **No keys or passwords in the code.** The site doesn't need any, so there are none to steal. | **ಕೋಡ್‌ನಲ್ಲಿ ಕೀ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ.** ತಾಣಕ್ಕೆ ಅವು ಬೇಕಿಲ್ಲ, ಆದ್ದರಿಂದ ಕದಿಯಲು ಏನೂ ಇಲ್ಲ. |
+| `security.controls.secretScanning` | **Secret scanning and push protection.** GitHub looks for keys and passwords added by mistake, and blocks the kinds it recognises before they are uploaded. | **ರಹಸ್ಯ ಮಾಹಿತಿಯ ಪತ್ತೆ ಮತ್ತು ತಡೆ (secret scanning, push protection).** ತಪ್ಪಾಗಿ ಸೇರಿದ ಕೀ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು GitHub ಹುಡುಕುತ್ತದೆ, ಮತ್ತು ತಾನು ಗುರುತಿಸಬಲ್ಲವುಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಆಗುವ ಮೊದಲೇ ತಡೆಯುತ್ತದೆ. |
+| `security.controls.scanners` | **Dependabot and CodeQL.** Dependabot watches the packages we use. CodeQL scans our own code when it changes, and every week. | **Dependabot ಮತ್ತು CodeQL.** Dependabot ನಾವು ಬಳಸುವ ಪ್ಯಾಕೇಜ್‌ಗಳ ಮೇಲೆ ಕಣ್ಣಿಡುತ್ತದೆ. ನಮ್ಮ ಕೋಡ್ ಬದಲಾದಾಗ ಮತ್ತು ಪ್ರತಿ ವಾರ CodeQL ಅದನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. |
+| `security.controls.checks` | **Automatic checks before a change goes live.** The data, code style, build and types must all pass first. | **ಬದಲಾವಣೆ ಪ್ರಕಟವಾಗುವ ಮೊದಲು ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ.** ದತ್ತಾಂಶ, ಕೋಡ್ ಶೈಲಿ, ನಿರ್ಮಾಣ (build) ಮತ್ತು ಟೈಪ್‌ಗಳ (types) ಪರಿಶೀಲನೆಗಳೆಲ್ಲವೂ ಮೊದಲು ಯಶಸ್ವಿಯಾಗಬೇಕು. |
+| `security.controls.protectedMain` | **A protected main branch.** This is the version of the code that goes live. Changes to it must be proposed and pass the checks, and its history can't be deleted or rewritten. | **ರಕ್ಷಿತ ಮುಖ್ಯ ಶಾಖೆ (main branch).** ಪ್ರಕಟವಾಗುವ ಕೋಡ್‌ನ ಆವೃತ್ತಿ ಇದೇ. ಇದಕ್ಕೆ ಬದಲಾವಣೆಗಳನ್ನು ಮೊದಲು ಪ್ರಸ್ತಾಪಿಸಬೇಕು, ಅವು ಪರಿಶೀಲನೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗಬೇಕು. ಇದರ ಇತಿಹಾಸವನ್ನು ಅಳಿಸಲು ಅಥವಾ ತಿದ್ದಲು ಆಗುವುದಿಲ್ಲ. |
+| `security.controls.data` | **Data checks and source links.** All 224 assembly and 28 Lok Sabha seats must be there, and every result must link to its source. | **ದತ್ತಾಂಶ ಪರಿಶೀಲನೆ ಮತ್ತು ಮೂಲದ ಲಿಂಕ್‌ಗಳು.** ಎಲ್ಲಾ 224 ವಿಧಾನಸಭಾ ಮತ್ತು 28 ಲೋಕಸಭಾ ಕ್ಷೇತ್ರಗಳು ಇರಬೇಕು, ಮತ್ತು ಪ್ರತಿ ಫಲಿತಾಂಶಕ್ಕೂ ಅದರ ಮೂಲದ ಲಿಂಕ್ ಇರಬೇಕು. |
+| `security.controls.https` | **HTTPS everywhere.** The connection between you and the site is always encrypted. | **ಎಲ್ಲೆಡೆ HTTPS.** ನಿಮ್ಮ ಮತ್ತು ತಾಣದ ನಡುವಿನ ಸಂಪರ್ಕ ಯಾವಾಗಲೂ ಗೂಢಲಿಪಿಯಲ್ಲಿರುತ್ತದೆ (encrypted). |
+| `security.controls.twoFactor` | **Two-factor authentication** on our GitHub and Vercel accounts. | ನಮ್ಮ GitHub ಮತ್ತು Vercel ಖಾತೆಗಳಿಗೆ **ಎರಡು ಹಂತದ ದೃಢೀಕರಣ (two-factor authentication).** |
+| `security.privacyHeading` | Privacy: what we don't collect | ಗೌಪ್ಯತೆ: ನಾವು ಏನನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ |
+| `security.privacyContact` | **If you write to us,** we see your email address or GitHub name, and what you wrote. | **ನೀವು ನಮಗೆ ಬರೆದರೆ,** ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಅಥವಾ GitHub ಹೆಸರು ಮತ್ತು ನೀವು ಬರೆದದ್ದು ನಮಗೆ ಕಾಣುತ್ತದೆ. |
+| `security.risksHeading` | Risks we accept, and why | ನಾವು ಒಪ್ಪಿಕೊಂಡಿರುವ ಅಪಾಯಗಳು, ಮತ್ತು ಏಕೆ |
+| `security.risksIntro` | No site is perfectly safe. We know about these risks and have decided to live with them for now. | ಯಾವ ತಾಣವೂ ಸಂಪೂರ್ಣ ಸುರಕ್ಷಿತವಲ್ಲ. ಈ ಅಪಾಯಗಳು ನಮಗೆ ತಿಳಿದಿವೆ; ಸದ್ಯಕ್ಕೆ ಇವುಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಲು ನಿರ್ಧರಿಸಿದ್ದೇವೆ. |
+| `security.risks.inline` | **Small scripts inside our own pages are allowed.** The tool we build with, Next.js, needs them. Blocking them would mean making every page again for each visit, which is slower. We accept this because nothing a visitor types is written into those pages, and extra protection switches on once a page has loaded. | **ನಮ್ಮದೇ ಪುಟಗಳೊಳಗಿನ ಸಣ್ಣ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳಿಗೆ ಅವಕಾಶವಿದೆ.** ನಾವು ಬಳಸುವ Next.js ಗೆ ಅವು ಬೇಕು. ಅವುಗಳನ್ನು ತಡೆಯಲು ಪ್ರತಿ ಭೇಟಿಗೂ ಪುಟವನ್ನು ಹೊಸದಾಗಿ ತಯಾರಿಸಬೇಕು, ಅದು ನಿಧಾನ. ಭೇಟಿ ನೀಡುವವರು ಟೈಪ್ ಮಾಡುವ ಏನನ್ನೂ ಆ ಪುಟಗಳಲ್ಲಿ ಬರೆಯುವುದಿಲ್ಲ, ಮತ್ತು ಪುಟ ಲೋಡ್ ಆದ ನಂತರ ಹೆಚ್ಚುವರಿ ರಕ್ಷಣೆ ಆರಂಭವಾಗುತ್ತದೆ; ಆದ್ದರಿಂದ ಇದನ್ನು ಒಪ್ಪಿಕೊಂಡಿದ್ದೇವೆ. |
+| `security.risks.onePerson` | **One person runs this site.** Nobody else has to approve a change, and the owner could turn the protections off. A second reviewer would be safer, but this is a small learning project. | **ಈ ತಾಣವನ್ನು ಒಬ್ಬರೇ ನಡೆಸುತ್ತಾರೆ.** ಬದಲಾವಣೆಗೆ ಬೇರೆಯವರ ಒಪ್ಪಿಗೆ ಬೇಕಿಲ್ಲ, ಮತ್ತು ಮಾಲೀಕರು ರಕ್ಷಣೆಗಳನ್ನು ಆಫ್ ಮಾಡಬಹುದು. ಇನ್ನೊಬ್ಬರು ಪರಿಶೀಲಿಸಿದರೆ ಹೆಚ್ಚು ಸುರಕ್ಷಿತ, ಆದರೆ ಇದು ಒಂದು ಸಣ್ಣ ಕಲಿಕಾ ಯೋಜನೆ. |
+| `security.risks.mistakes` | **Checks can't catch every mistake.** A wrong name that looks right could still get through, and new results are added by hand, so they can be late. For anything official, please use ECI's own website. | **ಪರಿಶೀಲನೆಗಳಿಗೆ ಎಲ್ಲಾ ತಪ್ಪುಗಳೂ ಸಿಗುವುದಿಲ್ಲ.** ಸರಿಯೆಂಬಂತೆ ಕಾಣುವ ತಪ್ಪು ಹೆಸರು ತಪ್ಪಿಸಿಕೊಳ್ಳಬಹುದು. ಹೊಸ ಫಲಿತಾಂಶಗಳನ್ನು ಕೈಯಾರೆ ಸೇರಿಸುವುದರಿಂದ ತಡವಾಗಬಹುದು. ಅಧಿಕೃತ ಮಾಹಿತಿಗಾಗಿ ದಯವಿಟ್ಟು ECI ಯ ತಾಣವನ್ನೇ ನೋಡಿ. |
+| `security.risks.kannada` | **The Kannada needs review.** The Kannada constituency names are not official, and have not yet been reviewed by a Kannada speaker. The official English name is shown next to them. | **ಕನ್ನಡದ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.** ಕ್ಷೇತ್ರಗಳ ಕನ್ನಡ ಹೆಸರುಗಳು ಅಧಿಕೃತವಲ್ಲ, ಮತ್ತು ಕನ್ನಡ ಬಲ್ಲವರು ಅವುಗಳನ್ನು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಹೆಸರನ್ನು ಅವುಗಳ ಜೊತೆಯಲ್ಲೇ ತೋರಿಸಲಾಗುತ್ತದೆ. |
+| `security.risks.copies` | **We can't stop fake copies.** Our code and data are public so that anyone can check them, which also makes them easy to copy. | **ನಕಲಿ ಪ್ರತಿಗಳನ್ನು ನಾವು ತಡೆಯಲಾರೆವು.** ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಲಿ ಎಂದು ನಮ್ಮ ಕೋಡ್ ಮತ್ತು ದತ್ತಾಂಶವನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಇಟ್ಟಿದ್ದೇವೆ; ಇದರಿಂದ ನಕಲು ಮಾಡುವುದೂ ಸುಲಭ. |
+| `security.risks.services` | **We depend on other companies.** Vercel runs the site, GitHub holds the code and OpenFreeMap supplies the map background. If one has a problem, so might we. Running all of this ourselves would be harder to keep safe. | **ನಾವು ಬೇರೆ ಕಂಪನಿಗಳನ್ನು ಅವಲಂಬಿಸಿದ್ದೇವೆ.** Vercel ತಾಣವನ್ನು ನಡೆಸುತ್ತದೆ, GitHub ಕೋಡ್ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, OpenFreeMap ನಕ್ಷೆಯ ಹಿನ್ನೆಲೆ ನೀಡುತ್ತದೆ. ಅವುಗಳಲ್ಲಿ ಸಮಸ್ಯೆಯಾದರೆ ನಮಗೂ ಆಗಬಹುದು. ಇದೆಲ್ಲವನ್ನೂ ನಾವೇ ನಡೆಸಿದರೆ ಸುರಕ್ಷಿತವಾಗಿಡುವುದು ಇನ್ನೂ ಕಷ್ಟ. |
+| `security.risks.audit` | **No outside expert has audited the site.** The checks described here are our own and those of the tools we use. | **ಹೊರಗಿನ ತಜ್ಞರು ಈ ತಾಣವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ.** ಇಲ್ಲಿ ವಿವರಿಸಿರುವ ಪರಿಶೀಲನೆಗಳು ನಮ್ಮವು ಮತ್ತು ನಾವು ಬಳಸುವ ಉಪಕರಣಗಳವು. |
+| `security.reportHeading` | Report a security problem | ಭದ್ರತಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ |
+| `security.reportText` | Please tell us privately, not in a public GitHub issue, so that it can be fixed before others learn about it. Say which page it is on and how to make it happen. We aim to reply within 7 days. | ಬೇರೆಯವರಿಗೆ ತಿಳಿಯುವ ಮೊದಲೇ ಸರಿಪಡಿಸಲು ಆಗುವಂತೆ, ದಯವಿಟ್ಟು ನಮಗೆ ಖಾಸಗಿಯಾಗಿ ತಿಳಿಸಿ; ಎಲ್ಲರಿಗೂ ಕಾಣುವ GitHub issue ನಲ್ಲಿ ಬರೆಯಬೇಡಿ. ಸಮಸ್ಯೆ ಯಾವ ಪುಟದಲ್ಲಿದೆ ಮತ್ತು ಅದು ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ ಎಂದು ತಿಳಿಸಿ. 7 ದಿನಗಳೊಳಗೆ ಉತ್ತರಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ. |
+| `security.reportEmail` | Send an email | ಇಮೇಲ್ ಕಳುಹಿಸಿ |
+| `security.reportSubject` | Security problem on State Karnataka | State Karnataka ತಾಣದಲ್ಲಿ ಭದ್ರತಾ ಸಮಸ್ಯೆ |
+| `security.reportGithub` | Report privately on GitHub | GitHub ನಲ್ಲಿ ಖಾಸಗಿಯಾಗಿ ವರದಿ ಮಾಡಿ |
+| `security.reportMore` | You can also read our {policy}, or {file}, a standard file that security researchers look for. | ನಮ್ಮ {policy} ಮತ್ತು {file} ಫೈಲ್ ಅನ್ನೂ ನೋಡಬಹುದು; ಇದು ಭದ್ರತಾ ಸಂಶೋಧಕರು ಹುಡುಕುವ ಪ್ರಮಾಣಿತ ಫೈಲ್. |
+| `security.reportPolicy` | security policy | ಭದ್ರತಾ ನೀತಿ |
+| `security.reportData` | Found a wrong name or number instead? {link}. | ಹೆಸರು ಅಥವಾ ಸಂಖ್ಯೆ ತಪ್ಪಾಗಿದೆಯೇ? {link}. |
+| `security.reportDataLink` | Report a data error | ದತ್ತಾಂಶದ ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ |

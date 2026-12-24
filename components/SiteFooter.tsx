@@ -80,6 +80,10 @@ export default async function SiteFooter() {
         <li>
           <Link href={`${localePath(locale, "/about")}#sources`} className={creditLink}>
             {t.footer.allSources}
+          </Link>{" "}
+          ·{" "}
+          <Link href={localePath(locale, "/security")} className={creditLink}>
+            {t.footer.security}
           </Link>
         </li>
       </ul>

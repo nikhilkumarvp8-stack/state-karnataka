@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { I18nProvider } from "@/components/I18nProvider";
 import { HTML_LANG, LANGUAGE_STORAGE_KEY, LOCALES, OG_LOCALE, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/server";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // The live address. Preview tags need full addresses, and this turns
     // "/opengraph-image" into "https://state-karnataka.vercel.app/opengraph-image".
-    metadataBase: new URL("https://state-karnataka.vercel.app"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: SITE_NAME,
       template: "%s · State Karnataka",
