@@ -71,6 +71,8 @@ Boundaries are simplified and **for illustration only**; they are not an officia
 - ✅ **Input validation with an allow-list.** Constituency addresses are checked against the list of 224 known slugs; anything else is "not found". What a visitor typed is never shown back on the page, and names are always displayed as text, never as HTML — protecting against cross-site scripting (XSS).
 - 🔍 **Secret checks before every push.** Before each upload, the changes are scanned for `.env` and key files and for words like "password" or "token" (done by hand for now, not yet automated); `.gitignore` also blocks `.env` files.
 - 🧪 **Data validation.** `npm run check:data` confirms 224 assembly and 28 Lok Sabha constituencies, numbered with no gaps or duplicates, each with a name, a district and a unique web-safe address — and it was tested against a deliberately broken file to prove it fails when it should.
+- 🤖 **Automatic checks on GitHub.** Every push runs the data check, lint, build and type check; CodeQL scans the code for security mistakes; Dependabot suggests package updates weekly.
+- 📣 **Found a security problem?** Please report it privately: see [SECURITY.md](SECURITY.md).
 
 ---
 

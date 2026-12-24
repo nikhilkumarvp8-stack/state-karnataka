@@ -1,0 +1,43 @@
+# Runs on every push and pull request: checks the data, the code, the build and the types.
+#
+# Safety notes:
+# - It can only read the code ("contents: read") and uses no secrets.
+# - Each "uses:" names an exact commit, not just a version, because a version label
+#   can be moved to different code later. Dependabot keeps these up to date.
+# - "npm ci" installs exactly what package-lock.json lists, and "--ignore-scripts"
+#   stops packages from running their own code while being installed.
+name: Checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # Branch protection on GitHub looks for this name, so change it in both places
+    name: Build, types and data
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install packages
+        run: npm ci --ignore-scripts
+      - name: Check the data
+        run: npm run check:data
+      - name: Check the code style
+        run: npm run lint
+      - name: Build the site
+        run: npm run build
+      # After the build, because the build creates some of the types
+      - name: Check the types
+        run: npx --no-install tsc --noEmit
