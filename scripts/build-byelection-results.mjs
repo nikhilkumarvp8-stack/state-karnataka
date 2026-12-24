@@ -18,6 +18,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+import { decodeEntities, textBetweenTags } from "./html-text.mjs";
 import path from "node:path";
 import { inflateRawSync } from "node:zlib";
 
@@ -54,18 +55,8 @@ function readChecked(dir, entry) {
 
 // Page HTML -> list of text pieces, one per piece of text between tags.
 function textPieces(html) {
-  return html
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "")
-    .split(/<[^>]+>/)
-    .map((t) =>
-      t
-        .replace(/&nbsp;/g, " ")
-        .replace(/&amp;/g, "&")
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;|&apos;/g, "'")
-        .replace(/\s+/g, " ")
-        .trim(),
-    )
+  return textBetweenTags(html)
+    .map((t) => decodeEntities(t).replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
 
@@ -108,11 +99,10 @@ function unzip(buf) {
 
 function xlsxRows(buf) {
   const files = unzip(buf);
-  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'");
   const shared = [];
   if (files["xl/sharedStrings.xml"]) {
     for (const si of files["xl/sharedStrings.xml"].toString("utf8").matchAll(/<si>([\s\S]*?)<\/si>/g)) {
-      shared.push(decode([...si[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((m) => m[1]).join("")));
+      shared.push(decodeEntities([...si[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((m) => m[1]).join("")));
     }
   }
   const sheet = files["xl/worksheets/sheet1.xml"].toString("utf8");
@@ -121,7 +111,7 @@ function xlsxRows(buf) {
     for (const c of row[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
       const v = (c[3] || "").match(/<v>([\s\S]*?)<\/v>/);
       const t = (c[3] || "").match(/<t[^>]*>([\s\S]*?)<\/t>/);
-      const val = / t="s"/.test(c[2]) && v ? shared[Number(v[1])] : v ? v[1] : t ? decode(t[1]) : "";
+      const val = / t="s"/.test(c[2]) && v ? shared[Number(v[1])] : v ? v[1] : t ? decodeEntities(t[1]) : "";
       if (String(val).trim()) cells[c[1]] = String(val).trim();
     }
     return cells;

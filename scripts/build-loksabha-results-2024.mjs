@@ -19,6 +19,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { decodeEntities, textBetweenTags } from "./html-text.mjs";
 import path from "node:path";
 
 const STAT_DIR = "data/sources/eci-statistical-ge2024";
@@ -206,7 +207,7 @@ if (existsSync(wbManifestPath)) {
     }
     const buf = readFileSync(path.join(WAYBACK_DIR, entry.file));
     if (sha256(buf) !== entry.sha256) throw new Error(`${entry.file} has changed since it was downloaded`);
-    const text = buf.toString("utf8").replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, "\n").replace(/&amp;/g, "&");
+    const text = decodeEntities(textBetweenTags(buf.toString("utf8")).join("\n"));
     const t = text.split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
     const i = t.findIndex((x, k) => x === "won" && /^\(\s*\+\s*\d+\)$/.test(t[k + 2] || ""));
     const page = i < 0 ? null : { votes: Number(t[i + 1]), margin: Number(t[i + 2].replace(/\D/g, "")), name: t[i + 3], party: t[i + 4] };
@@ -226,7 +227,7 @@ if (existsSync(wbManifestPath)) {
   else {
     const buf = readFileSync(path.join(WAYBACK_DIR, entry.file));
     if (sha256(buf) !== entry.sha256) throw new Error(`${entry.file} has changed since it was downloaded`);
-    const t = buf.toString("utf8").replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, "\n").split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const t = textBetweenTags(buf.toString("utf8")).join("\n").split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
     const pageWon = {};
     // Table: "Party | Won | Leading | Total" heading, then "Name - CODE | won | leading | total"
     // rows, then a "Total" row.
