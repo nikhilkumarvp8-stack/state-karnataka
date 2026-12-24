@@ -109,7 +109,7 @@ const securityEn = {
       "**A protected main branch.** This is the version of the code that goes live. Changes to it must be proposed and pass the checks, and its history can't be deleted or rewritten.",
     data: "**Data checks and source links.** All 224 assembly and 28 Lok Sabha seats must be there, and every result must link to its source.",
     https: "**HTTPS everywhere.** The connection between you and the site is always encrypted.",
-    twoFactor: "**Two-factor authentication** on our GitHub and Vercel accounts.",
+    twoFactor: "**Two-factor authentication** on our GitHub and Vercel accounts, and on the email inbox that receives your reports.",
   },
   privacyHeading: "Privacy: what we don't collect",
   privacyContact: "**If you write to us,** we see your email address or GitHub name, and what you wrote.",
