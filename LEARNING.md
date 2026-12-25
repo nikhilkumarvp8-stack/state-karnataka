@@ -1150,3 +1150,83 @@ cd C:\state-karnataka
 `npm run dev` only works **inside the project folder** (the one with `package.json`).
 Running it anywhere else gives an error like `ENOENT ... package.json`.
 "ENOENT" just means "file not found".
+
+## Project retrospective
+
+A **retrospective** is a look back at a finished project: what worked, what didn't, and what to do next time. I wrote this on 25 December 2026, the day I published version 1.0.0.
+
+### What I built
+
+I started on 13 December 2026 with no coding experience. On the first day I installed the tools and put a page with one heading online. By 25 December, with Claude Code writing the code and explaining each step, it had become:
+
+- a map of all **224 assembly** and **28 Lok Sabha** constituencies, each with its own link
+- the current **MLA and MP** for every seat, with the margin, the runner-up and a link to the official source
+- search by name, number, district or **PIN code**
+- **Compare**, **Insights** and a daily game, **Over or Under**
+- the whole site in **English and Kannada**, usable with a keyboard or a screen reader
+- automatic checks, security headers, a protected `main` branch and a public [Security & Data](https://state-karnataka.vercel.app/security) page
+
+### The biggest problems, and how they were solved
+
+**1. Getting the official election data.** The Election Commission's (ECI's) 2023 report was on its older archive server, which refused every connection from my computer in the UK. It may only accept connections from India, but I couldn't confirm that. ECI's main results site did open, but the 2023 pages were no longer there.
+- **Solution:** the Wayback Machine had saved copies of ECI's own 2023 results pages. We downloaded those, recorded each one's link, date and fingerprint, and compared the totals with a second ECI page.
+- **Lesson:** official pages can disappear. Save the original and write down where it came from.
+
+**2. By-elections.** The 2023 winner isn't always the MLA today. **Six seats** had a by-election afterwards, so using only the 2023 results would have shown the wrong MLA.
+- **Solution:** we went through ECI's by-election rounds since 2023 and added the current MLA next to the 2023 result, which stays unchanged. The data check also fails if nobody has looked for new results in 6 months.
+- **Lesson:** "who won?" and "who holds the seat now?" are two different questions.
+
+**3. The project was in the wrong folder.** It began inside a temporary folder belonging to the app. That was risky, and the folder was so deep that some file names went past Windows' limit of 260 characters. Git stopped with `Filename too long`.
+- **Solution:** first we switched on Git's long-path setting and shortened two file names. Then we moved the project to `C:\state-karnataka`. The move left out the hidden `.git` folder, which holds the history, so it was copied separately and every file was checked.
+- **Lesson:** start in a short, permanent folder. Hidden folders matter too.
+
+**4. Broken Kannada letters.** Kannada letters join and change shape, and not every tool can do that. Names like ಕೋಲಾರ and ಮೈಸೂರು were broken on the homepage map, because the cut-down font inside the picture was missing two vowel marks.
+- **Solution:** the names are now drawn as shapes from the complete font. The interactive map and the link previews can't join Kannada letters properly, so their names stay in English.
+- **Lesson:** an automatic check can pass while the words look wrong. Look closely, and ask someone who reads the language.
+
+**5. Nine CodeQL alerts.** The first security scan of my own code found 9 problems, mostly in the scripts that clean up text from downloaded pages. None of them could be used to attack the live site.
+- **Solution:** we fixed the code behind all 9 instead of dismissing the alerts, then rebuilt the data to prove it was exactly the same as before.
+- **Lesson:** an alert is a question to look into, not a reason to panic.
+
+**6. The deployment that didn't happen.** I pushed a new security header to GitHub, but the live site didn't change. There was no error, because Vercel had never started a deployment. We didn't find out why.
+- **Solution:** I compared Vercel's list of deployments with GitHub's list of commits and saw that one was missing. An empty commit (one with no file changes) made Vercel start again.
+- **Lesson:** "pushed" doesn't mean "live". Always check the live site.
+
+### The key decisions, and why
+
+| Decision | Why |
+|---|---|
+| **Official sources only** for election results | People need to be able to trust the results and check them. Every one links to its source. |
+| **No invented data** | A gap is honest, but a guess can mislead. If a fact isn't in an official file, the site leaves it out. |
+| **Honest PIN search** | PIN areas and constituencies don't share borders. The site says "likely", or "we can't tell", and links to ECI's voter search. |
+| **Privacy by design** | A PIN code says roughly where someone lives. Searches stay in the visitor's browser, and there are no accounts, cookies or tracking. |
+| **Neutrality** | The site is for every voter. It treats all parties the same way, doesn't rank politicians and never asks who anyone supports. |
+| **Taking ECI's original files off GitHub** | ECI's terms say its content is its property. I kept the links and fingerprints, so anyone can still check the data. |
+| **Leaving the Git history as it is** | Those files are still in older versions. Removing them would mean rewriting the project's whole history, so I chose not to. |
+| **No video background** | The homepage uses a light map picture instead, so there is no large video to download. |
+| **A separate contact email** | People can report mistakes without my personal address being on the site. |
+| **No licence for my code yet** | I want to speak to Ali first. Until then, people can read the code but should ask before reusing it. |
+
+### What I'd do differently next time
+
+1. **Choose a short, permanent folder** on the first day.
+2. **Find the data before designing the pages.** Check that the official source opens, what its terms say and what it leaves out.
+3. **Read the terms before uploading** someone else's files. Removing them later doesn't take them out of the history.
+4. **Use side branches, pull requests and automatic checks from the start.** I only added them near the end.
+5. **Plan for two languages from the beginning.** Adding Kannada later meant changing every page.
+6. **Ask a Kannada speaker early.** The Kannada text and place names still need that review.
+7. **Check the live site after every push**, not just my own computer.
+
+### Ideas for version 2
+
+None of these is promised. Each needs an official source, or a good reason, before it's built.
+
+- **A profile page for each MLA and MP**, using only official information.
+- **Bengaluru ward councillors.** This needs official ward boundaries and results.
+- **Turnout and vote share** from ECI's official **Form-20** results. The 2023 data came from counting-day pages, and those say the final figures come later in Form-20.
+- **Faster Kannada pages.** On phones, they scored 77 to 85 out of 100 for speed in the launch check, and English scored 87 to 96.
+- **My own footage of Karnataka**, shot on my Sony FX3. It would have to keep the pages fast and respect people who turn on "reduce motion".
+
+### The biggest lesson
+
+The hardest part wasn't the code. It was being sure that what the site says is true, and saying so when I'm not sure.
