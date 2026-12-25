@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Fonts can be kept for a year: a new font gets a new file name
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // When two rules set the same header, the later one wins
       { source: "/:path*/opengraph-image", headers: sharePictureHeaders },
     ];

@@ -8,10 +8,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 // Next.js comes with "fontkit", which knows how Kannada letters join. It's used
-// here to turn the district names into shapes (see scripts/assets/README.md).
+// here to turn the district names into shapes (see public/fonts/README.md).
 const fontkit = createRequire(import.meta.url)("next/dist/compiled/@next/font/dist/fontkit");
 const openFont = fontkit.default ?? fontkit;
-const kannadaFont = openFont(readFileSync("scripts/assets/noto-sans-kannada.woff2"));
+const kannadaFont = openFont(readFileSync("public/fonts/noto-sans-kannada-1.woff2"));
 
 // The joined letters of a text, and its width when drawn 1 unit tall
 function shape(text) {

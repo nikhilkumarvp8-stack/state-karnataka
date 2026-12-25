@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { notoSansKannada } from "@/lib/fonts";
 import { LANGUAGE_STORAGE_KEY, localePath, type Locale } from "@/lib/i18n/config";
 import en, { type Dictionary } from "@/lib/i18n/dictionaries/en";
 import kn from "@/lib/i18n/dictionaries/kn";
@@ -43,7 +42,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${notoSansKannada.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: pickLanguage }} />
       </head>

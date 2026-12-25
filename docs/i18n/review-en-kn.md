@@ -13,12 +13,13 @@ How to read it:
 - Not in this list: the preview pictures shown when a link is shared stay in English,
   because the tool that draws them can't join Kannada letters correctly yet.
 
-490 pieces of text.
+491 pieces of text.
 
 ## nav
 
 | ID | English | ಕನ್ನಡ |
 | --- | --- | --- |
+| `nav.skip` | Skip to content | ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ |
 | `nav.label` | Main | ಮುಖ್ಯ ಮೆನು |
 | `nav.home` | Home | ಮುಖಪುಟ |
 | `nav.explore` | Explore | ಅನ್ವೇಷಿಸಿ |

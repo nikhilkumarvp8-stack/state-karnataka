@@ -11,9 +11,22 @@
   --color-ink: #1c1917;
 }
 
+/* Noto Sans Kannada (SIL Open Font License, see public/fonts/README.md). Browsers
+   download it only when a page shows one of the letters listed in unicode-range,
+   so most English pages stay light. */
+@font-face {
+  font-family: "Noto Sans Kannada";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kannada-1.woff2") format("woff2");
+  unicode-range:
+    U+951-952, U+964-965, U+B83, U+C80-CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+20B9, U+25CC,
+    U+A830-A835;
+}
+
 @theme inline {
   /* Geist for English letters; Noto Sans Kannada for Kannada letters (Geist has none) */
-  --font-sans: var(--font-geist-sans), var(--font-noto-kannada), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 

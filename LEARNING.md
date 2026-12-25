@@ -1087,7 +1087,7 @@ So I don't need to upload anything to Vercel myself. Pushing a side branch doesn
 - `app/[lang]/layout.tsx` → **the frame around every page** (header, page, footer; also sets the browser tab title and the page language).
 - `app/globals.css` → styles for the whole site, including my **brand colours** (`brand-red`, `brand-gold`, `cream`, `ink`).
 - `components/` → my **reusable pieces**: header, links, footer, map and the "Why this exists" cards.
-- `lib/fonts.ts` → the Kannada font (Noto Sans Kannada), used for every Kannada letter on the site.
+- `public/fonts/` → the Kannada font (Noto Sans Kannada), used for every Kannada letter on the site.
 - `lib/i18n/` → the **language set-up**: `dictionaries/en.ts` and `dictionaries/kn.ts` hold every word on the site.
 - `components/LanguageSwitch.tsx` → the "English | ಕನ್ನಡ" switch in the header.
 - `data/kannada-names.json` → the Kannada names of all constituencies (needs review).
@@ -1114,7 +1114,7 @@ So I don't need to upload anything to Vercel myself. Pushing a side branch doesn
 - `app/[lang]/explore/[slug]/not-found.tsx` → the friendly "Constituency not found" message.
 - `lib/constituencies.json` + `lib/constituencies.ts` → the list of 224 slugs and the helpers that look them up.
 - `scripts/copy-maplibre-worker.mjs` → copies MapLibre's web worker into `public/maplibre/` (runs automatically).
-- `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the Kannada names on the homepage map are drawn as shapes, see `scripts/assets/README.md`).
+- `scripts/build-karnataka-map.mjs` → turns the district data into the map pictures in `public/images/` (the Kannada names on the homepage map are drawn as shapes, see `public/fonts/README.md`).
 - `package.json` → the list of building blocks and the commands like `npm run dev`.
 - `node_modules` → the downloaded building blocks. Never edit it.
 
