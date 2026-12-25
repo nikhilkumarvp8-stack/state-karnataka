@@ -7,7 +7,7 @@ import type { Dictionary } from "./en";
 // ending, e.g. "{name} ಕ್ಷೇತ್ರದಲ್ಲಿ" ("in the {name} constituency").
 
 const kn: Dictionary = {
-  nav: { label: "ಮುಖ್ಯ ಮೆನು", home: "ಮುಖಪುಟ", explore: "ಅನ್ವೇಷಿಸಿ", about: "ಕುರಿತು", insights: "ಒಳನೋಟಗಳು", play: "ಆಟ" },
+  nav: { skip: "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ", label: "ಮುಖ್ಯ ಮೆನು", home: "ಮುಖಪುಟ", explore: "ಅನ್ವೇಷಿಸಿ", about: "ಕುರಿತು", insights: "ಒಳನೋಟಗಳು", play: "ಆಟ" },
   lang: {
     label: "ಭಾಷೆ",
     en: "English",

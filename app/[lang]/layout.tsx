@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { notoSansKannada } from "@/lib/fonts";
 import ScriptLock from "@/components/ScriptLock";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { I18nProvider } from "@/components/I18nProvider";
 import { HTML_LANG, LANGUAGE_STORAGE_KEY, LOCALES, OG_LOCALE, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/server";
-import { SITE_URL } from "@/lib/site";
+import { KANNADA_FONT, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -74,13 +73,24 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={HTML_LANG[locale]}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoSansKannada.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>{locale === "en" && <script dangerouslySetInnerHTML={{ __html: rememberLanguage }} />}</head>
+      <head>
+        {locale === "en" && <script dangerouslySetInnerHTML={{ __html: rememberLanguage }} />}
+        {/* Kannada pages ask for their font straight away, so the text doesn't jump when it arrives */}
+        {locale === "kn" && <link rel="preload" href={KANNADA_FONT} as="font" type="font/woff2" crossOrigin="anonymous" />}
+      </head>
       <body className="min-h-full flex flex-col">
         <I18nProvider locale={locale} t={t}>
+          {/* Hidden until reached with the Tab key: lets keyboard users jump past the menu */}
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:font-semibold focus:text-white focus:outline-4 focus:outline-offset-2 focus:outline-brand-gold"
+          >
+            {t.nav.skip}
+          </a>
           <SiteHeader />
-          <main className="flex flex-1 flex-col">{children}</main>
+          <main id="main" tabIndex={-1} className="scroll-mt-28 outline-none flex flex-1 flex-col">{children}</main>
           <SiteFooter />
         </I18nProvider>
         <ScriptLock />

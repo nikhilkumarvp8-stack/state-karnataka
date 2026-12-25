@@ -5,7 +5,7 @@
 // appear bold (usually the name of a button the text refers to).
 
 const en = {
-  nav: { label: "Main", home: "Home", explore: "Explore", about: "About", insights: "Insights", play: "Play" },
+  nav: { skip: "Skip to content", label: "Main", home: "Home", explore: "Explore", about: "About", insights: "Insights", play: "Play" },
   lang: {
     label: "Language",
     en: "English",
