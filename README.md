@@ -1,50 +1,58 @@
 # State Karnataka
 
-**Find your MLA and MP — every Karnataka constituency, mapped.**
-Democracy works better when you know who represents you.
+**Find your MLA and MP: every Karnataka constituency, mapped, in English and Kannada.**
 
-🌐 **Live site:** https://state-karnataka.vercel.app
+🌐 **Live site: https://state-karnataka.vercel.app** · [ಕನ್ನಡ](https://state-karnataka.vercel.app/kn)
 
-![The Explore page: Sira (assembly constituency 136) highlighted on the map, with its details panel showing Tumakuru district, the Chitradurga (SC) Lok Sabha seat and the General category](docs/images/explore-map-sira.png)
+[![Checks](https://github.com/nikhilkumarvp8-stack/state-karnataka/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/nikhilkumarvp8-stack/state-karnataka/actions/workflows/checks.yml)
+[![CodeQL](https://github.com/nikhilkumarvp8-stack/state-karnataka/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/nikhilkumarvp8-stack/state-karnataka/actions/workflows/codeql.yml)
+
+![The homepage: "Namma Karnataka. Democracy works better when you know who represents you", beside a map of Karnataka's districts with their names in Kannada](docs/images/home.png)
+
+## What it is, and why
+
+Karnataka has **224 assembly constituencies**, each with an MLA, and **28 Lok Sabha constituencies**, each with an MP. State Karnataka puts them all on one map, so you can find yours by name, district or PIN code and see who represents you.
+
+**Democracy works better when you know who represents you.** So this site aims to be:
+
+- **Clear:** simple words, on any phone or computer, in two languages
+- **Checkable:** every election result shows its date and links to its Election Commission of India source
+- **Neutral:** it doesn't rank politicians or parties, or ask who you support
+- **Private:** no accounts and no tracking
+
+| The map, with a constituency open | The Insights page in Kannada |
+|---|---|
+| ![The Explore map coloured by party, with Sira (assembly constituency 136) outlined and a panel showing its district, Lok Sabha seat, category and MLA, with the source link](docs/images/explore-map-sira.png) | ![The Insights page in Kannada, with bar charts of the assembly and Lok Sabha seats held now by each party](docs/images/insights-kannada.png) |
 
 ---
 
 ## Features
 
-**Done**
+**Find your representatives**
 
-- 🗺️ **Interactive map of all 224 assembly constituencies** (2008 delimitation): zoom, drag, pinch, and Reset view
-- 👆 **Click or tap a constituency** to see its number, district, Lok Sabha seat and reserved category (General / SC / ST)
-- 🗳️ **Your MLA and MP** in the panel: name, party, margin, runner-up and when they were elected (including by-elections), from the **Election Commission of India**, with the source link and date on every result
-- 🏛️ **Assembly | Lok Sabha switch**: a second map of the **28 Lok Sabha constituencies**, coloured by each MP's party, with the MP's result and clickable lists of the assembly constituencies inside each seat; every seat has its own link, e.g. [`/explore/lok-sabha/bangalore-central`](https://state-karnataka.vercel.app/explore/lok-sabha/bangalore-central)
-- 🎨 **Party colours** on the map for each seat's current MLA, with a legend of seats held (counted from the data), tested for colour blindness, and a **Colours off** switch
-- 📮 **Search by PIN code**: type a 6-digit PIN to see its likely constituencies, from India Post's official directory (a PIN can cover more than one)
-- 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
-- 🌐 **The whole site in Kannada and English**, with a language switch on every page
-- ⚖️ **Compare** two constituencies, **Insights** charts counted from the data, and a **daily game**
-- 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
-- ⌨️ **Works with a keyboard and screen readers** (see [Accessibility](#accessibility))
-- 📱 **Mobile-first design**: a side panel on computers, a bottom sheet on phones
-- ⚡ **Fast pages**: the heavy map only loads when you open it (or follow a constituency link)
-- 🖼️ **Link previews** on WhatsApp, LinkedIn and X (Open Graph)
-- 📂 **Open data files** you can download: [districts](public/data/karnataka-districts.geojson), [assembly](public/data/karnataka-assembly.geojson) and [Lok Sabha](public/data/karnataka-loksabha.geojson) boundaries
+- 🗺️ **Interactive map** of all 224 assembly constituencies, with a switch to the **28 Lok Sabha constituencies**
+- 🗳️ **Your MLA and MP:** name, party, winning margin, runner-up and when they were elected, including by-elections
+- 🔎 **Search** by name, number or district, such as `Ron`, `162` or `Mysuru`
+- 📮 **Search by PIN code**, using India Post's directory. A PIN can cover more than one constituency, so it shows the likely ones
+- 🎨 **Party colours** with a legend of the seats held now, and a **Colours off** switch
+- 🔗 **A link for every constituency**, such as [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira) or [`/explore/lok-sabha/bangalore-central`](https://state-karnataka.vercel.app/explore/lok-sabha/bangalore-central), with its own preview picture when shared
 
-**Roadmap — coming next**
+**Understand the results**
 
-- [ ] Check the boundaries against the official ECI delimitation maps
+- 📊 **[Insights](https://state-karnataka.vercel.app/insights):** charts of seats and winning margins, all counted from the data files
+- ⚖️ **[Compare](https://state-karnataka.vercel.app/compare):** two constituencies side by side
+- 🎲 **[Over or Under](https://state-karnataka.vercel.app/play):** a daily game with 5 questions, the same for everyone
 
----
+**For everyone**
 
-## Tech stack
+- 🌐 **The whole site in English and Kannada**
+- 📱 **Designed for phones first**, and for keyboards and screen readers (see [Accessibility](#accessibility))
+- 📂 **Open boundary files** to download: [districts](public/data/karnataka-districts.geojson), [assembly](public/data/karnataka-assembly.geojson) and [Lok Sabha](public/data/karnataka-loksabha.geojson)
 
-| | |
-|---|---|
-| **Framework** | [Next.js](https://nextjs.org) 16 (App Router, Cache Components) |
-| **Language** | [TypeScript](https://www.typescriptlang.org) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com) 4 |
-| **Map** | [MapLibre GL JS](https://maplibre.org) 6, with the [OpenFreeMap](https://openfreemap.org) base map (no API key) |
-| **Hosting** | [Vercel](https://vercel.com) — every push to `main` goes live automatically |
-| **Built with** | [Claude Code](https://claude.com/claude-code) |
+**Still to do**
+
+- [ ] Have the Kannada text and place names reviewed by a Kannada speaker. The Kannada constituency names are not official, so the official English name is shown next to them
+- [ ] Check the boundaries against the Election Commission's official delimitation maps
 
 ---
 
@@ -63,29 +71,62 @@ Democracy works better when you know who represents you.
 Exactly how each data file was made — what was changed, and the checks it passed — is written down in [`public/data/README.md`](public/data/README.md).
 Boundaries are simplified and **for illustration only**; they are not an official or legal map.
 
+**The code** has no open-source licence yet, so please ask before reusing it. The data files keep the licences listed above.
+
 ---
 
-## Security and privacy
+## Security
 
-- 🔑 **No API keys or secrets.** The site needs none: the base map is free and keyless, and everything else is served from this site.
-- 🚫 **No tracking.** No cookies, no analytics, no personal data collected. The only outside service is OpenFreeMap's map tiles, loaded on the Explore page once the map is opened; OpenFreeMap says it sets no cookies and keeps no IP addresses in its access logs. (Vercel, the host, keeps basic server logs like any web host.)
-- ✅ **Input validation with an allow-list.** Constituency addresses are checked against the list of 224 known slugs; anything else is "not found". What a visitor typed is never shown back on the page, and names are always displayed as text, never as HTML — protecting against cross-site scripting (XSS).
-- 🔍 **Secret checks before every push.** Before each upload, the changes are scanned for `.env` and key files and for words like "password" or "token"; GitHub's secret scanning and push protection are on too, and `.gitignore` blocks `.env` files.
-- 🧪 **Data validation.** `npm run check:data` confirms 224 assembly and 28 Lok Sabha constituencies, numbered with no gaps or duplicates, each with a name, a district and a unique web-safe address — and it was tested against a deliberately broken file to prove it fails when it should.
-- 🤖 **Automatic checks on GitHub.** Every push runs the data check, lint, build and type check; CodeQL scans the code for security mistakes; Dependabot suggests package updates weekly.
-- 📣 **Found a security problem?** Please report it privately: see [SECURITY.md](SECURITY.md) (also in [security.txt](https://state-karnataka.vercel.app/.well-known/security.txt)).
-- 📖 **The full picture**, with the threat model and the risks that remain: the [Security & Data](https://state-karnataka.vercel.app/security) page.
+The **[Security & Data](https://state-karnataka.vercel.app/security)** page explains all of this in plain language, including the [threat model](https://state-karnataka.vercel.app/security#threats) (what could go wrong, and what is done about it) and the [risks that remain](https://state-karnataka.vercel.app/security#risks).
+
+| Control | What it does |
+|---|---|
+| **Security headers** | Graded **A** by [securityheaders.com](https://securityheaders.com/?q=https%3A%2F%2Fstate-karnataka.vercel.app&followRedirects=on) and **B+** by the stricter Mozilla HTTP Observatory (December 2026) |
+| **Content Security Policy (CSP)** | Tells browsers to refuse scripts from any other website. Small scripts inside our own pages are still allowed, because Next.js needs them; that is why the grades aren't higher |
+| **Known values only** | Constituency addresses are checked against the list of real ones; anything else is "not found" |
+| **No secrets** | The site needs no keys or passwords. GitHub's secret scanning and push protection are on too |
+| **CodeQL** | Scans the code for security mistakes when it changes, and every week |
+| **Dependabot** | Warns about security holes in the packages used, and suggests updates every week |
+| **Automatic checks (CI)** | Data, code style, build and types are checked on every push |
+| **Protected `main` branch** | Changes to the live version need a pull request and passing checks |
+| **Two-factor authentication (2FA)** | On the GitHub and Vercel accounts, and on the inbox that receives reports |
+| **[security.txt](https://state-karnataka.vercel.app/.well-known/security.txt)** | The standard file that tells security researchers how to get in touch |
+
+**Found a security problem?** Please report it privately: see [SECURITY.md](SECURITY.md).
+
+---
+
+## Privacy
+
+- **No accounts, cookies, analytics or tracking.**
+- **Searches stay with you.** Names and PIN codes you type are looked up inside your browser and never sent to us.
+- **Two things are saved, only in your browser:** your language choice, and your answers in the daily game.
+- **The map background comes from [OpenFreeMap](https://openfreemap.org)**, which your browser contacts only once the map is opened.
+- **Vercel, which hosts the site, receives your IP address and the page you ask for**, like any web host. OpenFreeMap receives the same kind of request for the map background.
 
 ---
 
 ## Accessibility
 
-- ⌨️ **Keyboard-only use:** Tab to *Find a constituency*, use ↓ ↑ (and Home / End) to browse, **Enter** to open, **Escape** to close
-- 🗣️ **Screen readers:** the search follows the standard ARIA *combobox* pattern; result counts are announced ("3 constituencies found"); the details panel is named and described; the close button says which constituency it closes
-- 🎯 **Focus management:** opening a constituency moves focus to its name; closing returns focus to where you came from
-- 🎨 **Readable colours** that meet WCAG AA contrast, visible focus rings, and tap targets of at least 24 px
-- 🌀 **Less motion:** zooms and slides are instant for people who turn on "reduce motion"
-- 💯 Lighthouse Accessibility score: **100** on every page, on mobile and desktop
+- **Keyboard:** everything works without a mouse, with a "Skip to content" link and a visible outline around whatever is selected. In the search, use ↓ ↑ to browse, **Enter** to open and **Escape** to close
+- **Screen readers:** search results are announced, and opening a constituency moves you to its name
+- **Colour:** text is easy to read against its background (WCAG AA), and colour is never the only way something is shown
+- **Less motion:** zooms and slides are instant if your device is set to reduce motion
+- **Lighthouse accessibility score: 100** for Home, Explore and Insights, in both languages, on phone and desktop (December 2026)
+
+---
+
+## How it was built
+
+| | |
+|---|---|
+| **Framework** | [Next.js](https://nextjs.org) 16 and [TypeScript](https://www.typescriptlang.org) |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com) 4 |
+| **Map** | [MapLibre GL JS](https://maplibre.org) 6, with the [OpenFreeMap](https://openfreemap.org) background map |
+| **Hosting** | [Vercel](https://vercel.com): every change merged into `main` goes live automatically |
+| **Built with** | [Claude Code](https://claude.com/claude-code), Anthropic's AI coding tool |
+
+This is a learning project, built step by step with Claude Code. **[LEARNING.md](LEARNING.md)** explains every step in simple words, from installing Node.js to maps, data, languages and security.
 
 ---
 
@@ -117,20 +158,26 @@ Then open **http://localhost:3000**.
 ## Project structure
 
 ```
-app/                    Pages: home, explore (+ one page per constituency), about
-components/             The map, details panel, search, header, footer…
-lib/                    Constituency list and helpers, fonts, share-image design
-public/data/            The open boundary data (GeoJSON) and how it was made
+app/                    The pages: home, explore, insights, compare, play, about, security
+components/             The map, details panel, search, charts, game, header, footer…
+lib/                    Constituency lists and helpers, security headers, English and Kannada text
+public/data/            The data files, and how each one was made
+public/fonts/           The Kannada font
 public/images/          Map pictures used on the pages
-scripts/                Data checks and the tools that build the data files and map pictures
+scripts/                Data checks, and the tools that build the data files and map pictures
+docs/                   Kannada review lists and the pictures on this page
 LEARNING.md             What I learned building this, in plain words
 ```
 
 ---
 
-## Learning notes
+## Report an error
 
-This project was built step by step as a learning project. Every step — from installing Node.js to maps, routing, security and accessibility — is explained in simple words in **[LEARNING.md](LEARNING.md)**.
+Found a wrong name, result or boundary? Please say which constituency it is and, if you can, link to an official source.
+
+- **On GitHub:** [open an issue](https://github.com/nikhilkumarvp8-stack/state-karnataka/issues/new) (issues are public)
+- **By email:** [statekarnataka.contact@gmail.com](mailto:statekarnataka.contact@gmail.com)
+- **On the site:** the map's details panel has a "Report an error" link that fills in the constituency for you
 
 ---
 
@@ -138,6 +185,8 @@ This project was built step by step as a learning project. Every step — from i
 
 An independent, non-partisan learning project. Not affiliated with the Election Commission of India, any political party, or State (state.com).
 
+For anything official, please use the [Election Commission of India's website](https://www.eci.gov.in).
+
 ---
 
-Built by **Nikhil Kumar** · [GitHub repository](https://github.com/nikhilkumarvp8-stack/state-karnataka)
+Built by **Nikhil Kumar**
