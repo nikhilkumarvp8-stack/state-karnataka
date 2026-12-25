@@ -20,6 +20,8 @@ Democracy works better when you know who represents you.
 - 🎨 **Party colours** on the map for each seat's current MLA, with a legend of seats held (counted from the data), tested for colour blindness, and a **Colours off** switch
 - 📮 **Search by PIN code**: type a 6-digit PIN to see its likely constituencies, from India Post's official directory (a PIN can cover more than one)
 - 🔎 **Search** by name, number or district — e.g. `Ron`, `162`, `Mysuru` (ignores dots and spaces, so `kr pura` finds K.R.Pura)
+- 🌐 **The whole site in Kannada and English**, with a language switch on every page
+- ⚖️ **Compare** two constituencies, **Insights** charts counted from the data, and a **daily game**
 - 🔗 **A shareable link for every constituency**, e.g. [`/explore/sira`](https://state-karnataka.vercel.app/explore/sira), with its own tab title and link-preview picture
 - ⌨️ **Works with a keyboard and screen readers** (see [Accessibility](#accessibility))
 - 📱 **Mobile-first design**: a side panel on computers, a bottom sheet on phones
@@ -29,7 +31,6 @@ Democracy works better when you know who represents you.
 
 **Roadmap — coming next**
 
-- [ ] **Kannada and English** versions of the whole site
 - [ ] Check the boundaries against the official ECI delimitation maps
 
 ---
